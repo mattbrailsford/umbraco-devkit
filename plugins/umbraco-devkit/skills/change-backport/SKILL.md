@@ -80,7 +80,7 @@ given and the project supports exactly two lines, the target is the other one; o
 3. **Verify on the target line.** Run the build, the tests, and the lint/format check from
    `CLAUDE.md` for the products the change touches. Then smoke it through the real entry point
    on the target line's demo site, in the order `feature-build`'s "Smoke the real entry point"
-   step gives. Passing on the source line proves nothing here. If the site can't run, say "not
+   step gives, by dispatching a `smoke-tester` as that step does. Passing on the source line proves nothing here. If the site can't run, say "not
    verified end to end" and why in the hand-off.
 4. **Review.** Dispatch one `reviewer` subagent (Agent tool, `subagent_type: reviewer`)
    against the port's diff. Give it the source change as the task, and say what you adapted

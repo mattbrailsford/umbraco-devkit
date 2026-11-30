@@ -257,8 +257,11 @@ To click through the finished feature on the demo site before merging, use `pr-d
   here: the agents read those and report back. Ask each agent for a short report that points
   at files and lines instead of pasting code or output.
 - The orchestrator may investigate directly: read docs, call an endpoint, read a few lines of
-  a log. Anything bigger (many files, a whole log, a browser session) goes to a
-  `general-purpose` subagent that reports what it found. The moment a fix touches code,
+  a log. Anything bigger goes to a subagent that reports what it found: a `smoke-tester` for
+  anything that drives the running app (a smoke, a live check, a look at a screen, a
+  round trip through another product such as Deploy), a `general-purpose` one for the rest
+  (many files, a whole log). A `general-purpose` agent driving a browser misses the
+  smoke-tester's rules for keeping that cheap. The moment a fix touches code,
   dispatch a builder, even for one line you already know. This is easiest to break
   mid-debugging against a live system, where each small tweak feels too small to hand off.
 - **Resuming mid-task.** A run can stop between a task's build and its commit. On resume, if
