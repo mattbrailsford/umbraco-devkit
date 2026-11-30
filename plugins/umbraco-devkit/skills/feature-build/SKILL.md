@@ -42,7 +42,11 @@ doesn't replace the whole-feature review (see "Finish"); the two catch different
    continue to step 4.
 4. **Cut the feature's branch/worktree.** The one point in the pipeline that touches git
    before feature code exists (see `git-workflow`'s "Branch/worktree per feature" section).
-   In order:
+   **Already in a worktree made for this feature** (`git rev-parse --git-dir` differs from
+   `--git-common-dir`, and the branch isn't trunk): that worktree is the feature's, so don't
+   cut another. Run 4.1, then ask only whether to push the branch and open a draft PR (with
+   any waiting review comments, as 4.3 says), commit the plan folder on the current branch as
+   4.4 does, and go to step 5. Nothing touches trunk on this path. Otherwise, in order:
    1. Confirm the working tree is clean *except* for the plan folder and any new or refreshed
       mockup starters in `docs/mockups/starters/` (`feature-explore`/`feature-design`/`feature-plan` never
       commit them). Any *other* uncommitted change is unrelated work; stop and report.

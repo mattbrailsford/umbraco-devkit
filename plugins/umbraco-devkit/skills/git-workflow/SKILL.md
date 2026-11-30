@@ -71,6 +71,20 @@ before. The reasoning:
 - **The commit-to-trunk step still needs a yes.** It's a real commit on the trunk branch, so
   the "always ask before touching main" rule below applies to it exactly as it would to any
   other trunk commit — don't skip the confirmation just because the change is "only docs."
+- **Already in a worktree made for this work? Use it.** A session can start inside a linked
+  worktree that a person, a script or another tool already made for the work: `git rev-parse
+  --git-dir` differs from `git rev-parse --git-common-dir`, and the branch isn't trunk. That
+  worktree *is* the feature's. Commit the plan folder on its branch and build there; don't
+  cut another. A worktree made from inside it is nested in it, and whatever made the first
+  one never sets up the second (no copied local files, no ports, no cleanup). Nothing touches
+  trunk on this path, so it needs no yes; pushing and the draft PR still do.
+- **A worktree on a different branch starts from the main checkout.** A skill that needs one
+  (a backport target, a PR to demo, a fix per version line) makes it from the main checkout
+  (the first entry of `git worktree list`) with an absolute path, never from inside another
+  worktree. Make it the way the project does: whatever its `CLAUDE.md` says creates worktrees
+  (a script, a command, a tool), else its `WorktreeCreate` hook (Claude Code's native
+  worktree), else `git worktree add`. Then run any setup step the `CLAUDE.md` names for a new
+  worktree.
 
 ## If you are an AI agent: always ask before touching main or a support branch
 
