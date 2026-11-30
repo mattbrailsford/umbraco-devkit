@@ -25,7 +25,7 @@ whatever was skipped, so "not now" is always a fine answer.
 | Step | What | Detail |
 |---|---|---|
 | 1 | Solution | "Step 1: Solution" below |
-| 2 | Working files: `CLAUDE.md`, `.gitignore`, README stub, `.claude/memory/`, plan folder | "Step 2: Working files" below |
+| 2 | Working files: `CLAUDE.md` (and slimming a long one), `.gitignore`, README stub, `.claude/memory/`, plan folder | "Step 2: Working files" below |
 | 3 | Demo site ports, so worktrees don't collide (only if there's a demo site) | `references/dev-ports.md` |
 | 4 | Lint and format | `references/lint.md` |
 | 5 | Backend tests | `references/backend-tests.md` |
@@ -184,6 +184,28 @@ convention is a fresh folder, so the path exists before the first feature needs 
 pre-create a per-feature subfolder or any of its eight files — `feature-explore` creates
 `docs/plans/<feature-slug>/`, its own `BRIEF.md`, and the folder's `README.md` index when the
 first real feature starts.
+
+### Keep CLAUDE.md short
+
+Every session, and every agent the pipeline starts, loads the root `CLAUDE.md` in full. Each
+section in it is paid for on every call, whether the job needs it or not. When `CLAUDE.md`
+already exists and is over about 15,000 characters (`wc -c`), offer to slim it, as its own
+question after the rest of step 2. Under that size, skip this check and don't mention it.
+
+1. **List its `##` sections with their sizes**, largest first.
+2. **Sort them.** Keep what most tasks need: what the project is, the stack, build and test
+   commands, conventions, project memory, and every section a devkit skill reads from
+   `CLAUDE.md` (Docs, Feature workflow, Security process, Issue tracker). Move what only some
+   jobs need: release steps, multi-version branching, rules for other products' versions,
+   environment setup, long reference tables.
+3. **Offer one plan**: each section to move, its size, where it goes, and the
+   total saved. A section about one folder goes in a nested `CLAUDE.md` in that folder, which
+   Claude loads only when it works there. Anything else goes in its own file in the project's
+   developer docs folder (default `docs/dev/<topic>.md`).
+4. **On a yes, move the text as it is.** Don't rewrite or summarize it. Leave the heading in
+   `CLAUDE.md` with one line saying when to read the file, such as "Before any release work,
+   read `docs/dev/releasing.md`." Don't use an `@` import for it: Claude loads imports in full
+   at the start, so nothing is saved.
 
 ## Steps 3 to 9: Ports, lint, format, tests, CMS source and docs
 
