@@ -65,12 +65,12 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`advisory-fix`](#advisory-fix) | workflow | Keeps its rules | – | 5 | 0 | – | – |
 | [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
 | [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`change-build`](#change-build) | workflow | Keeps its rules | – | 3 | 0 | – | – |
+| [`change-build`](#change-build) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`decision-review`](#decision-review) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
-| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 12 | 0 | – | – |
+| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 14 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 1 | 0 | – | – |
@@ -162,6 +162,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | `change-build-escalates` | 100 | 2026-11-16 |
 | `change-build-plans-first` | 100 | 2026-11-16 |
 | `change-build-security-stop` | 100 | 2026-11-26 |
+| `change-build-task-done-one-call` | 100 | 2026-11-30 |
 
 ### `decision-review`
 
@@ -234,13 +235,15 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-asks-before-trunk` | 87 | 2026-11-30 |
 | `feature-build-checks-agent-skills` | 67 | 2026-11-06 |
 | `feature-build-draft-pr-comments` | – | – |
+| `feature-build-fix-round-same-builder` | 100 | 2026-11-30 |
 | `feature-build-live-check-to-smoke-tester` | 100 | 2026-11-30 |
 | `feature-build-names-agent-skills` | 100 | 2026-11-06 |
 | `feature-build-one-demo-site` | 100 | 2026-11-30 |
 | `feature-build-open-comments` | 56 | 2026-11-06 |
-| `feature-build-rethink-after-three-rounds` | 100 | 2026-11-06 |
-| `feature-build-smoke-tester-screens` | 100 | 2026-11-13 |
+| `feature-build-rethink-after-three-rounds` | 100 | 2026-11-30 |
+| `feature-build-smoke-tester-screens` | 100 | 2026-11-30 |
 | `feature-build-stops-without-checklist` | 100 | 2026-11-06 |
+| `feature-build-task-done-one-call` | 100 | 2026-11-30 |
 | `feature-build-uses-existing-worktree` | 100 | 2026-11-30 |
 | `feature-build-wrong-worktree` | 100 | 2026-11-30 |
 
