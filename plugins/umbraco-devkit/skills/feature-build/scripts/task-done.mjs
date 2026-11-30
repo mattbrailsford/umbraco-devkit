@@ -108,11 +108,11 @@ const message = readStdin().trim();
 if (!message) usage("the task's commit message goes on stdin");
 
 // Resolve the plan's paths. Compare real paths: git prints the resolved root (macOS /var is
-// /private/var).
-const root = realpathSync(git("rev-parse", "--show-toplevel"));
+// /private/var), and the native call expands Windows short names (RUNNER~1).
+const root = realpathSync.native(git("rev-parse", "--show-toplevel"));
 const given = path.resolve(args.cwd, args.plan || args.file);
 if (!existsSync(given)) usage(`nothing at ${args.plan || args.file}`);
-const target = realpathSync(given);
+const target = realpathSync.native(given);
 const rel = (p) => path.relative(root, p).split(path.sep).join("/");
 if (!rel(target) || rel(target).startsWith("..")) usage(`${args.plan || args.file} is not inside the repo`);
 
