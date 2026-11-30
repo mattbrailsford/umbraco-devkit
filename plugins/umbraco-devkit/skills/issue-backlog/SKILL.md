@@ -92,6 +92,8 @@ file the user can keep open beside it.
     (a check failed) says so in place of a status.
   - `## Waiting on you`: questions the user hasn't answered yet, and a link to
     `DRAFTS.md` while it holds updates waiting for approval, or "Nothing."
+  - `## Next`: the stage to run next and its queue in the order the user chose, with
+    anything they skipped, so a fresh session carries on where this one stopped.
 - **Security reports.** A flagged issue gets its number and "security report" only, never
   the title or details, as `issue-triage`'s Security reports section says.
 - **Show it.** After the first write, offer to open the issues folder with
@@ -119,20 +121,42 @@ The first row with anything in it, in this order, unless the argument names a st
 Say which stage is next and why in one line, and run it on the user's yes. When it finishes,
 show the board again and pick again, until the user stops or nothing is left to act on.
 
+## One runner per PR or fix
+
+One PR review or one fix loads its own skills and a stream of subagent reports. Run in this
+session, the next one would reread all of it. So this session doesn't invoke `pr-review` or
+`issue-resolve` itself. For each PR or ready issue, it dispatches one `general-purpose` agent
+(Agent tool), told to:
+
+- invoke the skill (Skill tool) with the PR number or issue ID;
+- where the skill would ask the user anything (a yes to post, push or merge, a route, a
+  design question), stop and return the question with what it drafted, instead of asking;
+- return, in under ten lines: **done** (the outcome, and anything it posted, pushed or
+  merged on a yes the user gave), **stopped** (why, and what's left), or **question**.
+
+It waits for each runner before the next. Never two at once: both work in this working tree.
+On a question, ask the user, then send the answer to the same runner with `SendMessage` to
+its agent ID, so it carries on with what it has loaded. A yes counts only for what the
+question showed. Start a new runner only when that one can't be reached. If the Agent tool
+can't start a runner here, invoke the skill in this session instead.
+
+This session keeps only the runners' reports, the board and the run log. Keep `RUN.md`'s
+`## Next` current after each runner reports, so a `/clear` loses nothing.
+
 ## The community PR stage
 
 1. **Order the queue.** PRs to merge first: they need only a yes. Then PRs to review, those
    that fix an open issue first, since one merge clears both, then the one whose contributor
    has waited longest. Show the order; the user can reorder it or pick a few.
-2. **Invoke `pr-review`** (Skill tool) with the first PR's number. One at a time: it checks
-   the PR out in this working tree. It reviews, links the issue the PR fixes, fixes small
+2. **Run `pr-review`** with the first PR's number, in a runner as "One runner per PR or fix"
+   says. One at a time: it checks the PR out in this working tree. It reviews, links the issue the PR fixes, fixes small
    findings itself, drafts the review for the user's yes, and offers to merge. A PR goes back
    to its contributor only when its approach is wrong.
 3. **Record it** in the run log's PR table as the review goes: `reviewing` when it starts,
    the issue once it's linked, what was fixed here once `reviewer` passes it, `waiting on
    you` with the question under "Waiting on you", then the outcome. A merge that closes an
    issue updates that issue's row too.
-4. When `pr-review` hands back, show the board again and offer the next PR. A PR waiting on
+4. When the runner reports done or stopped, show the board again and offer the next PR. A PR waiting on
    its contributor leaves the queue; it comes back as a PR to review once they push.
 
 ## The investigation stage
@@ -148,8 +172,8 @@ show the board again and pick again, until the user stops or nothing is left to 
    - Its database lives inside the worktree (such as SQLite under the site folder), not on a
      shared server. A shared database would mix one investigation's data into another's.
 
-   If either fails, run them one at a time instead: invoke `investigate-bug` in this session
-   for each issue, in order.
+   If either fails, run them one at a time instead: the same dispatch, one agent at a time,
+   in order.
 3. **Dispatch.** Up to three at a time, unless the user asks for a different number. Each
    one is an Agent tool call with `isolation: "worktree"`, told to invoke `investigate-bug`
    (Skill tool) with the issue ID and `--unattended`. Send a batch as parallel calls in one message.
@@ -163,17 +187,19 @@ show the board again and pick again, until the user stops or nothing is left to 
 
 1. Sort the `state/ready` issues the same way as the investigation queue, and show the order.
    The user can pick a different one.
-2. Invoke `issue-resolve` (Skill tool) for the first one. One at a time: a fix leaves real changes for the user to review, so it
+2. Run `issue-resolve` for the first one, in a runner as "One runner per PR or fix" says.
+   One at a time: a fix leaves real changes for the user to review, so it
    never runs in parallel.
-3. When `issue-resolve` hands back, show the board again and offer the next ready issue.
+3. When the runner reports done or stopped, show the board again and offer the next ready issue.
    Count the issue as cleared only once it closes, and name any issues it split off, so the
    board shows the net change.
 
 ## Rules
 
 - Never write to the tracker without the user's yes, as `issue-triage`'s Rules say.
-- Never fix anything itself. Ready issues go to `issue-resolve`, one at a time.
-- Never review or merge a PR itself. Community PRs go to `pr-review`, one at a time.
+- Never fix anything itself. Ready issues go to `issue-resolve` in a runner, one at a time.
+- Never review or merge a PR itself. Community PRs go to `pr-review` in a runner, one at a
+  time.
 - Never run the next stage without saying what it is and getting a yes. A stage can mean
   dozens of subagents.
 

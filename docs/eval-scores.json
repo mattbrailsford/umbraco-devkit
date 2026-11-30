@@ -907,6 +907,14 @@
     "without": null,
     "withoutDate": null
   },
+  "issue-backlog-runner-per-pr": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 78,
+    "without": null,
+    "withoutDate": null
+  },
   "issue-resolve-fold-follow-ups": {
     "date": "2026-11-10",
     "runs": 3,
