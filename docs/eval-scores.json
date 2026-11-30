@@ -580,10 +580,10 @@
     "withoutDate": "2026-10-16"
   },
   "feature-build-asks-before-trunk": {
-    "date": "2026-11-06",
+    "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 100,
+    "with": 87,
     "without": null,
     "withoutDate": null
   },
@@ -637,6 +637,22 @@
   },
   "feature-build-stops-without-checklist": {
     "date": "2026-11-06",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-build-uses-existing-worktree": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-build-wrong-worktree": {
+    "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
