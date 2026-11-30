@@ -217,9 +217,9 @@ the security team needs an update.
 
 ### 6. Build
 
-On a fix branch per line, cut from that line's trunk with the project's `WorktreeCreate` hook
-if it has one, follow `feature-build`'s loop for each fix (build, pre-review checks, review,
-smoke, commit), with these differences:
+On a fix branch per line, cut from that line's trunk the way `git-workflow`'s "A worktree on a
+different branch starts from the main checkout" says, follow `feature-build`'s loop for each
+fix (build, pre-review checks, review, smoke, commit), with these differences:
 
 - **Builder and reviewer** get the advisory file's issue and fix sections in place of
   `ARCHITECTURE.md` and `SPEC.md`, and this skill's "What stays private" rules. The reviewer

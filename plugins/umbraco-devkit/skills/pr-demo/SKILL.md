@@ -37,8 +37,9 @@ It never changes code, commits, pushes, or comments on the PR.
 2. **Find or make a worktree for it.** `git worktree list` shows whether the branch is
    already checked out somewhere.
    - In a linked worktree: use it as it is, with the demo data already in it.
-   - Not checked out anywhere: make a worktree for it, named after the branch, and let the
-     project's `WorktreeCreate` hook copy in what it copies (`git-workflow` owns that rule).
+   - Not checked out anywhere: make a worktree for it from the main checkout, named after
+     the branch, the way `git-workflow`'s "A worktree on a different branch starts from the
+     main checkout" says, so the project's own setup copies in what it copies.
      For a PR from a fork, fetch it first (`gh pr checkout <number>` inside the new
      worktree). Remember you made it: step 7 removes it.
    - In the main checkout: the demo data there is the original, not a copy. Any migration on

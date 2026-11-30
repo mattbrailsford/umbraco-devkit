@@ -57,7 +57,8 @@ given and the project supports exactly two lines, the target is the other one; o
 ## Steps
 
 1. **Cut a fresh worktree on the target line.** Create it from the main checkout, never from
-   inside another worktree. Use the same mechanism `feature-build` uses (the project's
+   inside another worktree. Make it the way `git-workflow`'s "A worktree on a different
+   branch starts from the main checkout" says (the project's own worktree command, else its
    `WorktreeCreate` hook or Claude Code's native worktree), named for the change and the
    target line, following `git-workflow`'s branch naming. Then confirm `pwd`, the branch, and
    that its base is the target line's integration branch (`git log --oneline -3`). If the base

@@ -188,7 +188,9 @@ collide, with or without worktrees.
 drop costs nothing. `feature-build` is where git comes in: on the first build, it asks
 before committing the plan folder to your trunk branch, then cuts a branch or worktree named
 after the feature. The plan ends up in the feature branch's history because it was committed
-just before the branch was cut. `git-workflow`'s "Branch/worktree per feature" section has
+just before the branch was cut. If the session already started in a worktree made for the
+feature (by you, a script or another tool), it commits the plan there instead and cuts
+nothing, so worktrees are never nested. `git-workflow`'s "Branch/worktree per feature" section has
 the full reasoning.
 
 In the same question, it asks to push the branch and open a draft PR. `change-build` and
