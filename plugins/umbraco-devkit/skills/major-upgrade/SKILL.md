@@ -436,7 +436,7 @@ with these differences:
   code.
 - **No task is too small for the gate.** A one-line refresh bump, or one already done in
   other repos, still goes builder then reviewer. A problem you spot yourself in a builder's
-  diff goes to a fresh `builder` as a finding, never into your own edit, and the reviewer
+  diff goes to the task's `builder` as a finding, never into your own edit, and the reviewer
   then reviews the fixed diff.
 - **Smoke.** Keep one demo site for the run, started as `feature-build`'s Preflight "Start
   the demo site once" step does, with its `Demo site:` line at the top of the upgrade file's
