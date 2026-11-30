@@ -92,6 +92,8 @@ file the user can keep open beside it.
     (a check failed) says so in place of a status.
   - `## Waiting on you`: questions the user hasn't answered yet, and a link to
     `DRAFTS.md` while it holds updates waiting for approval, or "Nothing."
+  - `## Next`: the stage to run next and its queue in the order the user chose, with
+    anything they skipped, so a fresh session carries on where this one stopped.
 - **Security reports.** A flagged issue gets its number and "security report" only, never
   the title or details, as `issue-triage`'s Security reports section says.
 - **Show it.** After the first write, offer to open the issues folder with
@@ -117,7 +119,30 @@ The first row with anything in it, in this order, unless the argument names a st
 6. **Nothing left** → everything is in progress or waiting on someone else. Say so.
 
 Say which stage is next and why in one line, and run it on the user's yes. When it finishes,
-show the board again and pick again, until the user stops or nothing is left to act on.
+show the board again and pick again, until the user stops or nothing is left to act on, or a
+clear is due (below).
+
+## Clear between heavy stages
+
+Every call in a session rereads everything the session has loaded so far. Triage and
+decisions stay light, but one PR review, one fix or one investigation batch loads its own
+skills and a stream of subagent reports, and the next one would pay for all of it again. So
+the run is split across sessions, and the run log carries it over.
+
+- **Stop after each heavy step.** After `pr-review` hands back for one PR, after
+  `issue-resolve` hands back for one issue, and after an investigation batch's updates are
+  applied or skipped, don't start the next one in this session, even if the user said yes to
+  the whole queue.
+- **Write the log first.** Bring `RUN.md` up to date, its `## Next` section included, then
+  show the board.
+- **Then hand over** in one line: what's next, and "Run `/clear`, then
+  `/issue-backlog <stage>`", naming the stage (`prs`, `investigate` or `fix`). The new
+  session counts the board again, keeps today's `RUN.md`, and starts its queue from
+  `## Next`.
+- **Carry on only when told.** If the user says to keep going in this session, do, and stop
+  at the next heavy step to offer the clear again.
+- **Light stages keep going.** After triage or decisions, show the board and pick the next
+  stage in this session as usual.
 
 ## The community PR stage
 
@@ -132,8 +157,9 @@ show the board again and pick again, until the user stops or nothing is left to 
    the issue once it's linked, what was fixed here once `reviewer` passes it, `waiting on
    you` with the question under "Waiting on you", then the outcome. A merge that closes an
    issue updates that issue's row too.
-4. When `pr-review` hands back, show the board again and offer the next PR. A PR waiting on
-   its contributor leaves the queue; it comes back as a PR to review once they push.
+4. When `pr-review` hands back, update the log and hand over for a clear, as "Clear between
+   heavy stages" says. A PR waiting on its contributor leaves the queue; it comes back as a
+   PR to review once they push.
 
 ## The investigation stage
 
@@ -157,7 +183,8 @@ show the board again and pick again, until the user stops or nothing is left to 
    Security reports section says. Draft the rest into `issue-triage`'s drafts file, as its
    "The drafts file" section says: issue, outcome (`state/ready`, `state/needs-info`,
    `state/blocked`, or a close), the cause in one line, and the drafted comment.
-5. **Apply** exactly the updates the user approves, as that section says.
+5. **Apply** exactly the updates the user approves, as that section says. Then hand over for
+   a clear, as "Clear between heavy stages" says.
 
 ## The fix stage
 
@@ -165,9 +192,9 @@ show the board again and pick again, until the user stops or nothing is left to 
    The user can pick a different one.
 2. Invoke `issue-resolve` (Skill tool) for the first one. One at a time: a fix leaves real changes for the user to review, so it
    never runs in parallel.
-3. When `issue-resolve` hands back, show the board again and offer the next ready issue.
-   Count the issue as cleared only once it closes, and name any issues it split off, so the
-   board shows the net change.
+3. When `issue-resolve` hands back, count the issue as cleared only once it closes, and name
+   any issues it split off, so the board shows the net change. Then hand over for a clear, as
+   "Clear between heavy stages" says.
 
 ## Rules
 
@@ -180,4 +207,5 @@ show the board again and pick again, until the user stops or nothing is left to 
 ## Hand off
 
 Where the run log is, the board, and what's still open: issues in progress, issues waiting on
-a reporter or an upstream fix, and PRs waiting on their contributor.
+a reporter or an upstream fix, and PRs waiting on their contributor. When work is left that
+this run can do, end with the next command: "Run `/clear`, then `/issue-backlog <stage>`."
