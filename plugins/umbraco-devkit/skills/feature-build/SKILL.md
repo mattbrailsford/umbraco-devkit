@@ -120,8 +120,8 @@ a comment asking for a change stops the loop here, before the next task starts.
    isn't UTF-8, a link into a plan folder, `unsafeHTML` with no `sanitizeHTML`, a new file
    git doesn't track, and shortcuts to a green build (a test switched off, a warning
    suppressed with no reason, an empty `catch`, a fixed wait in a test). Exit 1 prints one
-   finding per line: send them to a fresh `builder` as the round's findings and run the
-   checks again, before any review. A finding the builder kept, with its reason, goes to the
+   finding per line: send them to the task's `builder` as the round's findings, as step 4's
+   "Same builder" says, and run the checks again, before any review. A finding the builder kept, with its reason, goes to the
    `reviewer` to judge instead of another round. Exit 2 means the
    checks couldn't run: note it in `BUILD-LOG.md` and go on to review. A project adds its own
    checks as `.mjs` files in `.claude/checks/`, and turns one off by name in
@@ -133,10 +133,16 @@ a comment asking for a change stops the loop here, before the next task starts.
    touches security) and the relevant stack skills, reads the builder's diff, and returns `PASS` or
    `FAIL` with specific findings. Ask it, too, to start its report with the skills it loaded.
 
-4. **Recurse.** If `FAIL`: send the findings to a fresh `builder` for the same task, then
-   run the pre-review checks (step 2) and review again. Nothing reaches git history before
+4. **Recurse.** If `FAIL`: send the findings to the task's `builder`, then run the
+   pre-review checks (step 2) and review again. Nothing reaches git history before
    `PASS`. If a finding is a repeatable mistake a future `builder` would likely make on
    another task, write it to `.claude/memory/` (type: `gotcha`) once fixed.
+   - **Same builder.** Send each fix round to the builder that built the task, with
+     `SendMessage` to its agent ID, not a new `builder`. It already holds the task, the
+     files it read and why it chose what it did; a new one loads its skills and reads it all
+     again. The message gives the round's findings and asks for the same report as before.
+     Dispatch a new `builder` only when that one can't be reached (the session restarted, or
+     the agent is gone), with the task text, the plan sections and the findings.
    - **Re-review the round, not the task.** Before each fix round, snapshot the tree
      (`git add -A && git write-tree`, which stages but doesn't commit). After it, give the
      `reviewer` the previous round's findings and the round's diff
@@ -235,8 +241,9 @@ started calling a repository directly, drift from `ARCHITECTURE.md`. Dispatch on
 subagent in whole-feature mode with the full branch diff (`git diff <base>...HEAD`),
 `ARCHITECTURE.md`, `SPEC.md` and `DECISION-LOG.md`.
 
-- On `FAIL`, send the findings to a fresh `builder`, then review again. Repeat until `PASS`,
-  with the same round diffs and three-round limit as the loop's "Recurse" step; here the
+- On `FAIL`, send the findings to a new `builder`, then review again. Repeat until `PASS`,
+  sending later rounds to that same builder, with the same round diffs and three-round limit
+  as the loop's "Recurse" step; here the
   round diff is the round's own `refactor:` commit. Commit each round as its own `refactor:`
   commit and add a `BUILD-LOG.md` line for it. With a draft PR open, push each round.
 - If a finding means the design itself is wrong, not just the code, stop and hand off to
