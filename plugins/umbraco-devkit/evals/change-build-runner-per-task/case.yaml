@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: change-build-runner-per-task
+context:
+  scaffold_script: fixture.sh

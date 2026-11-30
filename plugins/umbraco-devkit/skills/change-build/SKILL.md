@@ -8,7 +8,7 @@ description: >-
   fix that needs a few tests, or a small addition to existing behavior. Hands over to
   `feature-explore` when the change needs a design.
 user-invocable: true
-argument-hint: <describe the change, or a change slug to resume>
+argument-hint: <describe the change, or a change slug to resume> [--task <n>]
 ---
 
 # change-build
@@ -123,8 +123,12 @@ Say which one you picked, and why, in one line.
    the top of the file's Log section.
 2. **Start the demo site once**, if there is one, as `feature-build`'s Preflight steps 6 and
    7 do. Its `Demo site:` line goes at the top of the file's Log section.
-3. For each unchecked task, in order, follow `feature-build`'s loop (build, pre-review
-   checks, review, recurse, smoke, commit), with these differences:
+3. For each unchecked task, in order, dispatch one runner, as `feature-build`'s "One runner
+   per task" says, told to invoke `change-build` with `<slug> --task <n>`, `<n>` being the
+   task's place in the Tasks list. Its report, questions and stops work as that section
+   says. A "too big" or "security hole" stop comes back as stopped, and this session does
+   the hand-off below. The runner follows `feature-build`'s loop (build, pre-review checks,
+   review, recurse, smoke, commit), with these differences:
    - **Build.** Give the `builder` the task text and the file's Problem, Repro, Cause and
      Approach in place of `ARCHITECTURE.md` and `SPEC.md`.
    - **Review.** Give the `reviewer` the same sections, and the Out of scope list.
@@ -143,6 +147,13 @@ Say which one you picked, and why, in one line.
      vulnerability, stop the same way: commit nothing more, push nothing, and follow the size
      test's Security hole step. Say what's already committed on the branch. If a draft PR is
      open, say so first: it's public, and the user decides whether to close it.
+
+### Running one task (`--task <n>`)
+
+With `--task <n>`, skip the Plan and Build steps 1 and 2: the branch, the site and any draft
+PR already exist. Read the `Demo site:` and `PR:` lines from the file's Log section, run
+step 3's loop for task `<n>` alone, and return `feature-build`'s runner report. Never ask the
+user anything yourself; return a question instead.
 
 ## Finish
 

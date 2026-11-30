@@ -239,6 +239,14 @@
     "without": null,
     "withoutDate": null
   },
+  "change-build-runner-per-task": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "change-build-security-stop": {
     "date": "2026-11-26",
     "runs": 2,
