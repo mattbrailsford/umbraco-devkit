@@ -2054,5 +2054,21 @@
     "with": 100,
     "without": null,
     "withoutDate": null
+  },
+  "feature-build-live-check-to-smoke-tester": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "smoke-tester-undoes-setup": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 0,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
   }
 }
