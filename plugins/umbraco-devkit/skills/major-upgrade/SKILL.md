@@ -457,8 +457,12 @@ with these differences:
   major. The lines and their phases come from `change-backport`'s "Find the lines". For each
   line, use its demo site or the code at its head. Add the bug to the file's "Backport
   candidates" with yes, no, or unchecked for each line.
-- **Tick and log.** Tick the task in the upgrade file and add its commit SHA to the "Log"
-  section. With a draft PR open, push once both are committed. A decision the inventory left open goes in the file's "Decisions" section.
+- **Commit, tick and log, in one call.** Run `feature-build`'s task-done script with
+  `--file <upgrade file> --task <n>`, `<n>` being the task's place in the Tasks list, in
+  place of `--plan`, as its step 6 says. It commits the task's code, ticks the task, adds its
+  SHA and `--verified` to the "Log" section, adds each `--decision` (one the inventory left
+  open) to "Decisions", and commits the file with its `-screens/` folder. `--push` only with
+  a draft PR open.
 
 ## Finish
 
