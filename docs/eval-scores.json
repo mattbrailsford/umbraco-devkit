@@ -606,6 +606,14 @@
   "feature-build-fix-round-same-builder": {
     "date": "2026-11-30",
     "runs": 3,
+    "skillLoaded": 2,
+    "with": 67,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-build-live-check-to-smoke-tester": {
+    "date": "2026-11-30",
+    "runs": 3,
     "skillLoaded": 3,
     "with": 100,
     "without": null,
@@ -620,10 +628,10 @@
     "withoutDate": null
   },
   "feature-build-one-demo-site": {
-    "date": "2026-11-13",
+    "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 100,
+    "with": 67,
     "without": null,
     "withoutDate": null
   },
@@ -636,6 +644,14 @@
     "withoutDate": "2026-10-26"
   },
   "feature-build-rethink-after-three-rounds": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-build-runner-per-task": {
     "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
@@ -663,7 +679,7 @@
     "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 100,
+    "with": 67,
     "without": null,
     "withoutDate": null
   },
@@ -1951,6 +1967,14 @@
     "without": null,
     "withoutDate": null
   },
+  "smoke-tester-undoes-setup": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 0,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "solid-interface-segregation": {
     "date": "2026-10-16",
     "runs": 3,
@@ -2050,22 +2074,6 @@
   "zz-net-smoke": {
     "date": "2026-10-16",
     "runs": 1,
-    "skillLoaded": 0,
-    "with": 100,
-    "without": null,
-    "withoutDate": null
-  },
-  "feature-build-live-check-to-smoke-tester": {
-    "date": "2026-11-30",
-    "runs": 3,
-    "skillLoaded": 3,
-    "with": 100,
-    "without": null,
-    "withoutDate": null
-  },
-  "smoke-tester-undoes-setup": {
-    "date": "2026-11-30",
-    "runs": 3,
     "skillLoaded": 0,
     "with": 100,
     "without": null,
