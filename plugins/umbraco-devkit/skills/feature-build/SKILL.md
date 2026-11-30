@@ -194,6 +194,8 @@ a comment asking for a change stops the loop here, before the next task starts.
    EOF
    ```
 
+   `change-build` and `major-upgrade` run it with `--file <their file> --task <n>` instead.
+
    It commits every change outside the plan folder as the task's one commit, ticks
    `- [ ] **T<n>**` in `PLAN.md`, adds a `- **T<n>**` line with the commit SHA and the
    `--verified` text to `BUILD-LOG.md`, adds

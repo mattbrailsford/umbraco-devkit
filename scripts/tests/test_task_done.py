@@ -135,5 +135,96 @@ class TaskDoneTests(unittest.TestCase):
         self.assertEqual(self.read(f"{PLAN}/PLAN.md"), "# Plan\r\n\r\n- [x] **T2** - second\r\n")
 
 
+CHANGE = "docs/changes/fix-save.md"
+CHANGE_TEXT = """# Fix save
+
+## Tasks
+
+- [x] Validate first
+- [ ] Return a 400
+- [ ] Show the errors
+
+## Decisions
+
+Choices made during the build.
+
+## Log
+
+Demo site: https://localhost:44317
+
+- Task 1: `abc1234`. Repro test fails before, passes after.
+
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TaskDoneFileTests(unittest.TestCase):
+    """--file mode: one plan file with Tasks, Decisions and Log sections."""
+
+    def setUp(self):
+        self.repo = tempfile.mkdtemp()
+        git(self.repo, "init", "-q", "-b", "main")
+        git(self.repo, "config", "user.name", "t")
+        git(self.repo, "config", "user.email", "t@t")
+        self.write("src/Thing.cs", "class Thing { }\n")
+        self.write(CHANGE, CHANGE_TEXT)
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "init")
+
+    def tearDown(self):
+        shutil.rmtree(self.repo, ignore_errors=True)
+
+    write = TaskDoneTests.write
+    read = TaskDoneTests.read
+
+    def run_file(self, *args, task="2", message=MESSAGE):
+        return subprocess.run(["node", SCRIPT, "--cwd", self.repo, "--file", CHANGE, "--task",
+                               task, "--verified", "API returns 400", *args],
+                              input=message, capture_output=True, text=True)
+
+    def test_commits_code_then_file_with_screens(self):
+        self.write("src/Thing.cs", "class Thing { int Id; }\n")
+        self.write("docs/changes/fix-save-screens/errors.png", "png")
+        p = self.run_file()
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        subjects = git(self.repo, "log", "--format=%s", "-2").splitlines()
+        self.assertEqual(subjects, ["docs: Tick task 2 in fix-save.md", "feat: Add the thing (T2)"])
+        self.assertEqual(git(self.repo, "show", "--name-only", "--format=", "HEAD~1").splitlines(),
+                         ["src/Thing.cs"])
+        self.assertIn("docs/changes/fix-save-screens/errors.png",
+                      git(self.repo, "show", "--name-only", "--format=", "HEAD").splitlines())
+        self.assertEqual(git(self.repo, "status", "--porcelain"), "")
+
+    def test_ticks_the_numbered_task_and_logs_in_sections(self):
+        self.write("src/Thing.cs", "class Thing { int Id; }\n")
+        self.run_file("--decision", "Kept the 500 path (change-build, task 2, agent)")
+        sha = git(self.repo, "rev-parse", "--short", "HEAD~1")
+        text = self.read(CHANGE)
+        self.assertIn("- [x] Return a 400\n- [ ] Show the errors", text)
+        self.assertRegex(text, r"Choices made during the build\.\n\n- \d{2}-\d{2}-\d{4}: Kept the 500 path "
+                               r"\(change-build, task 2, agent\)\n\n## Log")
+        self.assertTrue(text.endswith(
+            f"- Task 1: `abc1234`. Repro test fails before, passes after.\n- Task 2: `{sha}`. API returns 400\n"))
+
+    def test_task_number_past_the_list_stops(self):
+        p = self.run_file(task="4")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("has 3 tasks", p.stdout)
+
+    def test_ticked_task_stops(self):
+        p = self.run_file(task="1")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("already ticked", p.stdout)
+
+    def test_task_must_be_a_number(self):
+        self.assertEqual(self.run_file(task="T2").returncode, 2)
+
+    def test_missing_log_section_is_added(self):
+        self.write(CHANGE, "# Fix save\n\n## Tasks\n\n- [ ] Return a 400\n")
+        git(self.repo, "commit", "-qam", "short")
+        self.run_file(task="1")
+        self.assertTrue(self.read(CHANGE).endswith("- [x] Return a 400\n\n## Log\n\n- Task 1: API returns 400\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

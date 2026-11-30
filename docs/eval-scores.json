@@ -247,6 +247,14 @@
     "without": null,
     "withoutDate": null
   },
+  "change-build-task-done-one-call": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "cms-source-content-update-keeps-values": {
     "date": "2026-10-17",
     "runs": 3,

@@ -65,7 +65,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`advisory-fix`](#advisory-fix) | workflow | Keeps its rules | – | 5 | 0 | – | – |
 | [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
 | [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`change-build`](#change-build) | workflow | Keeps its rules | – | 3 | 0 | – | – |
+| [`change-build`](#change-build) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`decision-review`](#decision-review) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
@@ -162,6 +162,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | `change-build-escalates` | 100 | 2026-11-16 |
 | `change-build-plans-first` | 100 | 2026-11-16 |
 | `change-build-security-stop` | 100 | 2026-11-26 |
+| `change-build-task-done-one-call` | 100 | 2026-11-30 |
 
 ### `decision-review`
 
