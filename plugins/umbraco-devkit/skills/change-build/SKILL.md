@@ -113,8 +113,10 @@ Say which one you picked, and why, in one line.
    naming with the slug as its slug (`fix/<slug>`, `feat/<slug>`, or the project's `vN/`
    form). Use the project's `WorktreeCreate` hook if it has one, as `feature-build`'s
    Preflight step 4 does. Already in a worktree made for this change (its git dir differs
-   from the common git dir, and the branch isn't trunk)? Use it and cut nothing, as
-   `git-workflow`'s "Already in a worktree made for this work" says. Commit the change file
+   from the common git dir, the branch isn't trunk, and its name with the `vN/` and type
+   prefix stripped is exactly `<slug>`)? Use it and cut nothing, as `git-workflow`'s
+   "Already in a worktree made for this work" says. A linked worktree on any other branch:
+   stop and ask. Commit the change file
    there first: `docs: add change plan for <slug>`. Nothing goes on trunk.
    Then, if the user said yes to it, push the branch and invoke `pr-describe --start` with the
    change file, as `git-workflow`'s "Draft PR while a build runs" says. Its `PR:` line goes at

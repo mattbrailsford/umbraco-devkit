@@ -73,8 +73,13 @@ before. The reasoning:
   other trunk commit — don't skip the confirmation just because the change is "only docs."
 - **Already in a worktree made for this work? Use it.** A session can start inside a linked
   worktree that a person, a script or another tool already made for the work: `git rev-parse
-  --git-dir` differs from `git rev-parse --git-common-dir`, and the branch isn't trunk. That
-  worktree *is* the feature's. Commit the plan folder on its branch and build there; don't
+  --git-dir` differs from `git rev-parse --git-common-dir`, the branch isn't trunk, **and the
+  branch's name is this work's slug** once a leading `vN/` and type prefix (`feat/`,
+  `feature/`, `fix/`, `topic/`) are stripped (`v18/topic/order-fulfillment` is
+  the order-fulfillment feature's). An exact match only: a worktree can be open on other work when a new
+  plan starts, and committing there mixes two pieces of work on one branch. No match: stop and
+  ask; never commit on that branch or cut a worktree from inside it. On a match, that worktree
+  *is* the feature's. Commit the plan folder on its branch and build there; don't
   cut another. A worktree made from inside it is nested in it, and whatever made the first
   one never sets up the second (no copied local files, no ports, no cleanup). Nothing touches
   trunk on this path, so it needs no yes; pushing and the draft PR still do.
