@@ -183,25 +183,43 @@ a comment asking for a change stops the loop here, before the next task starts.
    step 4 with its findings. If it reports content a committed seed should hold, have the
    builder add it there as part of this task.
 
-6. **Commit.** On `PASS` + smoke green, have the builder commit *only this task's changes*
-   with a message naming the task, following the project's commit conventions (see
-   `git-workflow`). One commit per task. If the task's code makes a pending spec pass for
-   the first time, that spec file goes in the same commit, never in a later cleanup commit.
+6. **Commit, tick and log, in one call.** On `PASS` + smoke green, run the task-done script
+   from the task's worktree, with the commit message on stdin:
 
-7. **Check the box.** Edit `PLAN.md`: `- [ ]` → `- [x]` for the completed task, and add a
-   one-line entry to `BUILD-LOG.md` (commit SHA, what was verified). Commit that change, plus
-   any `screenshots/` (images and GIFs) this task saved, with the task commit or immediately
-   after. `pr-describe` links screenshots by commit, so an uncommitted one is a broken image in the
-   PR. If the builder's report named "any decision the plan left implicit that you had to
-   make" (step 6 of its workflow), such as an assumption, spec deviation, or workaround,
-   append a dated one-line entry to `DECISION-LOG.md` too. Otherwise it is lost when the task
-   ends; `decision-review` depends on it being on disk. Say who decided:
-   `(feature-build, task 3, agent)` for a call the builder made, `(…, user)` for one the
-   user made, such as an answer to a question the task raised. The whole-feature review and
-   `decision-review` treat the two differently. With a draft PR open, push once both commits
-   are in.
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/skills/feature-build/scripts/task-done.mjs" \
+     --plan <plan folder> --task T<n> --verified "<what was verified>" \
+     [--decision "<one line>"]... [--push] <<'EOF'
+   <commit message>
+   EOF
+   ```
 
-8. Next task.
+   `change-build` and `major-upgrade` run it with `--file <their file> --task <n>` instead.
+
+   It commits every change outside the plan folder as the task's one commit, ticks
+   `- [ ] **T<n>**` in `PLAN.md`, adds a `- **T<n>**` line with the commit SHA and the
+   `--verified` text to `BUILD-LOG.md`, adds
+   each `--decision` to `DECISION-LOG.md` with today's date, then commits the plan folder
+   (with any `screenshots/` the task saved) using the task commit's trailers, and pushes with
+   `--push`. It prints one line. On exit 1 the line says what stopped it and what's already
+   committed: fix that and finish the rest by hand. Don't do these steps as separate calls;
+   each one rereads this whole session.
+
+   - **The message** names the task and follows the project's commit conventions (see
+     `git-workflow`). If the task's code makes a pending spec pass for the first time, that
+     spec file is in the tree and goes in the same commit, never a later cleanup commit.
+   - **`--verified`:** what was verified, from the builder, reviewer and smoke-tester reports:
+     test summary lines, review rounds, what the smoke ran, and each saved screenshot with its
+     click path. `pr-describe` links screenshots by commit, so the plan commit must carry them.
+   - **`--decision`:** one per decision the builder's report named that the plan left
+     implicit (step 6 of its workflow): an assumption, spec deviation, or workaround.
+     `decision-review` depends on it being on disk. Say who decided: `(feature-build, task 3,
+     agent)` for a call the builder made, `(…, user)` for one the user made, such as an
+     answer to a question the task raised. The whole-feature review and `decision-review`
+     treat the two differently.
+   - **`--push`** only with a draft PR open.
+
+7. Next task.
 
 ## Finish
 

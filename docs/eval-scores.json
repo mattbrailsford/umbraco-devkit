@@ -247,6 +247,14 @@
     "without": null,
     "withoutDate": null
   },
+  "change-build-task-done-one-call": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "cms-source-content-update-keeps-values": {
     "date": "2026-10-17",
     "runs": 3,
@@ -628,7 +636,7 @@
     "withoutDate": null
   },
   "feature-build-smoke-tester-screens": {
-    "date": "2026-11-13",
+    "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
@@ -637,6 +645,14 @@
   },
   "feature-build-stops-without-checklist": {
     "date": "2026-11-06",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-build-task-done-one-call": {
+    "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
@@ -1912,10 +1928,18 @@
     "withoutDate": null
   },
   "smoke-tester-one-restart": {
-    "date": "2026-11-13",
+    "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 0,
     "with": 92,
+    "without": null,
+    "withoutDate": null
+  },
+  "smoke-tester-one-script": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 0,
+    "with": 100,
     "without": null,
     "withoutDate": null
   },
