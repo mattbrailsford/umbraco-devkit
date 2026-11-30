@@ -32,9 +32,15 @@ follows the project's own security process instead of assuming one.
 
 `$ARGUMENTS` is the GHSA id (`GHSA-xxxx-xxxx-xxxx`) or the security team's ticket id. The
 advisory's key is its GHSA id whenever there is one, because the key names the private fork.
-Given a ticket id, read the ticket (step 1) and look in it for a GHSA id; if there is none,
-ask whether a GitHub advisory exists, and without one the ticket id is the key. Record both
-ids in the advisory file's header.
+Given a ticket id, read the ticket (step 1) and look in it for a GHSA id. If it has none,
+look for the advisory on GitHub yourself before asking: on the code repo when it's public,
+otherwise on the issue tracker repo `CLAUDE.md` names, where a private repo's advisories
+usually sit. List them with `gh api repos/<owner>/<repo>/security-advisories --paginate`,
+which includes drafts and triage for a maintainer, and match on the ticket id, the title or
+the reported issue. When one matches, its GHSA id is the key: don't suggest working from the
+ticket instead. Ask whether an advisory exists only when neither repo has a match or `gh`
+can't read them; without one, the ticket id is the key. Record both ids in the advisory
+file's header.
 
 With an existing advisory file, resume it at its first unfinished step: `notes.mjs --list`
 shows each file's key and the ticket it came from. With nothing, ask for the id. If the user found
