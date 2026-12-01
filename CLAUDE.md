@@ -120,13 +120,14 @@ long answers such as full reviews, so judge with Sonnet:
 
 ```bash
 claude plugin eval plugins/umbraco-devkit --tag <skill-name> --judge-model sonnet --no-publish \
-  --scaffold --allow-tools Write Edit WebFetch Bash
+  --scaffold --allow-tools Write Edit WebFetch Bash SendMessage
 ```
 
 `--scaffold` runs each case's `fixture.sh`, and `--allow-tools` grants the write, web and shell
-tools a case lists in `allowed_tools`. Without them, a case starts in an empty folder, can't
-write its answer, or can't run a skill's script (`markdown-preview`'s comment and approval
-cases reply through `preview.py`), and its scores mean nothing.
+tools a case lists in `allowed_tools`, plus `SendMessage`, which a run otherwise lacks. Without
+them, a case starts in an empty folder, can't write its answer, can't run a skill's script
+(`markdown-preview`'s comment and approval cases reply through `preview.py`), or can't send a
+fix back to a running agent, and its scores mean nothing.
 
 Ask the model to make the change, not review it. Given a short snippet to review, plain
 Claude catches most mistakes, so a review prompt hides what a skill adds. Test review only
@@ -281,8 +282,9 @@ system temp folder, unless it's a process's own state (a server's port, a pid).
 
 ## Architecture: the builder/reviewer gate
 
-`feature-build` dispatches `agents/builder.md` per task, then `agents/reviewer.md` against
-the diff, then one whole-branch review after the last task. `quick-fix` and `change-backport` also dispatch
+`feature-build` hands each task to a runner agent (`feature-build --task`), which dispatches
+`agents/builder.md`, then `agents/reviewer.md` against the diff; the session then runs one
+whole-branch review after the last task. `quick-fix` and `change-backport` also dispatch
 `reviewer`. `major-upgrade` and `change-build` run the same builder/reviewer loop over their
 own checklist file. Both send each task's smoke test and screenshots to `agents/smoke-tester.md`, and
 `feature-design` sends a `builder` spike and a `smoke-tester` try-out to prove an assumption

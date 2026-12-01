@@ -8,7 +8,7 @@ description: >-
   Umbraco product the package uses (Deploy, Forms, Commerce) that ships its new major, beta
   or RC. Not for minor or patch bumps.
 user-invocable: true
-argument-hint: <target CMS major, e.g. 18>
+argument-hint: <target CMS major, e.g. 18> [--task <n>]
 ---
 
 # major-upgrade
@@ -418,8 +418,17 @@ conventions (`git-workflow`): for example `docs: add upgrade plan for v<major>`,
 `docs: refresh upgrade plan for <release>` on a refresh. If the user said yes to a draft PR
 and none is open yet, push the branch and invoke `pr-describe --start` with the upgrade file,
 as `git-workflow`'s "Draft PR while a build runs" says. Its `PR:` line goes at the top of the
-file's "Log" section. Then, for each unchecked task, in order, follow `feature-build`'s loop
-with these differences:
+file's "Log" section. Then, for each unchecked task, in order, dispatch one runner, as
+`feature-build`'s "One runner per task" says, told to invoke `major-upgrade` with
+`<major> --task <n>`, `<n>` being the task's place in the Tasks list. Its report, questions
+and stops work as that section says.
+
+With `--task <n>`, skip everything before the loop: the upgrade file, branch, site and any
+draft PR already exist. Read the `Demo site:` and `PR:` lines from the file's "Log" section,
+run the loop below for task `<n>` alone, and return `feature-build`'s runner report. Never
+ask the user anything yourself; return a question instead.
+
+The runner follows `feature-build`'s loop with these differences:
 
 - **Build.** Give the `builder` the task text, the matching inventory entries (with their
   docs link or CMS PR), and the CMS release tag to read source at. Tell it to invoke
