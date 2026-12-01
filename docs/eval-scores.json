@@ -995,6 +995,14 @@
     "without": null,
     "withoutDate": null
   },
+  "issue-labels-merged-fix": {
+    "date": "2026-12-01",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": 39,
+    "withoutDate": "2026-12-01"
+  },
   "issue-resolve-fold-follow-ups": {
     "date": "2026-11-10",
     "runs": 3,
@@ -1628,7 +1636,7 @@
     "withoutDate": "2026-10-16"
   },
   "pr-review-link-merge": {
-    "date": "2026-11-27",
+    "date": "2026-12-01",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,

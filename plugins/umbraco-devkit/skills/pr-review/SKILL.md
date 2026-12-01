@@ -188,9 +188,11 @@ of checks that only exist *because* the diff came from outside.
     Ask every time: a merge lands on a shared branch. Use the merge method the repo already
     uses (look at how recent PRs were merged, among the methods it allows):
     `gh pr merge <number> --squash`, `--merge` or `--rebase`. Never `--admin`; a required
-    check or review is the repo's rule, not this skill's to skip. If the PR targets a branch
-    other than the default, GitHub doesn't close its linked issues, so close each one with a
-    one-line comment naming the PR, as part of the same yes. Then switch back to the branch
+    check or review is the repo's rule, not this skill's to skip. Then each linked issue
+    gets what `issue-labels`' Label lifecycle says for a merged fix, as part of the same
+    yes. When the project has the `issue-state` Action, it does this itself; otherwise run
+    `issue-labels`' script with `sync-pr <number>`. Either way, report what it did: closed
+    and unlabelled, or left `state/in-progress` because the PR is held. Then switch back to the branch
     you were on before step 3.
 
 ## Hand off

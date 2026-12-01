@@ -36,7 +36,7 @@ draft, never a live action.
    prevent; unlike triage, this isn't a fan-out job.
 3. Get a triage read, never moving straight to fixing an issue nobody's actually read:
    - This session already has an `issue-triage` report for it → use that.
-   - The issue has no state label (see `issue-triage`'s State labels) → invoke `issue-triage`
+   - The issue has no state label (see `issue-labels`' State labels) → invoke `issue-triage`
      (Skill tool) for that one issue first.
    - It has a state label but this session has no report → dispatch one `issue-triager`
      subagent for a fresh read, with the inputs `issue-triage`'s Dispatch section lists.
@@ -87,9 +87,11 @@ but the real judgment stays where it already lives:
   the brief from that and only asks about what's still missing. From there the normal pipeline
   runs: `feature-explore` → `feature-design` → `feature-plan` → `feature-build`.
 
-Either way, this skill hands off and waits — it does not write the fix itself. When a lane
-starts, propose moving the issue to `state/in-progress` with a comment, following
-`issue-triage`'s Tracker comments section. Apply both only on the user's yes.
+Either way, this skill hands off and waits — it does not write the fix itself. The question
+that offers the route also shows the move to `state/in-progress` and its drafted comment,
+following `issue-triage`'s Tracker comments section, so one yes starts the lane and moves the
+label. Apply the label and comment as the lane starts, before any code. A yes to the route
+with the label declined still starts the lane; say the label stays as it was.
 
 Either way, give the lane the bug's repro, as the check the fix must pass: from
 `investigate-bug`'s report if it ran, or else from the issue's latest `Notes for the fix`.
@@ -115,9 +117,13 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
    say that in the comment's notes.
 
 2. If the tracker is GitHub Issues in the same repo as the code, `git-workflow`'s `Closes
-   #123` convention (in the commit/PR body) already closes it on merge. Confirm the reference
-   made it in, and still draft the "Fix landed" comment from `issue-triage`'s Tracker
-   comments section, so the reporter hears what changed, not just a close.
+   #123` convention (in the commit/PR body) closes it on merge, but only when the PR targets
+   the default branch. Confirm the reference made it in, and still draft the "Fix landed"
+   comment from `issue-triage`'s Tracker comments section, so the reporter hears what
+   changed, not just a close. Once the PR merges, `issue-labels`' Label lifecycle says what
+   the issue gets: closed as fixed with its state label removed unless the PR carries the
+   `Hold label`. Without the `issue-state` Action, run `issue-labels`' script with `check`
+   once the user says it merged, and offer its fix.
 3. Otherwise — a separate tracker, or a different repo than the source — draft a resolution
    comment following `issue-triage`'s Tracker comments section: what changed for the
    reporter, in their terms, and a link to the commit or PR. Propose a status (resolved/fixed,
@@ -146,8 +152,8 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
 - One issue per run. No fan-out, no subagent batch — this writes code, indirectly, via the
   mechanisms it calls, and that only happens on one working tree at a time.
 - Never post a tracker comment or change its status without explicit confirmation.
-- Don't change an issue's state label except to `state/in-progress`, and only on the user's
-  yes.
+- Don't change an issue's state label except to `state/in-progress`, or off when it closes
+  after the merge, as `issue-labels`' Label lifecycle says, and only on the user's yes.
 
 ## Hand off
 
