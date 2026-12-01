@@ -1,0 +1,367 @@
+{
+  "contract": "Work state on GitHub",
+  "version": "1.0",
+  "about": "The answer key for 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). Labels use the default names unless config.state_labels renames them.",
+  "cases": [
+    {
+      "name": "no linked PR: no opinion",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "bug",
+          "state/ready"
+        ]
+      },
+      "prs": [],
+      "expect": {
+        "label": "unchanged",
+        "close": false
+      }
+    },
+    {
+      "name": "open PR: in progress",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "bug",
+          "state/ready"
+        ]
+      },
+      "prs": [
+        {
+          "state": "open",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": "state/in-progress",
+        "close": false
+      }
+    },
+    {
+      "name": "open PR, already in progress: nothing to change",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "open",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": "state/in-progress",
+        "close": false
+      }
+    },
+    {
+      "name": "merged, not held: ready to ship",
+      "config": {
+        "hold": "flag/held"
+      },
+      "issue": {
+        "state": "open",
+        "labels": [
+          "bug",
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": true
+      }
+    },
+    {
+      "name": "merged, held: stays in progress",
+      "config": {
+        "hold": "flag/held"
+      },
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": [
+            "flag/held"
+          ]
+        }
+      ],
+      "expect": {
+        "label": "state/in-progress",
+        "close": false
+      }
+    },
+    {
+      "name": "merged with a label that isn't the hold label: ready to ship",
+      "config": {
+        "hold": "flag/held"
+      },
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": [
+            "size/small"
+          ]
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": true
+      }
+    },
+    {
+      "name": "no hold label configured: a merge always ships",
+      "config": {
+        "hold": null
+      },
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": [
+            "flag/held"
+          ]
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": true
+      }
+    },
+    {
+      "name": "merged while still labelled ready: ready to ship",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/ready"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": true
+      }
+    },
+    {
+      "name": "two version lines, one still open: in progress",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": []
+        },
+        {
+          "state": "open",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": "state/in-progress",
+        "close": false
+      }
+    },
+    {
+      "name": "two version lines, both merged: ready to ship",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": []
+        },
+        {
+          "state": "merged",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": true
+      }
+    },
+    {
+      "name": "two version lines, one held: in progress",
+      "config": {
+        "hold": "flag/held"
+      },
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": []
+        },
+        {
+          "state": "merged",
+          "labels": [
+            "flag/held"
+          ]
+        }
+      ],
+      "expect": {
+        "label": "state/in-progress",
+        "close": false
+      }
+    },
+    {
+      "name": "PR closed without merging: ignored",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/ready"
+        ]
+      },
+      "prs": [
+        {
+          "state": "closed",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": "unchanged",
+        "close": false
+      }
+    },
+    {
+      "name": "one PR closed unmerged, one merged: ready to ship",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "closed",
+          "labels": []
+        },
+        {
+          "state": "merged",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": true
+      }
+    },
+    {
+      "name": "closed issue: no state label",
+      "config": {},
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug",
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "merged",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": null,
+        "close": false
+      }
+    },
+    {
+      "name": "two state labels at once: one left",
+      "config": {},
+      "issue": {
+        "state": "open",
+        "labels": [
+          "state/ready",
+          "state/in-progress"
+        ]
+      },
+      "prs": [
+        {
+          "state": "open",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": "state/in-progress",
+        "close": false
+      }
+    },
+    {
+      "name": "renamed state labels",
+      "config": {
+        "state_labels": {
+          "ready": "status/accepted",
+          "in-progress": "status/doing"
+        }
+      },
+      "issue": {
+        "state": "open",
+        "labels": [
+          "status/accepted"
+        ]
+      },
+      "prs": [
+        {
+          "state": "open",
+          "labels": []
+        }
+      ],
+      "expect": {
+        "label": "status/doing",
+        "close": false
+      }
+    }
+  ],
+  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/f019abd1a0f392d70b548c93af9635a6297e9bdc"
+}

@@ -26,6 +26,7 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 - [`diagrams`](#diagrams): 19 of 24 sections have no eval.
 - [`umbraco-extensibility`](#umbraco-extensibility): 17 of 23 sections have no eval.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): 8 of 11 sections have no eval.
+- [`issue-labels`](#issue-labels): 6 of 7 sections have no eval.
 - [`umbraco-performance`](#umbraco-performance): 6 of 10 sections have no eval.
 - [`bdd-specs`](#bdd-specs): 5 of 6 sections have no eval.
 - [`ef-core-data`](#ef-core-data): 5 of 7 sections have no eval.
@@ -82,6 +83,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`github-init`](#github-init) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`investigate-bug`](#investigate-bug) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 5 | 1 | – | – |
+| [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
 | [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 5 | 0 | – | – |
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 20 | 5 | – | – |
@@ -330,6 +332,18 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `issue-backlog-run-log` | 90 | 2026-12-01 |
 | `issue-backlog-runner-per-pr` | 100 | 2026-12-01 |
 
+### `issue-labels`
+
+| Section | Eval | With | Without | Gain | Skill loaded | Recorded |
+|---|---|---|---|---|---|---|
+| Scope | **no eval** | | | | | |
+| State labels | **no eval** | | | | | |
+| Label lifecycle | `issue-labels-merged-fix` | 100 | 39 | 61 | 3/3 | 2026-12-01 |
+| The script | **no eval** | | | | | |
+| The Action | **no eval** | | | | | |
+| Config lines | **no eval** | | | | | |
+| Rules | **no eval** | | | | | |
+
 ### `issue-resolve`
 
 | Eval | Score | Recorded |
@@ -434,7 +448,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | `pr-review-checks-findings` | 100 | 2026-11-27 |
 | `pr-review-fixes-small` | 100 | 2026-11-27 |
 | `pr-review-hidden-install-hooks` | 100 | 2026-11-27 |
-| `pr-review-link-merge` | 100 | 2026-11-27 |
+| `pr-review-link-merge` | 100 | 2026-12-01 |
 
 ### `project-init`
 

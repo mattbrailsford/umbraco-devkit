@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the tests for the code the plugin ships: scripts inside skills (today, markdown-preview's
-# preview server, feature-design's mockup style check and feature-build's task-done script),
+# preview server, feature-design's mockup style check and feature-build's task-done script, issue-labels' label script),
 # the plugin's hooks and its pre-review checks. They're the only parts of the plugin that are code rather than Markdown,
 # so a broken change wouldn't show up anywhere else until someone used it.
 #

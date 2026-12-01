@@ -78,3 +78,4 @@ embargo-gate            # a hook in plugins/umbraco-devkit/hooks/, not a skill
 pre-push                # a git hook name, not a skill
 smoke-tester            # the subagent feature-build and major-upgrade dispatch, not a skill itself
 general-purpose         # Claude Code's built-in subagent type, not a skill
+issue-state             # issue-labels' GitHub Action workflow name, not a skill

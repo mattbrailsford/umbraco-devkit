@@ -152,7 +152,7 @@ Write the report in chat:
 ```
 
 **If the argument was an issue ID**, also draft the issue's update, following
-`issue-triage`'s State labels and Tracker comments sections:
+`issue-labels`' State labels and `issue-triage`'s Tracker comments sections:
 
 - Cause proven → `state/ready`, its notes filled from the report.
 - Can't reproduce, and only the reporter can close the gap → `state/needs-info`, asking for
