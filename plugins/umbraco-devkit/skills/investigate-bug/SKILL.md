@@ -186,12 +186,11 @@ session can find it, and the fix gets tracked. The tracker is in `CLAUDE.md`'s `
 tracker` section; for its fields, see `issue-triage`'s Preflight. No such section: skip the
 draft, and the report stays in chat.
 
-Then pick the route for the fix, for the report's **Route** line:
+Then pick the route for the fix, for the report's **Route** line. Route the best fix, never
+the quick patch:
 
 - **An issue ID with a proven cause**, given or newly drafted: `issue-resolve` with that ID
   and the report, so the fix gets tracked on the issue.
-Route the best fix, never the quick patch:
-
 - **Small fix** (one concern, the size `quick-fix` describes): `quick-fix`, passing it the
   cause, the repro, and the places with the same cause.
 - **Bigger fix with a clear approach**, or one shared fix across several places, with no
