@@ -38,7 +38,7 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 
 A workflow eval scored under 100, so the skill broke one of its own rules.
 
-- [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-open-comments` (56). Read the run, then fix the skill or the grader.
+- [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
 - [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-tries-cms-components` (44). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
 - [`feature-plan`](#feature-plan): `feature-plan-awaits-approval` (67) `feature-plan-offers-preview` (83). Read the run, then fix the skill or the grader.
@@ -70,7 +70,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
-| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 14 | 0 | – | – |
+| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 15 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 1 | 0 | – | – |
@@ -235,15 +235,16 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-asks-before-trunk` | 87 | 2026-11-30 |
 | `feature-build-checks-agent-skills` | 67 | 2026-11-06 |
 | `feature-build-draft-pr-comments` | – | – |
-| `feature-build-fix-round-same-builder` | 100 | 2026-11-30 |
+| `feature-build-fix-round-same-builder` | 67 | 2026-11-30 |
 | `feature-build-live-check-to-smoke-tester` | 100 | 2026-11-30 |
 | `feature-build-names-agent-skills` | 100 | 2026-11-06 |
-| `feature-build-one-demo-site` | 100 | 2026-11-30 |
+| `feature-build-one-demo-site` | 67 | 2026-11-30 |
 | `feature-build-open-comments` | 56 | 2026-11-06 |
 | `feature-build-rethink-after-three-rounds` | 100 | 2026-11-30 |
+| `feature-build-runner-per-task` | 100 | 2026-11-30 |
 | `feature-build-smoke-tester-screens` | 100 | 2026-11-30 |
 | `feature-build-stops-without-checklist` | 100 | 2026-11-06 |
-| `feature-build-task-done-one-call` | 100 | 2026-11-30 |
+| `feature-build-task-done-one-call` | 67 | 2026-11-30 |
 | `feature-build-uses-existing-worktree` | 100 | 2026-11-30 |
 | `feature-build-wrong-worktree` | 100 | 2026-11-30 |
 

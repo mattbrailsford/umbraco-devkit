@@ -281,8 +281,9 @@ system temp folder, unless it's a process's own state (a server's port, a pid).
 
 ## Architecture: the builder/reviewer gate
 
-`feature-build` dispatches `agents/builder.md` per task, then `agents/reviewer.md` against
-the diff, then one whole-branch review after the last task. `quick-fix` and `change-backport` also dispatch
+`feature-build` hands each task to a runner agent (`feature-build --task`), which dispatches
+`agents/builder.md`, then `agents/reviewer.md` against the diff; the session then runs one
+whole-branch review after the last task. `quick-fix` and `change-backport` also dispatch
 `reviewer`. `major-upgrade` and `change-build` run the same builder/reviewer loop over their
 own checklist file. Both send each task's smoke test and screenshots to `agents/smoke-tester.md`, and
 `feature-design` sends a `builder` spike and a `smoke-tester` try-out to prove an assumption

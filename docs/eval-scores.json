@@ -606,8 +606,8 @@
   "feature-build-fix-round-same-builder": {
     "date": "2026-11-30",
     "runs": 3,
-    "skillLoaded": 3,
-    "with": 100,
+    "skillLoaded": 2,
+    "with": 67,
     "without": null,
     "withoutDate": null
   },
@@ -631,7 +631,7 @@
     "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 100,
+    "with": 67,
     "without": null,
     "withoutDate": null
   },
@@ -644,6 +644,14 @@
     "withoutDate": "2026-10-26"
   },
   "feature-build-rethink-after-three-rounds": {
+    "date": "2026-11-30",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-build-runner-per-task": {
     "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
@@ -671,7 +679,7 @@
     "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 100,
+    "with": 67,
     "without": null,
     "withoutDate": null
   },
@@ -1947,7 +1955,7 @@
     "date": "2026-11-30",
     "runs": 3,
     "skillLoaded": 0,
-    "with": 100,
+    "with": 92,
     "without": null,
     "withoutDate": null
   },

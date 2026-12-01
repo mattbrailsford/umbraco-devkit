@@ -128,6 +128,11 @@ and tests, and return `PASS` or `FAIL`. A reviewer that could patch its own find
 stop being a gate. Once every task is built, one more review covers the whole branch, to
 catch problems that build up across tasks.
 
+Each task runs inside its own runner agent, which starts the builder, reviewer and smoke
+tester for that task and reports back in a few lines. The session you talk to only keeps
+those reports, so it stays small however long the plan is, and a question a task raises still
+comes back to you there.
+
 Between the builder and the reviewer, a script runs cheap checks a reviewer shouldn't spend a
 round on: a file that isn't UTF-8, a code comment linking into a plan folder, `unsafeHTML`
 with nothing sanitizing it, a new file git doesn't track. Others catch shortcuts to a green
