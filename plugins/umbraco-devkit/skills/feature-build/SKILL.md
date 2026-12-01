@@ -120,6 +120,24 @@ run the steps below in this session instead. A skill that follows this loop over
 rather than a plan folder (`change-build`, `major-upgrade`) dispatches its runners the same
 way, told to invoke itself with its own argument and `--task <n>`.
 
+**Where a runner is at.** A task can run for a long time with nothing to show in this session.
+So tell each runner to keep one status line in `.umbraco-devkit/runners/<task>.md` (`T3.md`,
+or `<n>.md` for a task list), in this worktree, creating `.umbraco-devkit/.gitignore` holding
+`*` if it isn't there. It overwrites the file, never appends, as each step starts: the step
+and what it's doing in a few words, such as `review round 2: builder fixing 3 findings` or
+`smoke: running the e2e test`. The file's modified time says since when.
+
+- **Asked where things are at**, or prompted to say what it's doing while a runner works,
+  this session reads that file and the modified time, and answers from them:
+  `T3: review round 2, builder fixing 3 findings (since 10:42)`, with the tasks already done.
+  Never just "waiting on background work".
+- **Only that file.** Never read the runner's transcript, its diff or its agents' reports to
+  answer; they're what the runner exists to keep out of this session.
+- **No timer.** Don't check on a runner unasked. It reports when it's done.
+- **Stuck?** A line unchanged for 30 minutes is worth saying so; the user decides whether to
+  stop it.
+- **When it reports,** delete its file. `BUILD-LOG.md` holds the outcome.
+
 ### Running one task (`--task T<n>`)
 
 With `--task`, run Preflight steps 1, 2 and 5 only: the branch, site and draft PR already
