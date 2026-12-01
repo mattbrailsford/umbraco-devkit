@@ -137,6 +137,7 @@ session, the next one would reread all of it. So this session doesn't invoke `pr
 (Agent tool), told to:
 
 - invoke the skill (Skill tool) with the PR number or issue ID;
+- keep a status line as each step starts, as "Where a runner is at" says;
 - where the skill would ask the user anything (a yes to post, push or merge, a route, a
   design question), stop and return the question with what it drafted, instead of asking;
 - return, in under ten lines: **done** (the outcome, and anything it posted, pushed or
@@ -150,6 +151,27 @@ can't start a runner here, invoke the skill in this session instead.
 
 This session keeps only the runners' reports, the board and the run log. Keep `RUN.md`'s
 `## Next` current after each runner reports, so a `/clear` loses nothing.
+
+### Where a runner is at
+
+A review, fix or investigation can run for a long time with nothing to show in this session.
+So tell each runner, and each investigation agent, to keep one status line in
+`runners/<pr-N or issue-N>.md` in the issues folder. Give the full path: an investigation
+works in its own worktree. It overwrites the file, never appends, as each step of its skill
+starts: the step and what it's doing in a few words, such as `building the fix: tests
+running` or `waiting: question about the merge`. The file's modified time says since when.
+The issues folder's preview shows these files as they change.
+
+- **Asked where things are at**, or prompted to say what it's doing while runners work, this
+  session reads those files and their modified times, and answers from them, one line per
+  runner: `#391: review round 2, builder fixing 3 findings (since 10:42)`. Never just
+  "waiting on background work".
+- **Only those files.** Never read a runner's transcript, diff or reports to answer; they're
+  what the runner exists to keep out of this session.
+- **No timer.** Don't check on a runner unasked. It reports when it's done.
+- **Stuck?** A line unchanged for 30 minutes is worth saying so; the user decides whether to
+  stop it.
+- **When it reports,** delete its file. `RUN.md` holds the outcome.
 
 ## The community PR stage
 
@@ -184,7 +206,8 @@ This session keeps only the runners' reports, the board and the run log. Keep `R
    in order.
 3. **Dispatch.** Up to three at a time, unless the user asks for a different number. Each
    one is an Agent tool call with `isolation: "worktree"`, told to invoke `investigate-bug`
-   (Skill tool) with the issue ID and `--unattended`. Send a batch as parallel calls in one message.
+   (Skill tool) with the issue ID and `--unattended`, and to keep a status line as "Where a
+   runner is at" says. Send a batch as parallel calls in one message.
 4. **Gather.** Pull any security flag into its own list, handled as `issue-triage`'s
    Security reports section says. Draft the rest into `issue-triage`'s drafts file, as its
    "The drafts file" section says: issue, outcome (`state/ready`, `state/needs-info`,

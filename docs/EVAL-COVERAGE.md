@@ -38,12 +38,12 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 
 A workflow eval scored under 100, so the skill broke one of its own rules.
 
-- [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
+- [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-runner-per-task` (89) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
 - [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-tries-cms-components` (44). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
 - [`feature-plan`](#feature-plan): `feature-plan-awaits-approval` (67) `feature-plan-offers-preview` (83). Read the run, then fix the skill or the grader.
 - [`git-workflow`](#git-workflow): `git-workflow-pr-reply` (67). Read the run, then fix the skill or the grader.
-- [`issue-backlog`](#issue-backlog): `issue-backlog-community-prs` (87) `issue-backlog-runner-per-pr` (78). Read the run, then fix the skill or the grader.
+- [`issue-backlog`](#issue-backlog): `issue-backlog-community-prs` (87). Read the run, then fix the skill or the grader.
 - [`major-upgrade`](#major-upgrade): `major-upgrade-offers-stopgaps` (67). Read the run, then fix the skill or the grader.
 - [`markdown-preview`](#markdown-preview): `feature-plan-awaits-approval` (67). Read the run, then fix the skill or the grader.
 - [`pr-describe`](#pr-describe): `pr-describe-diagram-readability` (80). Read the run, then fix the skill or the grader.
@@ -243,7 +243,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-one-demo-site` | 67 | 2026-11-30 |
 | `feature-build-open-comments` | 56 | 2026-11-06 |
 | `feature-build-rethink-after-three-rounds` | 100 | 2026-11-30 |
-| `feature-build-runner-per-task` | 100 | 2026-11-30 |
+| `feature-build-runner-per-task` | 89 | 2026-12-01 |
 | `feature-build-smoke-tester-screens` | 100 | 2026-11-30 |
 | `feature-build-stops-without-checklist` | 100 | 2026-11-06 |
 | `feature-build-task-done-one-call` | 67 | 2026-11-30 |
@@ -325,7 +325,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `issue-backlog-board` | 100 | 2026-11-27 |
 | `issue-backlog-community-prs` | 87 | 2026-12-01 |
 | `issue-backlog-org-collaborators` | 100 | 2026-12-01 |
-| `issue-backlog-runner-per-pr` | 78 | 2026-11-30 |
+| `issue-backlog-runner-per-pr` | 100 | 2026-12-01 |
 
 ### `issue-resolve`
 
