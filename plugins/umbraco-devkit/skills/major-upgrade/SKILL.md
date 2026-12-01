@@ -436,7 +436,7 @@ with these differences:
   code.
 - **No task is too small for the gate.** A one-line refresh bump, or one already done in
   other repos, still goes builder then reviewer. A problem you spot yourself in a builder's
-  diff goes to a fresh `builder` as a finding, never into your own edit, and the reviewer
+  diff goes to the task's `builder` as a finding, never into your own edit, and the reviewer
   then reviews the fixed diff.
 - **Smoke.** Keep one demo site for the run, started as `feature-build`'s Preflight "Start
   the demo site once" step does, with its `Demo site:` line at the top of the upgrade file's
@@ -457,8 +457,12 @@ with these differences:
   major. The lines and their phases come from `change-backport`'s "Find the lines". For each
   line, use its demo site or the code at its head. Add the bug to the file's "Backport
   candidates" with yes, no, or unchecked for each line.
-- **Tick and log.** Tick the task in the upgrade file and add its commit SHA to the "Log"
-  section. With a draft PR open, push once both are committed. A decision the inventory left open goes in the file's "Decisions" section.
+- **Commit, tick and log, in one call.** Run `feature-build`'s task-done script with
+  `--file <upgrade file> --task <n>`, `<n>` being the task's place in the Tasks list, in
+  place of `--plan`, as its step 6 says. It commits the task's code, ticks the task, adds its
+  SHA and `--verified` to the "Log" section, adds each `--decision` (one the inventory left
+  open) to "Decisions", and commits the file with its `-screens/` folder. `--push` only with
+  a draft PR open.
 
 ## Finish
 
