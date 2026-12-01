@@ -314,6 +314,10 @@ Rules for the notes:
   them.
 - They're public even when folded, so leave out roadmap, commercial, or customer detail.
 
+**Triage and investigation in one pass.** When an issue is triaged and investigated before
+anything is posted, it gets one comment, not two: the outcome investigation reached, with
+triage's findings (type, area, duplicates checked) folded into that outcome's notes.
+
 ### By outcome
 
 **`state/needs-info`**
@@ -471,5 +475,11 @@ picks `quick-fix`, `change-build` or the pipeline, and drafts the tracker reply 
 before anyone commits to a fix. An issue with a linked open PR goes to `pr-review` with that
 PR number instead — name the skill explicitly, never a generic "review the PR(s)", since a
 busy install can drop skill descriptions from the listing and a bare mention won't route. To
-work the whole tracker through to ready, `issue-backlog` runs triage, decisions,
-community PRs and investigations in order. This skill stops at "here's what I'd do," it doesn't start building.
+clear the whole tracker, `issue-backlog` runs triage and investigation in one pass, then
+builds and merges the approved fixes. This skill stops at "here's what I'd do," it doesn't start building.
+
+- **If another skill started this one**, return the report and the drafts, and stop. That
+  skill decides what to apply and what runs next.
+- **Otherwise**, once the approved updates are applied, offer one next step for each issue
+  left at `state/needs-investigation`: "Want me to investigate #<n> to find the cause and
+  the best fix?", running `investigate-bug` with the ID on a yes.

@@ -1,5 +1,5 @@
 ---
-description: "issue-backlog shows the board, picks the first non-empty stage (triage), and waits for a yes before running it."
+description: "issue-backlog shows the board, writes the run log, and starts triage without stopping to ask, since a run asks only at its two stops."
 tags: [issue-backlog, workflow]
 max_turns: 15
 timeout_seconds: 600

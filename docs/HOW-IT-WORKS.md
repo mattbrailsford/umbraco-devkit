@@ -30,8 +30,13 @@ change):
 Every other skill you run works around those flows and never changes code itself:
 
 - **Finds the work and routes it.** `investigate-bug` proves a bug's cause, then says which
-  flow should fix it. `issue-triage`, `issue-backlog`, and `issue-resolve` take tracker
-  issues from new to a started fix; `issue-backlog` also sends community PRs to `pr-review`.
+  flow should fix it, naming the best fix and which release it fits. `issue-triage` and
+  `issue-resolve` take one issue from new to a started fix. `issue-backlog` clears the whole
+  tracker in one run that stops for you twice: once to approve each issue's approach (triage
+  and investigation done together, one comment per issue), once to review the finished PRs.
+  Between the stops it builds every approved fix on every supported version line, reviews
+  community PRs with `pr-review`, and keeps labels in step without asking; a yes at the
+  second stop merges every line of a fix, and a no sends it back.
   `issue-labels` keeps each issue's state label in step: it says which skill sets which
   label, and its GitHub Action closes an issue the moment its fix merges, unless the PR is
   held back.

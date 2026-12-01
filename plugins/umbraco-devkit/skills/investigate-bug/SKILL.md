@@ -147,9 +147,28 @@ Write the report in chat:
 **Cause:** <the cause, at file:line> (<CMS tag or commit, if relevant>)
 **Evidence:** <the check that proved it, and its result>
 **Same cause elsewhere:** <file:line per place, or "none found">
-**Suggested fix:** <one or two lines, and the test that should guard it>
+**Best fix:** <one or two lines, and the test that should guard it>
+**Release:** <patch | minor | major | needs a design>, because <one line>
+**Quick patch:** <one line, and what it leaves broken, or "none">
 **Route:** <quick-fix | change-build | feature-explore | upstream CMS issue>, because <one line>
 ```
+
+**The best fix** is the one that's best for the system, not the fastest to ship: it removes
+the cause where it lives, in the layer that produces the bad value or makes the wrong call,
+as `quick-fix`'s step 3 describes, and covers the places with the same cause. Never shrink
+it to fit a release or a lane.
+
+**The release** it fits, by semver: `patch` when it changes no public API and breaks
+nothing a site relies on; `minor` when it adds public API or behavior a site could notice
+and opt into; `major` when it breaks a public contract (a signature, a manifest `alias`, a
+stored format); `needs a design` when the way to fix it isn't settled. A database change
+that can't go in a patch release is `minor` at least. This line decides whether the fix
+ships in the next patch or waits.
+
+**A quick patch** goes in the report only when the best fix doesn't fit a patch release: the
+narrowest change that stops the symptom now, and what it leaves broken. Recommend one of the
+two in a line; never choose. If a quick patch is chosen, it's made as a stopgap the way
+`quick-fix`'s step 3 says.
 
 **If the argument was an issue ID**, also draft the issue's update, following
 `issue-labels`' State labels and `issue-triage`'s Tracker comments sections:
@@ -171,6 +190,8 @@ Then pick the route for the fix, for the report's **Route** line:
 
 - **An issue ID with a proven cause**, given or newly drafted: `issue-resolve` with that ID
   and the report, so the fix gets tracked on the issue.
+Route the best fix, never the quick patch:
+
 - **Small fix** (one concern, the size `quick-fix` describes): `quick-fix`, passing it the
   cause, the repro, and the places with the same cause.
 - **Bigger fix with a clear approach**, or one shared fix across several places, with no

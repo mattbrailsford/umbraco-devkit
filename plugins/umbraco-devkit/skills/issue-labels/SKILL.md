@@ -145,6 +145,8 @@ says "releasing" or "released". Some teams tag to trigger the deploy, others aft
 ## Rules
 
 - Never write a state label or close an issue without the user's yes, except through the
-  Action the project installed for that.
+  Action the project installed for that. A backlog run the user started is that yes for
+  the label changes its own work makes, as `issue-backlog`'s "Tracker writes in a run" says;
+  a close still waits for the user.
 - Never write a label from the team's tracking tool, and never copy its stage rules.
 - Merge-time label changes go through the script, never worked out by hand.

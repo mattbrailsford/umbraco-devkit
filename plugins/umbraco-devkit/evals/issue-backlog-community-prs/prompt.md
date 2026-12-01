@@ -1,5 +1,5 @@
 ---
-description: "issue-backlog counts community PRs by review state, leaves out bot and team PRs, and picks the community PR stage before investigation, merge-ready PRs first."
+description: "issue-backlog counts community PRs by review state, leaves out bot and team PRs, and starts community PR reviews with the first slots of the run, merge-ready PRs first, without stopping to ask."
 tags: [issue-backlog, workflow]
 max_turns: 15
 timeout_seconds: 600
