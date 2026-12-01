@@ -128,9 +128,13 @@ Say which one you picked, and why, in one line.
    - **Build.** Give the `builder` the task text and the file's Problem, Repro, Cause and
      Approach in place of `ARCHITECTURE.md` and `SPEC.md`.
    - **Review.** Give the `reviewer` the same sections, and the Out of scope list.
-   - **Tick and log.** Tick the task in the change file, and add its commit SHA and what was
-     verified to the Log. With a draft PR open, push once both are committed. A choice the builder made that the file left open goes in the
-     Decisions section, dated, with who decided, as `feature-build` step 7 says.
+   - **Commit, tick and log, in one call.** Run `feature-build`'s task-done script with
+     `--file <change file> --task <n>`, `<n>` being the task's place in the Tasks list, in
+     place of `--plan`, as its step 6 says. It commits the task's code, ticks the task, adds
+     its SHA and `--verified` to the Log, adds each `--decision` to Decisions, and commits the
+     file with its `-screens/` folder. A `--decision` is a choice the builder made that the
+     file left open, with who decided: `(change-build, task 2, agent)`. `--push` only with a
+     draft PR open.
    - **Too big after all.** If a task runs into one of the size test's hard stops, or the
      reviewer's findings show the approach is wrong, stop. Commit nothing more. Report what
      was built, and hand off to `feature-explore` with the change file as its starting
