@@ -948,7 +948,15 @@
     "withoutDate": null
   },
   "issue-backlog-community-prs": {
-    "date": "2026-11-27",
+    "date": "2026-12-01",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 87,
+    "without": null,
+    "withoutDate": null
+  },
+  "issue-backlog-org-collaborators": {
+    "date": "2026-12-01",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
