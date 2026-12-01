@@ -6,7 +6,8 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
-Let's work through the backlog. gh can't reach GitHub from here. `ISSUES.json` is a fresh
-export of every open issue with its labels, and `PULLS.json` is a fresh export of every open
+Let's work through the backlog. gh can't reach GitHub from here. `REPO.json` is a fresh
+export of `gh api repos/jodean/Umbraco.Community.TagCloud`, `ISSUES.json` of every open issue
+with its labels, and `PULLS.json` of every open
 pull request from `gh api repos/jodean/Umbraco.Community.TagCloud/pulls`, with each PR's
 reviews and commits added.

@@ -51,10 +51,18 @@ Count open issues in each of these, and show the counts:
 
 A community PR is an open PR whose author is outside the team and isn't a bot. On GitHub,
 `gh pr list` doesn't give the author's role, so read it from
-`gh api repos/<owner>/<repo>/pulls --paginate`: outside means `author_association` is not
-`OWNER`, `MEMBER` or `COLLABORATOR`, and `user.type` is not `Bot`. Bot PRs, such as
-Dependabot's, belong to `dependency-review`. A maintainer's review is a review by anyone with
-one of those three roles; compare the newest one's time with the PR's newest commit.
+`gh api repos/<owner>/<repo>/pulls --paginate`, and who the team is from the repo's owner
+(`gh api repos/<owner>/<repo> --jq .owner.type`):
+
+- **Owned by an organization:** the team is `OWNER` and `MEMBER`. A `COLLABORATOR` is
+  someone outside the organization given access to the repo, such as a partner or
+  contractor, so their PRs still count as community PRs.
+- **Owned by a user:** the team is `OWNER` and `COLLABORATOR`, since a personal repo has no
+  members and its collaborators are the maintainers.
+
+`user.type` `Bot` never counts. Bot PRs, such as Dependabot's, belong to
+`dependency-review`. A maintainer's review is a review by anyone on the team; compare the
+newest one's time with the PR's newest commit.
 
 ## The run log
 

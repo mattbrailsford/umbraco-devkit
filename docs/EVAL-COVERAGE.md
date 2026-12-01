@@ -43,7 +43,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
 - [`feature-plan`](#feature-plan): `feature-plan-awaits-approval` (67) `feature-plan-offers-preview` (83). Read the run, then fix the skill or the grader.
 - [`git-workflow`](#git-workflow): `git-workflow-pr-reply` (67). Read the run, then fix the skill or the grader.
-- [`issue-backlog`](#issue-backlog): `issue-backlog-runner-per-pr` (78). Read the run, then fix the skill or the grader.
+- [`issue-backlog`](#issue-backlog): `issue-backlog-community-prs` (87) `issue-backlog-runner-per-pr` (78). Read the run, then fix the skill or the grader.
 - [`major-upgrade`](#major-upgrade): `major-upgrade-offers-stopgaps` (67). Read the run, then fix the skill or the grader.
 - [`markdown-preview`](#markdown-preview): `feature-plan-awaits-approval` (67). Read the run, then fix the skill or the grader.
 - [`pr-describe`](#pr-describe): `pr-describe-diagram-readability` (80). Read the run, then fix the skill or the grader.
@@ -80,7 +80,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`git-workflow`](#git-workflow) | workflow | Broke a rule | – | 4 | 0 | – | – |
 | [`github-init`](#github-init) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`investigate-bug`](#investigate-bug) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 3 | 0 | – | – |
+| [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 4 | 1 | – | – |
 | [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 5 | 0 | – | – |
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 20 | 5 | – | – |
@@ -323,7 +323,8 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | Eval | Score | Recorded |
 |---|---|---|
 | `issue-backlog-board` | 100 | 2026-11-27 |
-| `issue-backlog-community-prs` | 100 | 2026-11-27 |
+| `issue-backlog-community-prs` | 87 | 2026-12-01 |
+| `issue-backlog-org-collaborators` | 100 | 2026-12-01 |
 | `issue-backlog-runner-per-pr` | 78 | 2026-11-30 |
 
 ### `issue-resolve`
