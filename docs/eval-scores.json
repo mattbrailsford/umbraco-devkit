@@ -971,6 +971,14 @@
     "without": null,
     "withoutDate": null
   },
+  "issue-backlog-parallel-fixes": {
+    "date": "2026-12-01",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "issue-backlog-run-log": {
     "date": "2026-12-01",
     "runs": 3,

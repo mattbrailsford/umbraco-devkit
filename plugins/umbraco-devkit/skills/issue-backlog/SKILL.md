@@ -21,8 +21,8 @@ that owns it.
 
 - IN: count issues by state and community PRs by review state, suggest the next stage, run
   it through its owning skill, run investigations in parallel and gather their results,
-  apply the tracker updates the user approves, start PR reviews and fixes one at a time,
-  keep a run log the user can watch.
+  apply the tracker updates the user approves, start PR reviews one at a time and fixes
+  side by side, each fix in its own worktree, keep a run log the user can watch.
 - OUT: triage judgments (`issue-triage`), reviewing, linking and merging a PR (`pr-review`),
   proving a cause (`investigate-bug`), the fix itself and its tracker updates
   (`issue-resolve`), and any tracker write the user hasn't approved.
@@ -197,8 +197,8 @@ session, the next one would reread all of it. So this session doesn't invoke `pr
 - return, in under ten lines: **done** (the outcome, and anything it posted, pushed or
   merged on a yes the user gave), **stopped** (why, and what's left), or **question**.
 
-It waits for each runner before the next. Never two at once: both work in this working tree.
-On a question, ask the user, then send the answer to the same runner with `SendMessage` to
+PR reviews run one at a time: `pr-review` checks the PR out in this working tree. Fixes run
+side by side, each in a worktree of its own, as the fix stage says. On a question, ask the user, then send the answer to the same runner with `SendMessage` to
 its agent ID, so it carries on with what it has loaded. A yes counts only for what the
 question showed. Start a new runner only when that one can't be reached. If the Agent tool
 can't start a runner here, invoke the skill in this session instead.
@@ -273,19 +273,40 @@ The issues folder's preview shows these files as they change.
 
 ## The fix stage
 
-1. Sort the `state/ready` issues the same way as the investigation queue, and show the order.
-   The user can pick a different one.
-2. Run `issue-resolve` for the first one, in a runner as "One runner per PR or fix" says.
-   One at a time: a fix leaves real changes for the user to review, so it
-   never runs in parallel.
-3. When the runner reports done or stopped, show the board again and offer the next ready issue.
-   Count the issue as cleared only once it closes, and name any issues it split off, so the
-   board shows the net change.
+Fixes are the slowest stage: each one builds, tests and reviews, often for hours. Run them
+side by side, so one long fix doesn't hold up the rest.
+
+1. **Order the queue.** Sort the `state/ready` issues the same way as the investigation
+   queue, and show the order. The user can reorder it or pick a few.
+2. **Check parallel is safe.** The same demo site checks as the investigation stage. If
+   either fails, run the fixes one at a time instead, each still in its own worktree.
+3. **Dispatch.** Up to three runners at once, unless the user asks for a different number,
+   sent as parallel Agent calls in one message. Each one is a runner as "One runner per PR
+   or fix" says, and its brief adds:
+   - **Its own worktree, first.** Before invoking `issue-resolve`, pick a short kebab-case
+     slug from the issue's title, and make a worktree from the main checkout on a branch
+     named for it (`fix/<slug>`, or the project's `vN/` form), as `git-workflow`'s "A
+     worktree on a different branch starts from the main checkout" says. Then invoke
+     `issue-resolve` from that worktree, with the issue ID and the note "use `<slug>` as the
+     slug". Every lane then builds there, as `git-workflow`'s "Already in a worktree made
+     for this work" says, and nothing touches trunk. A `quick-fix` there commits on that
+     branch, and lands through a PR like the other lanes.
+   - **Never the main checkout.** Don't edit files in it or switch its branch: the other
+     runners make their worktrees from it.
+4. **Keep the slots full.** When a runner reports done or stopped, start the next issue in
+   the queue, so the set number keep running until the queue is empty.
+5. **Questions from several runners.** Ask the user one at a time, oldest first. List the
+   others under "Needs you" in the run log until their turn. Send each answer to the runner
+   that asked.
+6. **Count what cleared.** Show the board again as each runner reports. Count an issue as
+   cleared only once it closes, and name any issues it split off, so the board shows the net
+   change.
 
 ## Rules
 
 - Never write to the tracker without the user's yes, as `issue-triage`'s Rules say.
-- Never fix anything itself. Ready issues go to `issue-resolve` in a runner, one at a time.
+- Never fix anything itself. Ready issues go to `issue-resolve` in runners, each in its own
+  worktree.
 - Never review or merge a PR itself. Community PRs go to `pr-review` in a runner, one at a
   time.
 - Never run the next stage without saying what it is and getting a yes. A stage can mean
