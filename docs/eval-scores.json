@@ -31,6 +31,14 @@
     "without": null,
     "withoutDate": null
   },
+  "advisory-fix-update-post": {
+    "date": "2026-12-01",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 80,
+    "without": 0,
+    "withoutDate": "2026-12-01"
+  },
   "advisory-fix-version-ranges": {
     "date": "2026-11-25",
     "runs": 3,

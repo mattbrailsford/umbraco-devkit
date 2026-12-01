@@ -38,6 +38,7 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 
 A workflow eval scored under 100, so the skill broke one of its own rules.
 
+- [`advisory-fix`](#advisory-fix): `advisory-fix-update-post` (80). Read the run, then fix the skill or the grader.
 - [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-runner-per-task` (89) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
 - [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-tries-cms-components` (44). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
@@ -63,7 +64,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 | Skill | Kind | Status | Best gain | Evals | Real bugs | Sections covered | Context |
 |---|---|---|---|---|---|---|---|
-| [`advisory-fix`](#advisory-fix) | workflow | Keeps its rules | – | 5 | 0 | – | – |
+| [`advisory-fix`](#advisory-fix) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
 | [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`change-build`](#change-build) | workflow | Keeps its rules | – | 5 | 0 | – | – |
@@ -137,6 +138,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | `advisory-fix-asks-security-process` | 100 | 2026-11-25 |
 | `advisory-fix-embargo-before-code` | 100 | 2026-11-25 |
 | `advisory-fix-severity-timing` | 100 | 2026-11-25 |
+| `advisory-fix-update-post` | 80 | 2026-12-01 |
 | `advisory-fix-version-ranges` | 100 | 2026-11-25 |
 
 ### `bdd-specs`
