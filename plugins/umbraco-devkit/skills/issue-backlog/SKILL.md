@@ -196,8 +196,9 @@ session, the next one would reread all of it. So this session doesn't invoke `pr
   merged on a yes the user gave), **stopped** (why, and what's left), or **question**.
 
 PR reviews run one at a time: `pr-review` checks the PR out in this working tree. Fixes run
-side by side, each in a worktree of its own, as the fix stage says. On a question, ask the user, then send the answer to the same runner with `SendMessage` to
-its agent ID, so it carries on with what it has loaded. A yes counts only for what the
+side by side, each in a worktree of its own, as the fix stage says. On a question, ask the
+user, then send the answer to the same runner with `SendMessage` to its agent ID, so it
+carries on with what it has loaded. A yes counts only for what the
 question showed. Start a new runner only when that one can't be reached. If the Agent tool
 can't start a runner here, invoke the skill in this session instead.
 
