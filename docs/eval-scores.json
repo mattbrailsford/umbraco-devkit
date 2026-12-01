@@ -940,7 +940,7 @@
     "withoutDate": null
   },
   "issue-backlog-board": {
-    "date": "2026-11-27",
+    "date": "2026-12-01",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
@@ -960,6 +960,14 @@
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "issue-backlog-run-log": {
+    "date": "2026-12-01",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 90,
     "without": null,
     "withoutDate": null
   },
