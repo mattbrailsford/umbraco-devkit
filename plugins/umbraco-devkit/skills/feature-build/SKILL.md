@@ -5,7 +5,7 @@ description: >-
   subagent gates, and each task commits only on pass. Use once feature-plan has an ordered
   task list and it's time to write code.
 user-invocable: true
-argument-hint: "[feature slug or plan folder path, optional]"
+argument-hint: "[feature slug or plan folder path, optional] [--task T<n>]"
 ---
 
 # feature-build
@@ -98,6 +98,35 @@ doesn't replace the whole-feature review (see "Finish"); the two catch different
 For each task still unchecked (`- [ ]`) in `PLAN.md`, in order, top to bottom. With a draft
 PR open, first read its new comments, as `git-workflow`'s "Draft PR while a build runs" says:
 a comment asking for a change stops the loop here, before the next task starts.
+
+**One runner per task.** This session doesn't run a task's steps itself. It dispatches one
+`general-purpose` agent (Agent tool, model sonnet) per task, told to invoke `feature-build`
+with `<plan folder> --task T<n>`, and waits for it before the next task. Never two at once.
+A task's builder, checks, review rounds and smoke reports then stay in the runner, and this
+session keeps one short report per task, so the last task costs no more than the first.
+
+The runner returns one of these, in under ten lines:
+
+- **Done:** the task commit's SHA and the `--verified` line.
+- **Stopped:** the task, why (a gate still failing after the rethink round, a design that's
+  wrong, a check that can't run), its findings, and what's committed.
+- **Question:** what it needs the user to decide, and where it left the task.
+
+On a question, ask the user, then send the answer to the same runner with `SendMessage` to
+its agent ID, so it carries on with its builder and findings intact. Start a new runner only
+when that one can't be reached; the "Resuming mid-task" rule picks up its uncommitted
+changes. On stopped, stop the loop and report. If the Agent tool can't start a runner here,
+run the steps below in this session instead. A skill that follows this loop over its own file
+rather than a plan folder (`change-build`, `major-upgrade`) dispatches its runners the same
+way, told to invoke itself with its own argument and `--task <n>`.
+
+### Running one task (`--task T<n>`)
+
+With `--task`, run Preflight steps 1, 2 and 5 only: the branch, site and draft PR already
+exist. Read the `Demo site:` and `PR:` lines from `BUILD-LOG.md`. Then run steps 1 to 6 below
+for that task alone, and return the report above. Never ask the user anything yourself: the
+loop's session is the one they're talking to, so return a question instead. The "Rules" below
+apply to the runner as they would to this session.
 
 1. **Build.** If the task changes an existing screen, first dispatch a `smoke-tester` to
    capture it as `screenshots/<screen>-before.png`, with the screen's click path. Once the
@@ -225,7 +254,7 @@ a comment asking for a change stops the loop here, before the next task starts.
      treat the two differently.
    - **`--push`** only with a draft PR open.
 
-7. Next task.
+7. **Report** to the loop, as "One runner per task" says.
 
 ## Finish
 
@@ -277,8 +306,9 @@ To click through the finished feature on the demo site before merging, use `pr-d
   `README.md`: the index links `BUILD-LOG.md` from its footer, and `PLAN.md`'s checkboxes show
   progress.
 - **Keep this session small.** It runs every task, so whatever it reads stays in context
-  for every later turn, and a long build fills it. Read the plan folder's files, the agents'
-  reports and short command output. Never open an image, a diff or a full build or test log
+  for every later turn, and a long build fills it. That's why each task goes to a runner.
+  Between tasks, read the runner's report and the PR's new comments, nothing more. Inside a
+  runner, read the plan folder's files, the agents' reports and short command output. Never open an image, a diff or a full build or test log
   here: the agents read those and report back. Ask each agent for a short report that points
   at files and lines instead of pasting code or output.
 - The orchestrator may investigate directly: read docs, call an endpoint, read a few lines of
