@@ -6,7 +6,8 @@ description: >-
   PRs. Triages and investigates in one pass, builds every approved fix on every supported
   version line unattended, then merges what the user approves. Use for "process the
   backlog", "work through the backlog", "what's next on the tracker" or "get the community
-  PRs merged". For one known issue, use `issue-triage`, `investigate-bug` or
+  PRs merged", and when picking a run back up, such as answering its approvals or PR
+  review ("yes to #80, no to #84"). For one known issue, use `issue-triage`, `investigate-bug` or
   `issue-resolve`; for one PR, `pr-review`.
 user-invocable: true
 argument-hint: "[part to run: triage | decisions | investigate | prs | fix | review, optional]"
@@ -156,6 +157,10 @@ argument narrows it to one part:
    back at the next stop 2.
 
 The run ends when Build's queue is empty and stop 2 has nothing left on it.
+
+**Picking a run back up**, such as the user answering a stop in a fresh session, starts by
+reading `RUN.md` and the drafts file. The answers refer to their rows: act on the PRs,
+lines and drafts written there, by number, never on placeholders.
 
 ## Assess: triage and investigation in one pass
 
