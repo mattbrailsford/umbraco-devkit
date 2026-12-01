@@ -117,7 +117,8 @@ its agent ID, so it carries on with its builder and findings intact. Start a new
 when that one can't be reached; the "Resuming mid-task" rule picks up its uncommitted
 changes. On stopped, stop the loop and report. If the Agent tool can't start a runner here,
 run the steps below in this session instead. A skill that follows this loop over its own file
-rather than a plan folder runs steps 1 to 6 in its own session: the runner reads a plan folder.
+rather than a plan folder (`change-build`, `major-upgrade`) dispatches its runners the same
+way, told to invoke itself with its own argument and `--task <n>`.
 
 ### Running one task (`--task T<n>`)
 
