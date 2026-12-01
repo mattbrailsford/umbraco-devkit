@@ -15,6 +15,11 @@ function ownTextNodes(block) {
 
 export const ownText = block => ownTextNodes(block).map(n => n.nodeValue).join('');
 
+// The line breaks between a table row's cells count as text, so words in two cells stay apart,
+// but nothing may go in them: anything a row holds outside a cell becomes a cell of its own and
+// pushes the rest of the row one column to the right.
+const betweenCells = n => n.parentElement.matches('tr, thead, tbody, tfoot, table');
+
 // Wrap stretches of a block's own text ([start, end) in ownText) in marks, even where a
 // stretch runs across bold, a link or code.
 export function wrapText(block, ranges, className) {
@@ -24,7 +29,7 @@ export function wrapText(block, ranges, className) {
     const len = n.nodeValue.length;
     for (const [a, b] of ranges) {
       const from = Math.max(a, offset), to = Math.min(b, offset + len);
-      if (from < to) cuts.push([n, from - offset, to - offset]);
+      if (from < to && !betweenCells(n)) cuts.push([n, from - offset, to - offset]);
     }
     offset += len;
   }
@@ -45,7 +50,9 @@ export function insertText(block, offset, nodes) {
   let at = 0;
   for (const n of ownTextNodes(block)) {
     if (offset <= at + n.nodeValue.length) {
-      n.splitText(offset - at).before(...nodes);
+      // Between two cells, it goes at the start of the next one (or the end of the last).
+      if (betweenCells(n)) n.nextElementSibling ? n.nextElementSibling.prepend(...nodes) : n.previousElementSibling?.append(...nodes);
+      else n.splitText(offset - at).before(...nodes);
       return;
     }
     at += n.nodeValue.length;
