@@ -260,13 +260,24 @@ Every update to the security team or update channel is a draft. Show it, and pos
 yes, through the tool the Security process names. Updates may describe the issue only when
 the channel is private.
 
+Write each update from `templates/update.md`: the same sections in the same order every
+time, leaving out any with nothing to say yet, and asks last.
+
+A release date goes in an update only once the user has agreed it. The Release timing gives
+the earliest a fix may ship, not when it will: releases are often held back to a shared day,
+so sites don't have to upgrade every week for each advisory. Until a date is agreed, the
+update says "TBD" and names no date anywhere, not even as a proposal or the earliest
+possible. Ask the user for the date in chat, next to the draft, giving the earliest the
+Release timing allows.
+
 ### 9. Release
 
 1. **Check the numbers.** Compare the versions the release will produce with step 5's table
    and with what the security team was told. Any difference goes back to them before release.
-2. **Agree the time.** Propose the release date the Release timing gives for this severity
-   (a fixed weekday, a notice period, a blog post ahead), then ask for the date and time and
-   who approves it (the Security process names who).
+2. **Agree the time.** Ask for the release date and time, and who approves it (the Security
+   process names who). Say the earliest the Release timing allows for this severity (a fixed
+   weekday, a notice period, a blog post ahead), and ask whether it's held for a shared
+   release day. Never assume the earliest date.
 3. **Draft the advisory.** Gather everything the advisory could use into the advisory
    file's Advisory section, in GitHub's advisory fields, and send it all to the security
    team as a draft update (step 8) before the release date, whatever else is still open.
