@@ -66,47 +66,101 @@ newest one's time with the PR's newest commit.
 
 ## The run log
 
-A run scrolls out of sight in chat. Keep the board and every issue the run touches in one
-file the user can keep open beside it.
+A run scrolls out of sight in chat. Keep one file the user can keep open beside it that
+answers, at a glance: what's running now, what needs them, what's next, how far the run has
+come, and where every issue it touched stands.
 
 - **Where.** `RUN.md` in the issues folder `issue-triage` keeps its drafts in (its "The
   drafts file" section), so one preview shows both the run and what's waiting for approval.
   Git ignores that folder, so the log is never committed.
 - **Start.** Write it as soon as the board is counted, before asking about the first stage.
-  If a `RUN.md` from earlier today exists, keep its rows: the run was cut short, by a `/clear`
-  or a closed session, and is picking up again. Otherwise start it empty.
+  If a `RUN.md` from earlier today exists, keep its rows and its starting counts: the run was
+  cut short, by a `/clear` or a closed session, and is picking up again. Otherwise start it
+  empty.
 - **Keep it current.** Rewrite it after every change, not at the end of a stage: the board
   when it's counted again, a row as each issue gets a result (each investigation as it
-  returns, not when the batch ends), and its status once the user approves or skips it. A
-  PR's row changes at each step of its review, not only when the review ends.
-- **Shape.** The date it started, then:
-  - The board, as a table of counts. Link each count to the tracker's own list of those
-    issues, when the tracker has a filtered list a link can open. On GitHub that's an issue
-    search for open issues with the row's labels, such as
-    `https://github.com/<owner>/<repo>/issues?q=is:issue+is:open+label:state/ready`:
-    several labels in one row join with commas (`label:state/needs-info,state/blocked`),
-    and To triage excludes every state label (`-label:state/ready` for each). A PR row links
-    to the open PR list (`https://github.com/<owner>/<repo>/pulls`). The tracker
-    link shows every issue with the label, so it can differ from a count that leaves some out.
-  - `## Issues this run`: one row per issue, ordered by issue number, so one that opens
-    mid-run lands in its place. Issue number, linked to the issue on the tracker, and title, stage,
-    the result in a few words, the state label it gets, and its status: `drafted`,
-    `applied` or `skipped`. A `drafted` status links to that issue's draft
-    (`DRAFTS.md#<number>`); drop the link once it's applied or skipped.
-  - `## PRs this run`: one row per community PR the run touches, ordered by PR number. PR
-    number, linked to the PR, and title, the issue it fixes (linked, or "none"), what was
-    fixed here in a few words (or "nothing"), and its status: `reviewing`, `waiting on you`,
-    `sent back`, `merged` or `skipped`. A PR that's pushed and approved but can't merge yet
-    (a check failed) says so in place of a status.
-  - `## Waiting on you`: questions the user hasn't answered yet, and a link to
-    `DRAFTS.md` while it holds updates waiting for approval, or "Nothing."
-  - `## Next`: the stage to run next and its queue in the order the user chose, with
-    anything they skipped, so a fresh session carries on where this one stopped.
-- **Security reports.** A flagged issue gets its number and "security report" only, never
-  the title or details, as `issue-triage`'s Security reports section says.
-- **Show it.** After the first write, offer to open the issues folder with
-  `markdown-preview`, scoped to the folder, as its "Offering a preview" section says. Give
-  the file's path too, for an editor. The page refreshes on each write.
+  returns, not when the batch ends), a runner's step as it changes, and an issue's place once
+  the user approves or skips its update. A PR's row changes at each step of its review, not
+  only when the review ends.
+
+### Shape
+
+In this order. Each part is short; the top three lines are the ones read most.
+
+1. **Title and dates.** `# Backlog run: <repo>`, then the date it started and the time of
+   the last update.
+2. **Three lines, always present:**
+   - `Now:` what is running, each with its step and since when, from the runners' status
+     files ("Where a runner is at"): `fixing #928, task 1 of 2 (since 10:02)`. "Nothing
+     running" when idle.
+   - `You:` how many things are under "Needs you", or "nothing".
+   - `Next:` the next stage and its first two or three items in the user's order, so a fresh
+     session carries on where this one stopped.
+3. **Stages.** One line, every stage in "Pick the next stage" order, each marked done (✓),
+   running (▶, with how far: `Fix (1 of 3)`), still to do (○, with how many), or skipped.
+4. **`## Needs you`.** Every open question, every update waiting in `DRAFTS.md` (linked to
+   its entry), and every label that doesn't match (below). "Nothing." when empty. It sits
+   above the tables because it's the only part that waits on the user.
+5. **`## Progress`.** The board as a table with two count columns, `At start` and `Now`,
+   plus one row for issues closed and PRs merged this run. Link each row's name to the
+   tracker's own list, when the tracker has a filtered list a link can open. On GitHub
+   that's an issue search for open issues with the row's labels, such as
+   `https://github.com/<owner>/<repo>/issues?q=is:issue+is:open+label:state/ready`: several
+   labels in one row join with commas (`label:state/needs-info,state/blocked`), and To
+   triage excludes every state label (`-label:state/ready` for each). A PR row links to the
+   open PR list (`https://github.com/<owner>/<repo>/pulls`). The tracker link shows every
+   issue with the label, so it can differ from a count that leaves some out.
+6. **`## Issues`.** Every issue the run touched, grouped by where it is now, not by the
+   stage that touched it. Within a group, order by issue number, except To do.
+   - `### In progress`: being investigated or fixed now.
+   - `### To do`: the queue, numbered in the order the user chose.
+   - `### Waiting on someone else`: a reporter, an upstream fix, a release, a contributor.
+   - `### Done`: closed this run, or settled with nothing more to do in it.
+
+   Each row: issue number, linked, and title; where it is in a few plain words (`building the
+   fix, task 1 of 2`, `fix merged, waiting for 18.2.1`), with a link to its PR if it has one;
+   and its state label on the tracker. Keep PR links, branches and causes out of the "where"
+   words beyond that; the issue holds them.
+7. **`## PRs`.** One row per community PR the run touches, ordered by PR number. PR number,
+   linked, and title, the issue it fixes (linked, or "none"), what was fixed here in a few
+   words (or "nothing"), and one status word: `reviewing`, `waiting on you`, `sent back`,
+   `merged`, `closed` or `skipped`. A PR that's approved but can't merge yet (a check failed)
+   says so in place of a status.
+
+A group or table with nothing in it says "None." rather than being left out, so the user
+can tell empty from forgotten.
+
+### Labels match the work
+
+Each time the log is rewritten, read each touched issue's state label and open or closed
+state from the tracker, and check it against where the issue is:
+
+| Where it is | Its label should be |
+|---|---|
+| A fix lane started (a runner is fixing it, or a PR for it is open) | `state/in-progress` |
+| Investigation proved the cause, nothing started yet | `state/ready` |
+| Fix merged, not in a shipped release | no state label, as `issue-triage`'s "Already fixed?" says |
+| Closed | nothing to check |
+
+A mismatch shows `⚠` beside the label in its row, and a line under "Needs you" with the
+update to fix it, drafted into `DRAFTS.md` as `issue-triage`'s Tracker comments section
+says. Apply it only on the user's yes.
+
+The usual cause is a runner's question that carried a tracker update, such as
+`issue-resolve` asking to move an issue to `state/in-progress` as its lane starts. When a
+runner returns a question with a tracker update in it, draft that update into `DRAFTS.md`
+and list it under "Needs you" at once, before asking the user, so it can't be lost in chat.
+
+### Security reports
+
+A flagged issue or PR gets its number and "security report" only, never the title or
+details, as `issue-triage`'s Security reports section says.
+
+### Show it
+
+After the first write, offer to open the issues folder with `markdown-preview`, scoped to
+the folder, as its "Offering a preview" section says. Give the file's path too, for an
+editor. The page refreshes on each write.
 
 The tracker's labels stay the record. The log only shows this run's progress; losing it
 loses nothing.
@@ -150,7 +204,8 @@ question showed. Start a new runner only when that one can't be reached. If the 
 can't start a runner here, invoke the skill in this session instead.
 
 This session keeps only the runners' reports, the board and the run log. Keep `RUN.md`'s
-`## Next` current after each runner reports, so a `/clear` loses nothing.
+`Now:` and `Next:` lines current as each runner starts and reports, so a `/clear` loses
+nothing.
 
 ### Where a runner is at
 
@@ -172,6 +227,8 @@ The issues folder's preview shows these files as they change.
 - **Stuck?** A line unchanged for 30 minutes is worth saying so; the user decides whether to
   stop it.
 - **When it reports,** delete its file. `RUN.md` holds the outcome.
+- **In the log.** Each rewrite of `RUN.md` copies each runner's line into `Now:` and the
+  issue's or PR's row, with its time.
 
 ## The community PR stage
 
@@ -182,9 +239,9 @@ The issues folder's preview shows these files as they change.
    says. One at a time: it checks the PR out in this working tree. It reviews, links the issue the PR fixes, fixes small
    findings itself, drafts the review for the user's yes, and offers to merge. A PR goes back
    to its contributor only when its approach is wrong.
-3. **Record it** in the run log's PR table as the review goes: `reviewing` when it starts,
+3. **Record it** in the run log's PRs table as the review goes: `reviewing` when it starts,
    the issue once it's linked, what was fixed here once `reviewer` passes it, `waiting on
-   you` with the question under "Waiting on you", then the outcome. A merge that closes an
+   you` with the question under "Needs you", then the outcome. A merge that closes an
    issue updates that issue's row too.
 4. When the runner reports done or stopped, show the board again and offer the next PR. A PR waiting on
    its contributor leaves the queue; it comes back as a PR to review once they push.
