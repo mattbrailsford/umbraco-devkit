@@ -81,7 +81,7 @@ class Harness(unittest.TestCase):
         self.state_file = os.path.join(self.dir, "state.json")
         self.log = os.path.join(self.dir, "log.jsonl")
         self.claude_md = os.path.join(self.dir, "CLAUDE.md")
-        with open(self.claude_md, "w") as f:
+        with open(self.claude_md, "w", encoding="utf-8") as f:
             f.write(CLAUDE_MD)
 
     def state(self, issues, prs):
@@ -179,7 +179,7 @@ class IssueLabelsTests(Harness):
         self.assertEqual(self.writes(), [])
 
     def test_mapped_label_names(self):
-        with open(self.claude_md, "w") as f:
+        with open(self.claude_md, "w", encoding="utf-8") as f:
             f.write(CLAUDE_MD.replace("State labels: default",
                                       "State labels: ready → status/accepted, in-progress → status/doing"))
         self.state({"acme/pkg#8": {"state": "OPEN", "labels": ["status/accepted"], "prs": ["acme/pkg#18"]}},
@@ -188,7 +188,7 @@ class IssueLabelsTests(Harness):
                          {"add": ["status/doing"], "remove": ["status/accepted"], "close": False})
 
     def test_no_hold_label_means_merged_ships(self):
-        with open(self.claude_md, "w") as f:
+        with open(self.claude_md, "w", encoding="utf-8") as f:
             f.write(CLAUDE_MD.replace("- Hold label: `flag/held`\n", ""))
         self.state({"acme/pkg#9": {"state": "OPEN", "labels": ["state/in-progress"], "prs": ["acme/pkg#19"]}},
                    {"acme/pkg#19": {"state": "MERGED", "labels": ["flag/held"]}})
@@ -216,7 +216,7 @@ class ContractCaseTests(Harness):
     copied from the contract revision named in its `source`) through `check`."""
 
     def test_contract_cases(self):
-        with open(CASES) as f:
+        with open(CASES, encoding="utf-8") as f:
             cases = json.load(f)["cases"]
         for case in cases:
             with self.subTest(case["name"]):
@@ -226,7 +226,7 @@ class ContractCaseTests(Harness):
                 if cfg.get("state_labels"):
                     md = md.replace("State labels: default", "State labels: " + ", ".join(
                         f"{k} → {v}" for k, v in cfg["state_labels"].items()))
-                with open(self.claude_md, "w") as f:
+                with open(self.claude_md, "w", encoding="utf-8") as f:
                     f.write(md)
                 prs = {f"acme/pkg#{100 + i}": {"state": p["state"].upper(), "labels": p["labels"]}
                        for i, p in enumerate(case["prs"])}
