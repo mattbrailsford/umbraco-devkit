@@ -16,7 +16,8 @@ both.
 - The security "What counts" list.
 - The Type labels section from `issue-triage`, with this project's label names and where
   feature requests go.
-- The "Which state" rules and the Tracker comments section from `issue-triage`.
+- The "Which state" rules and the Tracker comments section from `issue-triage`, and the
+  `Hold label` from `## Issue tracker`, or none.
 - Optionally, a "possibly a duplicate of #N" hint from the orchestrator's pre-pass.
 - For an issue that already has a state label, why it's back: a reply, the needs-info
   timeout, or a closed blocker.
@@ -55,7 +56,8 @@ both.
    recommend reviewing that PR, not a fix route.
 7. **Recommend one action**: ready, needs investigation, needs info from the reporter,
    needs a maintainer's decision, blocked (name what on), likely duplicate (name the ID),
-   already fixed (name the change, and the release it shipped in or "not released yet"),
+   already fixed (name the change, the release it shipped in or "not released yet", and
+   whether the merged PR carries the `Hold label` you were given),
    move to where feature requests go (when the Type labels section sends it there), or close
    (say why). Pick between the states using the "Which state" rules you were given.
    An issue sent to you because its needs-info timeout ran out gets a close. Don't invent a

@@ -29,7 +29,9 @@ These decide what belongs in this repo. Check a new rule, skill, or section agai
   never only in chat. A hand-off names the next command with an argument (a slug, path, or
   issue ID) that works in a fresh session.
 - **A foundation, not a finished house.** Covers the workflow from idea to merged PR. Release
-  prep, CI, and hosting stay out; they live in each product repo.
+  prep, CI, and hosting stay out; they live in each product repo. The one Action the plugin
+  offers, `issue-labels`' `issue-state`, keeps tracker labels in step at merge, since a merge
+  on github.com never passes through a session.
 
 ## Layout
 
@@ -110,6 +112,7 @@ scripts/check-skill-callers.sh # no skill changes behavior based on which skill 
 scripts/check-evals.sh        # every skill has an eval
 scripts/check-skill-scripts.sh # tests for the scripts skills ship, the hooks and the checks
 scripts/eval-coverage.sh --check # docs/EVAL-COVERAGE.md is current and every # covers: is valid
+scripts/check-contract.sh     # by hand, needs the network: the work state contract hasn't moved on
 ```
 
 CI runs all of these on every PR to `main`.
@@ -302,6 +305,29 @@ again, before anything is pushed to the contributor's branch.
   that session runs every task, and anything it opens stays in context until the run ends.
   Anything that drives the running app or looks at screenshots of it goes to `smoke-tester`;
   don't move that work back into the skill that sent it.
+
+## The work state contract
+
+`issue-labels`' state labels, and the type labels, hold label and `fix:` titles other tools
+read, follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427)
+contract: a gist with the rules (`README.md`) and their answer key
+(`cases.json`). Another tool that writes to the same issues follows it too, so neither has to
+read the other's code.
+
+- **The contract leads.** A change to what a state label means, when it's set, or what
+  `bug`, `enhancement`, the hold label or a `fix:` title means starts as a new contract
+  version, cases first. Never change it in a skill first.
+- **Pinned, with a copy of the cases.** `issue-labels` links the gist revision it follows.
+  `scripts/tests/fixtures/work-state-cases.json` is that revision's `cases.json`, with
+  `source` naming it, and `scripts/tests/test_issue_labels.py` runs every case through the
+  script, offline, in CI.
+- **When it moves:** `scripts/check-contract.sh` says so. Read its Changes list, update
+  `issue-labels` (and any skill it names), copy the new `cases.json` over, repin both links,
+  and bump the plugin version: major when a label people see is renamed or changes meaning,
+  minor otherwise. A major contract version is followed alongside the old one until every
+  tool has moved.
+- **Never named the other way.** Skills say "the team's tracking tool", never a product name;
+  the contract is what they share.
 
 ## Skills calling skills
 

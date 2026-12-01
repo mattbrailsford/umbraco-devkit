@@ -1,0 +1,40 @@
+# Keeps issue state labels in step the moment a pull request merges, wherever it was merged.
+# Runs .github/scripts/issue-labels.mjs sync-pr, which reads the label names and the hold
+# label from CLAUDE.md's `## Issue tracker` section.
+#
+# - Merged, no hold label: each issue the PR closes is closed as completed and loses its
+#   state label (GitHub only closes issues itself for merges into the default branch).
+# - Merged with the hold label: the issues stay open as in-progress. Removing the label later
+#   runs this again and closes them.
+#
+# pull_request_target so it also runs for PRs from forks. It never checks out or runs the
+# PR's code: the checkout below is this repo's default branch.
+name: Issue state
+
+on:
+  pull_request_target:
+    types: [closed, unlabeled]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  sync:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            CLAUDE.md
+            .github/scripts/issue-labels.mjs
+          sparse-checkout-cone-mode: false
+      - name: Sync the issues this PR closes
+        env:
+          # Issues in this repo: the built-in token is enough. Issues in another repo: add a
+          # secret named ISSUES_TOKEN that can write issues there.
+          GH_TOKEN: ${{ secrets.ISSUES_TOKEN || github.token }}
+        run: node .github/scripts/issue-labels.mjs sync-pr "${{ github.repository }}#${{ github.event.pull_request.number }}"

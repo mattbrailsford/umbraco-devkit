@@ -32,6 +32,9 @@ Every other skill you run works around those flows and never changes code itself
 - **Finds the work and routes it.** `investigate-bug` proves a bug's cause, then says which
   flow should fix it. `issue-triage`, `issue-backlog`, and `issue-resolve` take tracker
   issues from new to a started fix; `issue-backlog` also sends community PRs to `pr-review`.
+  `issue-labels` keeps each issue's state label in step: it says which skill sets which
+  label, and its GitHub Action closes an issue the moment its fix merges, unless the PR is
+  held back.
 - **Reviews and explains it.** `pr-review` runs the same reviewer over a PR from outside the
   team, fixes small problems itself, links the issue it fixes, and merges it on your yes. `feature-interrogate` adversarially stress-tests a plan before it's built;
   `decision-review` pulls out what a human should look at after it's built — the same job,

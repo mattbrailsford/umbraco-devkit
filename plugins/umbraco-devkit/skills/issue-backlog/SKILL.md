@@ -31,11 +31,12 @@ that owns it.
 
 1. Read `CLAUDE.md`'s `## Issue tracker` section. If it's missing, run `issue-triage` first;
    it owns that setup.
-2. Use `issue-triage`'s State labels for the label names and what each one means.
+2. Use `issue-labels`' State labels for the label names and what each one means.
 
 ## The board
 
-Count open issues in each of these, and show the counts:
+Count open issues in each of these, and show the counts. `issue-labels`' script counts the
+issue rows (`board --json`); add the re-triage cases below to To triage.
 
 | Row | What it holds |
 |---|---|
@@ -132,15 +133,12 @@ can tell empty from forgotten.
 
 ### Labels match the work
 
-Each time the log is rewritten, read each touched issue's state label and open or closed
-state from the tracker, and check it against where the issue is:
+Each time the log is rewritten, run `issue-labels`' script with `check --json` on every
+touched issue. It answers for every issue with a linked PR. For the rest, check the label
+against the run itself:
 
-| Where it is | Its label should be |
-|---|---|
-| A fix lane started (a runner is fixing it, or a PR for it is open) | `state/in-progress` |
-| Investigation proved the cause, nothing started yet | `state/ready` |
-| Fix merged, not in a shipped release | no state label, as `issue-triage`'s "Already fixed?" says |
-| Closed | nothing to check |
+- A runner is fixing it, or working on its design → `state/in-progress`.
+- Investigation proved the cause and nothing has started → `state/ready`.
 
 A mismatch shows `⚠` beside the label in its row, and a line under "Needs you" with the
 update to fix it, drafted into `DRAFTS.md` as `issue-triage`'s Tracker comments section

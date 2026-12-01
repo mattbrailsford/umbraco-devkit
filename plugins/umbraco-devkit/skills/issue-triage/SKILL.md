@@ -6,7 +6,7 @@ description: >-
   label (`bug` or `enhancement`), a `state/*` label and a plain-language comment for the
   reporter, or moves a feature request to Discussions where the project wants that. A `decisions` run walks through
   issues waiting on a maintainer. Use to classify a backlog, or one issue before acting on
-  it. Owns the plugin's state labels, its tracker comment format, its rule for handling
+  it. Owns its tracker comment format, its rule for handling
   security reports, and when to split an issue.
 user-invocable: true
 argument-hint: "[issue ID | ID range | decisions | leave blank for whole tracker]"
@@ -39,8 +39,8 @@ and nothing is written to it until the user says so.
    tracker type, else its CLI (`gh` for GitHub, `jira` CLI, `az boards`), else a documented
    REST call. Record whichever one actually worked in `## Issue tracker` so the next run skips
    this detection step.
-4. Resolve the label names and where feature requests go: the defaults in Type labels and
-   State labels below, or what `CLAUDE.md` records under `## Issue tracker`. If that section
+4. Resolve the label names and where feature requests go: the defaults in Type labels below and
+   `issue-labels`' State labels, or what `CLAUDE.md` records under `## Issue tracker`. If that section
    exists but has no `Type labels`, `State labels` or `Feature requests` line, ask just that
    interview question and add the line. If a mapping has no entry for one of the labels, ask
    about just that label.
@@ -52,7 +52,9 @@ and nothing is written to it until the user says so.
    - No argument → every open issue with no state label, plus:
      - every `state/needs-info` issue the reporter has replied to since the label went on,
        or that has gone quiet for longer than the needs-info timeout;
-     - every `state/blocked` issue whose blocker has since closed.
+     - every `state/blocked` issue whose blocker has since closed;
+     - every open `state/in-progress` issue that `issue-labels`' script (`check --all`) says
+       is out of step, for its fix.
 
 ### Interview (only if `## Issue tracker` is missing from `CLAUDE.md`)
 
@@ -63,7 +65,7 @@ Ask in one batch:
 3. **Access** — is there an MCP server already connected for it, or should this use the CLI or
    a token from the environment?
 4. **State labels** — does the tracker already have labels or tags for triage state? If so,
-   map them onto the states in State labels below. If not, may this create the default
+   map them onto the states in `issue-labels`' State labels. If not, may this create the default
    `state/*` ones? Creating them is a tracker write, so it waits for a yes.
 5. **Type labels** — use GitHub's default `bug` and `enhancement` labels, or map them onto
    the tracker's own type labels? If the tracker has neither, may this create them?
@@ -80,7 +82,12 @@ Append the answers to `CLAUDE.md`:
 - State labels: default   <!-- or a mapping, e.g. ready → status/accepted -->
 - Feature requests: issues   <!-- or where they go, e.g. GitHub Discussions, Ideas category -->
 - Needs-info timeout: 30 days
+- Hold label: none   <!-- or the label that keeps a merged PR back from shipping, e.g. flag/held -->
+- Release tags: none   <!-- or the tag pattern and when it's made, e.g. v{version}, after deploy -->
 ```
+
+`Hold label` and `Release tags` aren't asked in the interview; `issue-labels` asks for them
+the first time a merged fix needs one.
 
 ## The dedup pre-pass (only when more than one issue is in scope)
 
@@ -109,7 +116,7 @@ Every dispatch gets: the issue ID, the tracker's type/location/access method, th
 any dedup-pre-pass hint for that issue, why it's back if it already had a state label (a
 reply, the needs-info timeout, or a closed blocker), the "What counts" list from Security
 reports below, the Type labels section with this project's label names and `Feature requests`
-line, the "Which state" rules from State labels, Splitting an issue, and the Tracker comments
+line, the "Which state" rules from Picking the state, the `Hold label` (or none), Splitting an issue, and the Tracker comments
 section.
 The triager searches the tracker itself, open and closed, for earlier duplicates. It also
 checks whether an open pull request is already linked to the issue (GitHub: the issue's
@@ -131,7 +138,7 @@ fixes all of the same problem) or a possible one.
    build a second one. A clear match the triager found unlinked gets the same, and its
    writes include the link, made as `pr-review`'s "Link the issue it fixes" says. A
    possible match is only named in the why, for the user to check.
-4. Next to each recommended action, show the tracker write it maps to (State labels below):
+4. Next to each recommended action, show the tracker write it maps to (`issue-labels`' State labels):
    the type label, the state label, close or move, any area label fix the triager found, and
    the comment the triager drafted. A label fix is a tracker write like any other, applied only on approval.
 5. Write the drafts to the drafts file (below) and show the security list (if non-empty) in
@@ -234,28 +241,16 @@ instead of getting a state label:
   or a maintainer has already agreed to it.
 - `Feature requests: issues`, or no line at all, keeps every request on the tracker.
 
-## State labels
+## Picking the state
 
-The tracker holds triage state, so there's no separate log to commit or keep in sync. An open
-issue with no state label is untriaged.
+The state labels, what each means, and how they change after triage belong to
+`issue-labels`. Triage picks the first one an issue gets.
 
-| Label | Means | Set by |
-|---|---|---|
-| `state/needs-investigation` | Looks real, but nobody has proven it yet | `issue-triage` |
-| `state/needs-info` | Waiting on the reporter for detail only they can give | `issue-triage`, `investigate-bug` |
-| `state/needs-decision` | Clear, but waiting on a maintainer to agree to it | `issue-triage` |
-| `state/blocked` | Can't be fixed here until something outside the project changes | `issue-triage`, `investigate-bug` |
-| `state/ready` | Verified and ready to fix | `issue-triage`, `investigate-bug` |
-| `state/in-progress` | A fix lane has started, or a community PR fixes it | `issue-resolve`, `issue-triage` |
-
-**Already fixed?** Check this first. If a merged change already fixes the issue, it gets no
-state label:
-
-- The fix is in a release that has shipped → close it as fixed, with the "Already fixed"
-  comment below naming that version.
-- The fix is merged but no release has it yet → leave it open, and draft the "Already
-  fixed" comment without the close, naming the change. With no state label it comes back on
-  the next run, which is when to check whether the release has shipped.
+**Already fixed?** Check this first. If a merged change already fixes the issue, it is
+ready to ship, and `issue-labels`' Label lifecycle applies: close it as fixed with the
+"Already fixed" comment below, naming the change and the release that has it, or "not
+released yet". The one exception is a merged PR carrying the `Hold label`: the issue stays
+open with `state/in-progress`, and the comment says it's merged and held back.
 
 **Which state.** Pick the first that fits:
 
@@ -282,16 +277,12 @@ state label:
    is proven, to `state/needs-info` if only the reporter can fill a gap, or to a close if it
    isn't a bug.
 
-- An issue carries one state label at a time. Setting one removes the others.
 - Duplicates and issues to close don't get a label. Close them with the tracker's own reason
   (duplicate, not planned) where it has one, plus a comment naming the duplicate or the why.
 - Every label change and close gets a drafted comment, as Tracker comments below says.
 - A `state/needs-info` issue with no reply from the reporter for longer than the
   `Needs-info timeout` in `## Issue tracker` (30 days if it isn't set) gets a drafted close
   as not planned.
-- A fixed issue leaves the label set through closing. The close is the record.
-- Use the label names recorded in `## Issue tracker` when the project maps these onto its own.
-  Never invent a label the tracker doesn't have; create one only with the user's yes.
 
 ## Tracker comments
 
