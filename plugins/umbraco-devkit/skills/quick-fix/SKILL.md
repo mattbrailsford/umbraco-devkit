@@ -38,6 +38,12 @@ question.
 For a bug fix, it may also include a repro: the steps or test that show the bug. A bug fix
 is one that changes behavior someone saw go wrong. Typos, comments, and dead code aren't.
 
+It may also answer this skill's questions in advance: the approach already approved (the
+best fix, or a stopgap chosen in its place), and a yes to commit, push the branch and open a
+draft PR. Take each as the user's answer: step 3 uses the approved choice instead of asking,
+and step 10 commits without asking, on a branch that isn't trunk. Anything the argument
+doesn't answer is still asked.
+
 ## Loop
 
 1. **Locate.** Find the exact site. If the description is ambiguous or matches multiple

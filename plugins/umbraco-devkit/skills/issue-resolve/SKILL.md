@@ -54,6 +54,13 @@ draft, never a live action.
    anything the triage didn't know. These get folded into whichever lane runs next; they don't
    replace it.
 
+   Notes may also answer this skill's questions in advance: an approved approach and route,
+   "push the branch and open draft PRs: yes", the lines to port to, "tracker updates: draft
+   only", or how to handle follow-ups. Take each as the user's answer to that question, ask
+   nothing it answers, and pass the ones a lane asks about on to that lane in its starting
+   material. A question the notes don't answer is still asked. "Tracker updates: draft only"
+   means every label change and comment below is drafted and returned, never applied.
+
 ## Routing
 
 Use the triage's own read of size (`recommended action`, `likely area`) as the starting call,
@@ -145,13 +152,17 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
    filed one in the "Fix landed" notes' **Left out** field.
 6. **Other version lines.** If `CLAUDE.md` lists more than one supported version line and
    the bug exists on another line still in an active phase, offer `change-backport` with
-   the fix's commit or PR.
+   the fix's commit or PR. When the notes name the lines to port to, invoke
+   `change-backport` once per line instead of offering, with the fix's branch as the source
+   and the note that the source and its ports are reviewed together, so the ports are built
+   now, before the fix merges.
 
 ## Rules
 
 - One issue per run. No fan-out, no subagent batch — this writes code, indirectly, via the
   mechanisms it calls, and that only happens on one working tree at a time.
-- Never post a tracker comment or change its status without explicit confirmation.
+- Never post a tracker comment or change its status without explicit confirmation. Notes
+  that say "tracker updates: draft only" mean none is applied here at all.
 - Don't change an issue's state label except to `state/in-progress`, or off when it closes
   after the merge, as `issue-labels`' Label lifecycle says, and only on the user's yes.
 

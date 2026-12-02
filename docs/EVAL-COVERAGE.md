@@ -56,6 +56,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 - [`feature-build`](#feature-build): `feature-build-draft-pr-comments`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
+- [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
 - [`pr-describe`](#pr-describe): `pr-describe-starting-draft`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
@@ -82,7 +83,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`git-workflow`](#git-workflow) | workflow | Broke a rule | – | 4 | 0 | – | – |
 | [`github-init`](#github-init) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`investigate-bug`](#investigate-bug) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 6 | 1 | – | – |
+| [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 10 | 1 | – | – |
 | [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
 | [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 5 | 0 | – | – |
@@ -326,12 +327,16 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `issue-backlog-best-fix` | – | – |
 | `issue-backlog-board` | 100 | 2026-12-01 |
 | `issue-backlog-community-prs` | 87 | 2026-12-01 |
+| `issue-backlog-dependent-pair` | – | – |
 | `issue-backlog-org-collaborators` | 100 | 2026-12-01 |
 | `issue-backlog-parallel-fixes` | 100 | 2026-12-01 |
 | `issue-backlog-run-log` | 90 | 2026-12-01 |
 | `issue-backlog-runner-per-pr` | 100 | 2026-12-01 |
+| `issue-backlog-send-back` | – | – |
+| `issue-backlog-two-stops` | – | – |
 
 ### `issue-labels`
 

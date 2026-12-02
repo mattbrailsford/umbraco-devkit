@@ -1,9 +1,10 @@
 ---
 name: change-backport
 description: >-
-  Ports a change already merged on one version line of a package to another (`vN/dev` or
-  `support/N.x`). Checks it belongs there, applies it in a worktree, builds, tests and
-  reviews it, and opens a draft PR. Use when asked to port, backport or forward-port a fix
+  Ports a change on one version line of a package to another (`vN/dev` or `support/N.x`),
+  once it's merged or alongside its unmerged source when both are reviewed together. Checks
+  it belongs there, applies it in a worktree, builds, tests and reviews it, and opens a
+  draft PR. Use when asked to port, backport or forward-port a fix
   or feature, or apply a change to the other version.
 user-invocable: true
 argument-hint: <commit SHA | PR number | branch> [target line, e.g. v17]
@@ -28,7 +29,10 @@ does, and still sends the result through the `reviewer`.
 
 ## Argument
 
-`$ARGUMENTS` names the source change and, optionally, the target line. If the source is only
+`$ARGUMENTS` names the source change and, optionally, the target line. It may also say the
+source and its ports are reviewed together (the source is an unmerged branch whose PR is
+reviewed and merged in the same yes as its ports), and give a yes to push the branch and
+open a draft PR, so step 6 doesn't ask. If the source is only
 a description ("the null check fix from last week"), find the commit or PR and confirm it with
 the user. Don't re-derive a fix from a description when a real commit exists. If no target is
 given and the project supports exactly two lines, the target is the other one; otherwise ask.
@@ -91,15 +95,19 @@ given and the project supports exactly two lines, the target is the other one; o
 5. **Commit.** Keep the source commit's Conventional Commits type and scope, and its message
    where it still describes the change. Add `Port of <source PR or SHA> to <target line>.` to
    the body.
-6. **Open a draft PR.** Ask before pushing. Then open the PR as a draft against the target
-   line's integration branch, with `pr-describe` writing the body, per `git-workflow`. The body
-   links the source PR, and says what was adapted. Draft the matching one-line link for the
-   source PR ("Ported to <target line> in #<n>"). Never merge, however green the checks are.
+6. **Open a draft PR.** Ask before pushing, unless the argument already gave that yes. Then
+   open the PR as a draft against the target line's integration branch, with `pr-describe`
+   writing the body, per `git-workflow`. The body links the source PR, and says what was
+   adapted. With an unmerged source, it also says it merges only after the source PR. Draft
+   the matching one-line link for the source PR ("Ported to <target line> in #<n>"). Never
+   merge, however green the checks are.
 
 ## Hand off
 
 The port PR's link, what was verified (build, tests, end-to-end smoke, or "not verified end to
-end" and why), the review verdict, what was adapted, and the drafted link for the source PR.
+end" and why), the review verdict, whether the port is **clean** (applied with no change to
+the code beyond resolving conflicted lines) or **adapted** (and what was adapted), and the
+drafted link for the source PR.
 
 - **If another skill started this one**, return those and stop. That skill decides what runs
   next.
@@ -111,4 +119,7 @@ end" and why), the review verdict, what was adapted, and the drafted link for th
 - One target line per run, one worktree per target line. Porting to two lines is two runs.
 - Never merge, and never push to an integration branch directly.
 - Never skip a line's phase rule without the user asking.
-- Never port a change whose source PR is still open. Its review may still change it.
+- Never port a change whose source PR is still open, unless the argument says the source and
+  its ports are reviewed together. Its review may still change it: when the source branch
+  changes after the port, port the new commits onto the same port branch, and say so in the
+  hand-off.

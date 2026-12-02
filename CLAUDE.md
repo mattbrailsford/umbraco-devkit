@@ -20,8 +20,11 @@ These decide what belongs in this repo. Check a new rule, skill, or section agai
 - **Two kinds of gate, used differently.** The builder/reviewer loop runs on every change and
   never stops for a yes; it's a correctness check, not a human interruption.
 - **Ask only where it's risky.** Committing to trunk, pushing, opening or merging a PR,
-  writing to the tracker, dropping a stash. Anything local and reversible goes ahead without
-  asking.
+  posting or closing on the tracker, dropping a stash. Anything local and reversible goes
+  ahead without asking. A label change is reversible and promises nothing, so a run the user
+  started (such as `issue-backlog`) applies the ones its own work makes. Batch the risky
+  asks into as few stops as the work allows, and let one yes cover a whole row: a fix's
+  approach and its comment, or every version line of a fix and its merge.
 - **Front-load human input where it's cheap.** A mockup, a design decision, a drafted PR
   description: show it once, early, before code or commits depend on it, rather than asking
   in small pieces as the work proceeds.

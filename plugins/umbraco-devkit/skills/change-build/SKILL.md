@@ -103,6 +103,10 @@ Say which one you picked, and why, in one line.
    once the file is committed. Wait for a yes on the whole file. This is the only stop
    before the PR.
 
+   When the starting material already approves the approach and says "push the branch and
+   open draft PRs: yes", that is this yes: write the file and go straight to Build. If the
+   file departs from the approved approach, or leaves a choice open, ask about that only.
+
    If the answer or the reading so far shows the change fails the size test, stop there and
    hand off as the size test says. The file isn't committed yet: pass its content on, and
    ask before deleting it.
