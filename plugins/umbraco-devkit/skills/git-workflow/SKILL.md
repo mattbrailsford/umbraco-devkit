@@ -88,8 +88,11 @@ before. The reasoning:
   (the first entry of `git worktree list`) with an absolute path, never from inside another
   worktree. Make it the way the project does: whatever its `CLAUDE.md` says creates worktrees
   (a script, a command, a tool), else its `WorktreeCreate` hook (Claude Code's native
-  worktree), else `git worktree add`. Then run any setup step the `CLAUDE.md` names for a new
-  worktree.
+  worktree), else `git worktree add`. Unless the project names another place, put it in
+  `<main checkout>/.claude/worktrees/<name>`, never beside the repo folder or in a temp folder.
+  Before the first one, make sure `.claude/worktrees/.gitignore` exists and holds `*`, so the
+  folder stays out of git without editing the repo's own `.gitignore`. Then run any setup step
+  the `CLAUDE.md` names for a new worktree.
 
 ## If you are an AI agent: always ask before touching main or a support branch
 
