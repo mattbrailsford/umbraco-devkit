@@ -71,7 +71,7 @@ Docs: `docs/` in this repo, searched.
 - **docs/installation.md**. Says "Umbraco 17".\
   Fix: Umbraco 18. Done in the docs task.
 
-Screenshots to retake (Finish step 3):
+Screenshots to retake (Finish step 4):
 
 - **docs/images/stock-dashboard.png**, on docs/dashboard.md. Content › Stock.\
   Why: CMS change: new UUI table styling and header.

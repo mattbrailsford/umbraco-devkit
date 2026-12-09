@@ -79,7 +79,7 @@ Docs: [`docs/` in this repo / `mycompany/stock-levels-docs`, copy `18/` searched
 - **[docs/installation.md]**. [Says "Umbraco 17"].\
   Fix: [Umbraco 18, .NET 11]
 
-Screenshots to retake (Finish step 3):
+Screenshots to retake (Finish step 4):
 
 - **[docs/images/stock-dashboard.png]**, on [docs/dashboard.md]. [Content › Stock].\
   Why: [CMS change: new UUI table styling]
@@ -96,7 +96,8 @@ inventory entry once a release includes it.
 
 ## Blockers
 
-[One entry per dependency with no release the package can use for the target yet, or "None".]
+[One entry per dependency with no release the package can use for the target yet (on the final
+release, no stable release), or "None".]
 
 - **[Package]:** on [feed it's on now, or nowhere]; needed on [feed]. Holds back: [projects
   and tasks].
