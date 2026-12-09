@@ -74,7 +74,8 @@ Then show the plan and build it as below.
    release. For a pre-release target, check Umbraco's pre-release feed too
    (`umbraco-dependencies`' "A pre-release floor"). It's a blocker when it has no release for
    the target, or only on a feed the package's own release can't depend on (a MyGet-only
-   pre-release when the package publishes to NuGet.org). Record each blocker in the file's
+   pre-release when the package publishes to NuGet.org), or only as a pre-release when the
+   target is the final release (Finish's "Stable release, stable dependencies"). Record each blocker in the file's
    "Blockers" with:
    - the feed it's on now and the feed it's needed on;
    - the projects that use it. Only their tasks wait; the rest of the upgrade goes ahead;
@@ -341,7 +342,7 @@ or incomplete. Never treat "not in the docs" as "not a breaking change".
     readers (old and new) instead of pages.
 
     List each page to change in the file's "Docs" section, with the inventory entry behind
-    it. Screenshots to retake come later, from the screen comparison (Finish step 3).
+    it. Screenshots to retake come later, from the screen comparison (Finish step 4).
 
 Write the file from `templates/UPGRADE.md`. Order the tasks so **every task ends in a green
 build**:
@@ -402,7 +403,8 @@ the last RC to the final release). Work on the same branch.
    packages, `@umbraco-cms/backoffice`, every shared dependency (step 1 at the newer tag),
    and the package's own pre-release version to the newer release. On the final release,
    that drops the package's pre-release suffix unless the user wants one more pre-release
-   first. If a package moves onto or off Umbraco's pre-release feed, invoke
+   first, and moves every dependency that was on a pre-release to its stable release, as
+   Finish's "Stable release, stable dependencies" says. If a package moves onto or off Umbraco's pre-release feed, invoke
    `umbraco-dependencies` and follow its "A pre-release floor" for the feed and lock files.
 5. **Fixes from older lines.** List every change released on each older line the project
    still supports since this line was cut: the commits between the branch point and that
@@ -480,13 +482,32 @@ testers) ships. If asked to ship one first, say which Finish steps haven't run a
 a green build and unit tests aren't Finish.
 
 1. Run the full test suite on every database provider the project supports.
-2. **Smoke an upgrade, not just a fresh install.** Start a demo site on the current major
+2. **Stable release, stable dependencies.** Only when the package's own version has no
+   pre-release suffix. A pre-release of the package (a beta, an RC, a nightly to a
+   pre-release or nightly feed) may depend on pre-releases; a stable release may not.
+   - **Check what a site restores.** Every NuGet version the package's shipped projects
+     reference or resolve (`Directory.Packages.props`, each `.csproj`, `packages.lock.json`,
+     transitive ones included), and every npm package that reaches sites (`dependencies`,
+     `peerDependencies`, and what the build bundles from `package-lock.json`). A version
+     with a `-` suffix is a pre-release. So is Umbraco's pre-release feed, or any nightly
+     feed, still in `NuGet.config`. A pre-release dev-only tool (`umbraco-dependencies`'
+     sorting) doesn't reach sites: list it as a follow-up.
+   - **Move each one to its stable release,** as a task built and reviewed as above. Then
+     remove any feed nothing needs now, and re-lock as `umbraco-dependencies`' "A
+     pre-release floor" says.
+   - **No stable release yet: stop and ask.** Add it to "Blockers" and offer: wait for it,
+     ship one more pre-release of the package, or ship stable on that pre-release anyway.
+     The last only on the user's explicit yes for that dependency. Record it in
+     "Decisions" with the reason, and say it in the PR and the release notes.
+   - **Never silence NuGet's NU5104** ("a stable release of a package should not have a
+     prerelease dependency") with `<NoWarn>` to get the pack through.
+3. **Smoke an upgrade, not just a fresh install.** Start a demo site on the current major
    with the package installed and some of its data in place. Move that site to the target
    major with the upgraded package. Check the package's migrations run and its data still
    shows, including data a CMS migration rewrote (inventory step 2). If the project has no
    demo site, say this was skipped in the PR. On a refresh, the smoke still starts from the
    previous major, not from the last RC: that's the upgrade users will run.
-3. **Compare every screen across the majors.** On that same site, screenshot every screen in
+4. **Compare every screen across the majors.** On that same site, screenshot every screen in
    the "Screen comparison" table at 1440×900 before moving it
    (`docs/upgrades/v<major>-screens/<screen>-v<current>.png`), and again after
    (`<screen>-v<target>.png`). Same data, same click path, so any difference comes from the
@@ -516,11 +537,11 @@ a green build and unit tests aren't Finish.
    Record the result per screen in the table. Commit only the pairs that show a difference,
    with the upgrade file; screens that match stay out of the repo, and the table says they
    matched. If the project has no demo site, say this was skipped in the PR.
-4. **Fixes from older lines.** Run Refresh step 5 again, since the older lines may have
+5. **Fixes from older lines.** Run Refresh step 5 again, since the older lines may have
    released more since the last refresh. Build each missing fix as a task.
-5. Dispatch one `reviewer` in whole-feature mode over the branch diff, with the upgrade file
+6. Dispatch one `reviewer` in whole-feature mode over the branch diff, with the upgrade file
    as the design. Fix and re-review until `PASS`, as in `feature-build`'s "Finish".
-6. **Propose backports.** List every "Backport candidates" entry that shows on at least one
+7. **Propose backports.** List every "Backport candidates" entry that shows on at least one
    supported line, and sort each one:
    - **Safe for a patch release**: no public API change, no migration, no new dependency,
      and no behavior a consumer could rely on. Name every line it would go to: each line
@@ -532,14 +553,14 @@ a green build and unit tests aren't Finish.
 
    Show the list and ask which to port, per change and line. Mark the picks in the file.
    Port nothing yet: `change-backport` only ports a merged change.
-7. Open the PR with `pr-describe`, or fill it in if a draft for this upgrade is already open. It
+8. Open the PR with `pr-describe`, or fill it in if a draft for this upgrade is already open. It
    uses its plain style, since there's no plan folder. Point it at the upgrade file, so the PR
    lists the breaking changes handled, any breaking changes for consumers, the docs changed
    or handed off, the follow-ups, the picked backports, and, when the package plugs into
    another Umbraco product, the "Host operations" table: which cells were smoked and which
    weren't. Under "How to verify", it shows each changed screen's two screenshots side by
    side, with the click path, and says how each difference was sorted.
-8. **Watch the PR's first CI run** to the end. It's the first restore and build from a clean
+9. **Watch the PR's first CI run** to the end. It's the first restore and build from a clean
    machine, so an SDK, feed or lock file change shows here first. A failure becomes a task,
    built and reviewed as above. Hand back only once CI passes.
 
@@ -564,6 +585,8 @@ line's trunk, follow `feature-close`'s
 - The CMS source at the target tag beats the docs, and both beat memory. Quote the tag or
   page behind every inventory entry.
 - Never commit to the current major's line, or to `main`, without asking.
+- A stable release of the package never ships with a pre-release dependency unless the
+  user said yes to that dependency (Finish step 2).
 - If a task still fails after `feature-build`'s rethink round, stop and report it with its
   findings. Don't work around a removed API by copying the CMS's old code into the package.
 
@@ -571,7 +594,8 @@ line's trunk, follow `feature-close`'s
 
 Report: current to target version (and the CMS release, if it's a pre-release), tasks done
 and commits, open CMS PRs still waiting and what each would hit, what the upgrade smoke and
-the screen comparison showed, third-party dependencies moved, any breaking changes for
+the screen comparison showed, third-party dependencies moved, any pre-release dependency
+left and the yes behind it, any breaking changes for
 consumers, the docs changed, the follow-ups, and the backport candidates with the ones
 picked. Then the PR link and its CI result. Once the PR merges, offer `change-backport` for each picked backport, one run per change and target line.
 
