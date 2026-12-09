@@ -358,7 +358,7 @@ straight to `main`.
 session. Before editing anything, check the current branch and `git status`. A branch that
 isn't `main`, or changes you didn't make, mean another session is mid-work there: do your own
 edit in a separate worktree off `main` instead of this checkout, so switching branches or
-committing here can't disturb it (`git worktree add ../playbook-worktrees/<slug> main`).
+committing here can't disturb it (`git worktree add .claude/worktrees/<slug> -b <branch> main`).
 Remove the worktree once its PR merges.
 
 ## Skill boundary discipline
