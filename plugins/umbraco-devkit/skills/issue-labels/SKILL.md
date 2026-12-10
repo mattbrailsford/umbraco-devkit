@@ -16,8 +16,8 @@ One home for the state labels, so the skills that move an issue along (triage,
 investigation, fixing, PR review, the backlog) all follow the same table, and the part that
 needs no judgment runs as code.
 
-The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/f019abd1a0f392d70b548c93af9635a6297e9bdc)
-contract, version 1.0, which other tools that write to the same issues follow too. If this
+The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/c8ced7cea416882d8ab2f0146f51285fc9c6a8a7)
+contract, version 1.1, which other tools that write to the same issues follow too. If this
 skill and the contract ever differ, the contract wins and this skill needs updating.
 
 ## Scope
@@ -44,7 +44,7 @@ issue with no state label is untriaged.
 | `state/in-progress` | Someone is working on it now (designing or building), or a PR that fixes it is open or held |
 
 - An issue carries one state label at a time. Setting one removes the others.
-- A closed issue carries none. Whatever closes it removes the label in the same write.
+- A closed issue carries none. Whatever closes it removes the label first, then closes it.
 - Use the names in `## Issue tracker`'s `State labels` line when the project maps these onto
   its own. Never invent a label the tracker doesn't have; create one only with the user's yes.
 
@@ -67,7 +67,9 @@ closed, and shipping belongs to the release process and the tracking tool.
 |---|---|---|
 | Triaged | the first state, by `issue-triage`'s Picking the state | `issue-triage` |
 | Cause proven, or not a bug | `state/ready`, `state/needs-info`, `state/blocked`, or a close | `investigate-bug` |
-| Request agreed | `state/needs-decision` → `state/ready` | `issue-triage`'s Decision run, or the team's planning tool |
+| Request agreed | `state/needs-decision` → `state/ready`. A request outside an issue, such as a Discussion, becomes a new issue with `enhancement` and `state/ready` that links back to it | `issue-triage`'s Decision run, or the team's planning tool |
+| Request declined | `state/needs-decision` removed, then closed as not planned with a comment saying why. The type label stays | the same |
+| Request held off, to decide later | no change: stays open with `state/needs-decision` | the same |
 | Work starts: a fix lane, or a design for one | `state/in-progress` and the person doing it assigned, in the same yes that starts it | `issue-resolve` |
 | Work put down before a PR: a spec parked to think on, or waiting for time | back to `state/ready`, unassigned, with a comment: why it was put down, what exists (spec, brief, branch, linked), and where to pick up | the skill working on it, on the user's yes |
 | Work found bigger than agreed, and worth asking whether to do it | back to `state/needs-decision`, with a comment saying what grew | the same |

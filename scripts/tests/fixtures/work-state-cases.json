@@ -1,7 +1,7 @@
 {
   "contract": "Work state on GitHub",
-  "version": "1.0",
-  "about": "The answer key for 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). Labels use the default names unless config.state_labels renames them.",
+  "version": "1.1",
+  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it.",
   "cases": [
     {
       "name": "no linked PR: no opinion",
@@ -363,5 +363,301 @@
       }
     }
   ],
-  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/f019abd1a0f392d70b548c93af9635a6297e9bdc"
+  "handoffs": [
+    {
+      "name": "request agreed: needs-decision to ready",
+      "config": {},
+      "event": "request agreed",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/needs-decision"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement",
+          "state/ready"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "name": "request agreed from a discussion: new issue with type and ready",
+      "config": {},
+      "event": "request agreed",
+      "issue": null,
+      "expect": {
+        "labels": [
+          "enhancement",
+          "state/ready"
+        ],
+        "state": "open",
+        "links_back": true
+      }
+    },
+    {
+      "name": "request held off: no handoff, nothing changes",
+      "config": {},
+      "event": "request held off",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/needs-decision"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement",
+          "state/needs-decision"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "name": "request declined: no state label, closed as not planned",
+      "config": {},
+      "event": "request declined",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/needs-decision"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement"
+        ],
+        "state": "closed",
+        "reason": "not planned"
+      }
+    },
+    {
+      "name": "request declined keeps the tracking tool's own labels",
+      "config": {},
+      "event": "request declined",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/needs-decision",
+          "size/small"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement",
+          "size/small"
+        ],
+        "state": "closed",
+        "reason": "not planned"
+      }
+    },
+    {
+      "name": "request declined with renamed labels",
+      "config": {
+        "state_labels": {
+          "needs-decision": "status/undecided"
+        },
+        "type_labels": {
+          "enhancement": "type/feature"
+        }
+      },
+      "event": "request declined",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "type/feature",
+          "status/undecided"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "type/feature"
+        ],
+        "state": "closed",
+        "reason": "not planned"
+      }
+    }
+  ],
+  "fix_titles": [
+    {
+      "name": "plain",
+      "config": {},
+      "title": "fix: keep the picker open",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "scoped",
+      "config": {},
+      "title": "fix(agents): stop retrying",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "breaking",
+      "config": {},
+      "title": "fix!: drop the old setting",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "scoped and breaking",
+      "config": {},
+      "title": "fix(agents)!: stop retrying",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "any case",
+      "config": {},
+      "title": "Fix: keep the picker open",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "version line first",
+      "config": {},
+      "title": "[17.x] fix: keep the picker open",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "version line with a minor first",
+      "config": {},
+      "title": "[17.3] fix: keep the picker open",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "a word that only starts with fix",
+      "config": {},
+      "title": "fixture data for tests",
+      "expect": {
+        "fix": false
+      }
+    },
+    {
+      "name": "no colon",
+      "config": {},
+      "title": "fix the picker",
+      "expect": {
+        "fix": false
+      }
+    },
+    {
+      "name": "another type",
+      "config": {},
+      "title": "feat: add a picker",
+      "expect": {
+        "fix": false
+      }
+    },
+    {
+      "name": "version line with no space after it",
+      "config": {},
+      "title": "[17.x]fix: stop retrying",
+      "expect": {
+        "fix": false
+      }
+    },
+    {
+      "name": "fix not at the start",
+      "config": {},
+      "title": "chore: fix: tidy up",
+      "expect": {
+        "fix": false
+      }
+    },
+    {
+      "name": "renamed fix title",
+      "config": {
+        "fix_title": "bugfix"
+      },
+      "title": "bugfix: keep the picker open",
+      "expect": {
+        "fix": true
+      }
+    },
+    {
+      "name": "renamed fix title: the default no longer counts",
+      "config": {
+        "fix_title": "bugfix"
+      },
+      "title": "fix: keep the picker open",
+      "expect": {
+        "fix": false
+      }
+    }
+  ],
+  "port_titles": [
+    {
+      "name": "same title",
+      "source": "fix(agents): stop retrying",
+      "port": "fix(agents): stop retrying",
+      "expect": {
+        "same": true
+      }
+    },
+    {
+      "name": "version line in front",
+      "source": "fix(agents): stop retrying",
+      "port": "[17.x] fix(agents): stop retrying",
+      "expect": {
+        "same": true
+      }
+    },
+    {
+      "name": "version line with a minor in front",
+      "source": "fix: keep the picker open",
+      "port": "[17.3] fix: keep the picker open",
+      "expect": {
+        "same": true
+      }
+    },
+    {
+      "name": "reworded",
+      "source": "fix(agents): stop retrying",
+      "port": "fix(agents): stop retrying on v17",
+      "expect": {
+        "same": false
+      }
+    },
+    {
+      "name": "version line with no space after it",
+      "source": "fix: keep the picker open",
+      "port": "[17.x]fix: keep the picker open",
+      "expect": {
+        "same": false
+      }
+    },
+    {
+      "name": "case differs",
+      "source": "Fix: keep the picker open",
+      "port": "fix: keep the picker open",
+      "expect": {
+        "same": false
+      }
+    },
+    {
+      "name": "source is a commit with no PR",
+      "source": "fix: keep the picker open",
+      "port": "[17.x] fix: keep the picker open",
+      "expect": {
+        "same": true
+      }
+    }
+  ],
+  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/c8ced7cea416882d8ab2f0146f51285fc9c6a8a7"
 }
