@@ -97,8 +97,10 @@ given and the project supports exactly two lines, the target is the other one; o
    the body.
 6. **Open a draft PR.** Ask before pushing, unless the argument already gave that yes. Then
    open the PR as a draft against the target line's integration branch, with `pr-describe`
-   writing the body, per `git-workflow`. The body links the source PR, and says what was
-   adapted. With an unmerged source, it also says it merges only after the source PR. Draft
+   writing the body, per `git-workflow`. The PR title is the source PR's title, word for word
+   (or the source commit's subject when there was no PR), even when the commit message was
+   adapted: tools that track the work match ports by title. The body links the source PR, and
+   says what was adapted. With an unmerged source, it also says it merges only after the source PR. Draft
    the matching one-line link for the source PR ("Ported to <target line> in #<n>"). Never
    merge, however green the checks are.
 

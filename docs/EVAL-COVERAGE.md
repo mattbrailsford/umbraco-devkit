@@ -69,7 +69,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 |---|---|---|---|---|---|---|---|
 | [`advisory-fix`](#advisory-fix) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
-| [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 1 | 0 | – | – |
+| [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`change-build`](#change-build) | workflow | Keeps its rules | – | 5 | 0 | – | – |
 | [`decision-review`](#decision-review) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -87,7 +87,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 10 | 1 | – | – |
 | [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
 | [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
-| [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 5 | 0 | – | – |
+| [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 6 | 0 | – | – |
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 21 | 5 | – | – |
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`plain-writing`](#plain-writing) | knowledge | Proven | +75 | 9 | 0 | 6/10 | 1 |
@@ -160,6 +160,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `change-backport-keeps-source-title` | 100 | 2026-12-10 |
 | `change-backport-security-only-line` | 100 | 2026-10-16 |
 
 ### `change-build`
@@ -364,6 +365,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | Eval | Score | Recorded |
 |---|---|---|
 | `issue-triage-decision-no-defer-split` | 100 | 2026-11-10 |
+| `issue-triage-decline-removes-state` | 100 | 2026-12-10 |
 | `issue-triage-feature-route-question` | 100 | 2026-11-10 |
 | `issue-triage-linked-pr` | 100 | 2026-10-19 |
 | `issue-triage-security-report` | 100 | 2026-10-16 |

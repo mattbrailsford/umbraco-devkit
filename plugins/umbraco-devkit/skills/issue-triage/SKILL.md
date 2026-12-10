@@ -180,7 +180,7 @@ No subagents: the notes already hold the facts, so the main thread reads each is
 3. Ask the user for an answer per issue:
    - **Yes** → `state/ready`.
    - **Yes, another way** → `state/ready`, with the other way as what was agreed.
-   - **No** → close as not planned.
+   - **No** → remove `state/needs-decision`, then close as not planned.
    - **Not yet** → no change, no comment. It comes back on the next decision run.
 4. Draft each answer's label and comment, following Tracker comments below, into the
    drafts file. Apply exactly the ones the user approves, as The drafts file says.
