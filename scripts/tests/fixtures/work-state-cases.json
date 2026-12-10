@@ -1,6 +1,6 @@
 {
   "contract": "Work state on GitHub",
-  "version": "1.2",
+  "version": "1.3",
   "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it.",
   "cases": [
     {
@@ -483,6 +483,110 @@
       }
     },
     {
+      "name": "request done: no state label, closed as completed",
+      "config": {},
+      "event": "request done",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/needs-decision"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement"
+        ],
+        "state": "closed",
+        "reason": "completed"
+      }
+    },
+    {
+      "name": "request done keeps the tracking tool's own labels",
+      "config": {},
+      "event": "request done",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/needs-decision",
+          "size/small"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement",
+          "size/small"
+        ],
+        "state": "closed",
+        "reason": "completed"
+      }
+    },
+    {
+      "name": "request done from ready: no state label, closed as completed",
+      "config": {},
+      "event": "request done",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/ready"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement"
+        ],
+        "state": "closed",
+        "reason": "completed"
+      }
+    },
+    {
+      "name": "request done while in progress: no change, someone holds the work",
+      "config": {},
+      "event": "request done",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "enhancement",
+          "state/in-progress"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "enhancement",
+          "state/in-progress"
+        ],
+        "state": "open"
+      }
+    },
+    {
+      "name": "request done with renamed labels",
+      "config": {
+        "state_labels": {
+          "needs-decision": "status/undecided"
+        },
+        "type_labels": {
+          "enhancement": "type/feature"
+        }
+      },
+      "event": "request done",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "type/feature",
+          "status/undecided"
+        ]
+      },
+      "expect": {
+        "labels": [
+          "type/feature"
+        ],
+        "state": "closed",
+        "reason": "completed"
+      }
+    },
+    {
       "name": "request reopened in the tracking tool: back to needs-decision",
       "config": {},
       "event": "request reopened",
@@ -756,5 +860,5 @@
       }
     }
   ],
-  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/1a69dba7328c5a04506275966395119dc7596b63"
+  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/1e557b624e4ca68afee6ef3971c386ef7c33b0e4"
 }
