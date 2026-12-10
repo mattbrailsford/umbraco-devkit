@@ -16,8 +16,8 @@ One home for the state labels, so the skills that move an issue along (triage,
 investigation, fixing, PR review, the backlog) all follow the same table, and the part that
 needs no judgment runs as code.
 
-The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/c8ced7cea416882d8ab2f0146f51285fc9c6a8a7)
-contract, version 1.1, which other tools that write to the same issues follow too. If this
+The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/1a69dba7328c5a04506275966395119dc7596b63)
+contract, version 1.2, which other tools that write to the same issues follow too. If this
 skill and the contract ever differ, the contract wins and this skill needs updating.
 
 ## Scope
@@ -70,6 +70,7 @@ closed, and shipping belongs to the release process and the tracking tool.
 | Request agreed | `state/needs-decision` → `state/ready`. A request outside an issue, such as a Discussion, becomes a new issue with `enhancement` and `state/ready` that links back to it | `issue-triage`'s Decision run, or the team's planning tool |
 | Request declined | `state/needs-decision` removed, then closed as not planned with a comment saying why. The type label stays | the same |
 | Request held off, to decide later | no change: stays open with `state/needs-decision` | the same |
+| Request reopened | a request the tracking tool declined, reopened there: `state/needs-decision`, added after the reopen. Any other reopened issue, including one a devkit skill declined, has no state label and goes through triage again | the team's tracking tool |
 | Work starts: a fix lane, or a design for one | `state/in-progress` and the person doing it assigned, in the same yes that starts it | `issue-resolve` |
 | Work put down before a PR: a spec parked to think on, or waiting for time | back to `state/ready`, unassigned, with a comment: why it was put down, what exists (spec, brief, branch, linked), and where to pick up | the skill working on it, on the user's yes |
 | Work found bigger than agreed, and worth asking whether to do it | back to `state/needs-decision`, with a comment saying what grew | the same |
