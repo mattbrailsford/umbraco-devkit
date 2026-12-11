@@ -1,7 +1,7 @@
 {
   "contract": "Work state on GitHub",
-  "version": "1.3",
-  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it.",
+  "version": "1.4",
+  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it. 'work_items': the `## Work items` section of a project's CLAUDE.md, read into where each kind of work item lives. Each case: the repo the project lives in, the CLAUDE.md text, and the expected setting (a kind that isn't set is null; follow-ups default to chat, and whenFeatureCloses to leave). 'part_of': the references a PR body or issue body makes with `Part of` lines. Each case: the repo, a body, and the references in order as owner/name#N. 'form_sections': how an issue form's `### ` sections map by meaning to what a feature's brief needs. Each case: the section heading, optionally its body, and expect.field (problem, why_now, done_when, not_doing, or null when it has no match; expect.missing is true when the body is empty or a placeholder such as `_No response_`). 'released_comments': the comment an issue gets when a release ships its fix. Each case: the Release tags line, the tag, the comments already on the issue, and expect.comment (the text to post, or null when nothing is posted).",
   "cases": [
     {
       "name": "no linked PR: no opinion",
@@ -860,5 +860,316 @@
       }
     }
   ],
-  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/1e557b624e4ca68afee6ef3971c386ef7c33b0e4"
+  "work_items": [
+    {
+      "name": "an issues line",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Pitches: GitHub issues in `acme/team` labelled `kind/pitch`\n",
+      "expect": {
+        "pitches": {
+          "in": "issues",
+          "repo": "acme/team",
+          "label": "kind/pitch"
+        }
+      }
+    },
+    {
+      "name": "this repo is the repo's own name",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Follow-ups: GitHub issues in this repo labelled `follow-up`\n",
+      "expect": {
+        "followUps": {
+          "in": "issues",
+          "repo": "acme/widgets",
+          "label": "follow-up"
+        }
+      }
+    },
+    {
+      "name": "a files line",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Ideas: files in `docs/ideas/`\n",
+      "expect": {
+        "ideas": {
+          "in": "files",
+          "path": "docs/ideas/"
+        }
+      }
+    },
+    {
+      "name": "follow-ups in chat only",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Follow-ups: in chat only\n",
+      "expect": {
+        "followUps": {
+          "in": "chat"
+        }
+      }
+    },
+    {
+      "name": "the spikes line is draft PRs",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Spikes: draft PRs in `acme/team-spikes` labelled `kind/spike`\n",
+      "expect": {
+        "spikes": {
+          "in": "prs",
+          "repo": "acme/team-spikes",
+          "label": "kind/spike"
+        }
+      }
+    },
+    {
+      "name": "the close line",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- When a feature closes: close its pitch or idea\n",
+      "expect": {
+        "whenFeatureCloses": "close"
+      }
+    },
+    {
+      "name": "the leave line",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- When a feature closes: leave its pitch or idea open\n",
+      "expect": {
+        "whenFeatureCloses": "leave"
+      }
+    },
+    {
+      "name": "no section: defaults",
+      "repo": "acme/widgets",
+      "claude_md": "# Thing\n",
+      "expect": {
+        "ideas": {
+          "in": "files",
+          "path": "docs/ideas/"
+        },
+        "pitches": null,
+        "followUps": {
+          "in": "chat"
+        },
+        "spikes": null,
+        "whenFeatureCloses": "leave"
+      }
+    },
+    {
+      "name": "no section: the old ideas line is still read",
+      "repo": "acme/widgets",
+      "claude_md": "# Thing\n\nIdeas for later live in: `notes/ideas/`\n",
+      "expect": {
+        "ideas": {
+          "in": "files",
+          "path": "notes/ideas/"
+        }
+      }
+    },
+    {
+      "name": "the heading matches case aside",
+      "repo": "acme/widgets",
+      "claude_md": "## work items\n\n- Ideas: files in `docs/notes/`\n",
+      "expect": {
+        "ideas": {
+          "in": "files",
+          "path": "docs/notes/"
+        }
+      }
+    },
+    {
+      "name": "lines in a code block or a comment don't count",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n```\n- Pitches: GitHub issues in `acme/team` labelled `kind/pitch`\n```\n<!-- - Pitches: GitHub issues in `acme/team` labelled `kind/pitch` -->\n",
+      "expect": {
+        "pitches": null
+      }
+    },
+    {
+      "name": "a line off the grammar is ignored",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Pitches: somewhere on GitHub\n",
+      "expect": {
+        "pitches": null
+      }
+    }
+  ],
+  "part_of": [
+    {
+      "name": "other repo and same repo",
+      "repo": "acme/widgets",
+      "body": "Summary\n\nPart of acme/team#123\nPart of #7  \n",
+      "expect": [
+        "acme/team#123",
+        "acme/widgets#7"
+      ]
+    },
+    {
+      "name": "other text on the line: not a reference",
+      "repo": "acme/widgets",
+      "body": "Part of acme/team#123, see also #9\n",
+      "expect": []
+    },
+    {
+      "name": "no Part of line",
+      "repo": "acme/widgets",
+      "body": "Fixes #30\n",
+      "expect": []
+    },
+    {
+      "name": "Fixes is not Part of",
+      "repo": "acme/widgets",
+      "body": "Fixes acme/team#5\nPart of acme/team#6\n",
+      "expect": [
+        "acme/team#6"
+      ]
+    },
+    {
+      "name": "trailing spaces and any case still count",
+      "repo": "acme/widgets",
+      "body": "part of acme/team#8   \n",
+      "expect": [
+        "acme/team#8"
+      ]
+    }
+  ],
+  "form_sections": [
+    {
+      "name": "Problem",
+      "heading": "Problem",
+      "expect": {
+        "field": "problem"
+      }
+    },
+    {
+      "name": "What problem are we solving",
+      "heading": "What problem are we solving?",
+      "expect": {
+        "field": "problem"
+      }
+    },
+    {
+      "name": "Why now",
+      "heading": "Why now",
+      "expect": {
+        "field": "why_now"
+      }
+    },
+    {
+      "name": "What done means",
+      "heading": "What done means",
+      "expect": {
+        "field": "done_when"
+      }
+    },
+    {
+      "name": "What we are not doing",
+      "heading": "What we are not doing",
+      "expect": {
+        "field": "not_doing"
+      }
+    },
+    {
+      "name": "Appetite has no match",
+      "heading": "Appetite",
+      "expect": {
+        "field": null
+      }
+    },
+    {
+      "name": "an empty section counts as missing",
+      "heading": "Problem",
+      "body": "",
+      "expect": {
+        "field": "problem",
+        "missing": true
+      }
+    },
+    {
+      "name": "a placeholder section counts as missing",
+      "heading": "Why now",
+      "body": "_No response_",
+      "expect": {
+        "field": "why_now",
+        "missing": true
+      }
+    },
+    {
+      "name": "a filled section isn't missing",
+      "heading": "Problem",
+      "body": "Search is slow.",
+      "expect": {
+        "field": "problem",
+        "missing": false
+      }
+    }
+  ],
+  "released_comments": [
+    {
+      "name": "after deploy says Released",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.0",
+      "comments": [],
+      "expect": {
+        "comment": "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+      }
+    },
+    {
+      "name": "before deploy says Releasing",
+      "release_tags": "v{version}, before deploy",
+      "tag": "v18.2.0",
+      "comments": [],
+      "expect": {
+        "comment": "Releasing in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+      }
+    },
+    {
+      "name": "the marker for this version is already there",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.0",
+      "comments": [
+        "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+      ],
+      "expect": {
+        "comment": null
+      }
+    },
+    {
+      "name": "the marker for another version doesn't stop it",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.0",
+      "comments": [
+        "Released in 18.1.0.\n\n<!-- released: 18.1.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+      }
+    },
+    {
+      "name": "a hand-written comment without the marker isn't seen",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.0",
+      "comments": [
+        "Released in 18.2.0."
+      ],
+      "expect": {
+        "comment": "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+      }
+    },
+    {
+      "name": "a tag off the pattern posts nothing",
+      "release_tags": "v{version}, after deploy",
+      "tag": "nightly-42",
+      "comments": [],
+      "expect": {
+        "comment": null
+      }
+    },
+    {
+      "name": "no Release tags line posts nothing",
+      "release_tags": null,
+      "tag": "v18.2.0",
+      "comments": [],
+      "expect": {
+        "comment": null
+      }
+    }
+  ],
+  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/e8d233dfa0e2143309f6a44bb988533cf69f92f2"
 }
