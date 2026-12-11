@@ -51,3 +51,4 @@
 - **11-12-2026, feature-design.** A spike for the `Spikes` repo, started elsewhere: `spike-build`
   says to open a session in a clone of that repo and stops. It doesn't clone for you; the
   devkit can run in that clone like any repo.
+- **11-12-2026** Contract 1.4 lets the dev tool apply the label a Work items line names, even kind/*, when filing a spike or follow-up; only the dev tool writes the Released comment (feature-build, task T1, user)

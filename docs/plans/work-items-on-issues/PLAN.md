@@ -6,7 +6,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Contract
 
-- [ ] **T1** - story: WI1 (AC1-AC10), WI4 (AC1-AC6), WI6 (AC1-AC2), WI7 (AC1-AC2), WI9
+- [x] **T1** - story: WI1 (AC1-AC10), WI4 (AC1-AC6), WI6 (AC1-AC2), WI7 (AC1-AC2), WI9
   (AC2-AC3). Draft the
   next version of the Work state contract: the `## Work items` grammar (issues, files, chat,
   the `Spikes` line, and the `When a feature closes` line), the `Part of` line, issue-form sections matched by
