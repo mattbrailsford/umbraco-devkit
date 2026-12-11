@@ -73,6 +73,30 @@ class Feature_WI1_KnowWhereEachKindLives(Harness):
         got = self.read(section("- Spikes: draft PRs in `acme/team-spikes` labelled `kind/spike`"))
         self.assertEqual(got["spikes"], {"in": "prs", "repo": "acme/team-spikes", "label": "kind/spike"})
 
+    def test_AC11_a_pitches_files_line_is_read(self):
+        got = self.read(section("- Pitches: files in `docs/pitches/`"))
+        self.assertEqual(got["pitches"], {"in": "files", "path": "docs/pitches/"})
+
+    def test_AC11_a_pitches_chat_line_is_read(self):
+        got = self.read(section("- Pitches: in chat only"))
+        self.assertEqual(got["pitches"], {"in": "chat"})
+
+    def test_AC11_an_ideas_chat_line_is_read(self):
+        got = self.read(section("- Ideas: in chat only"))
+        self.assertEqual(got["ideas"], {"in": "chat"})
+
+    def test_AC11_a_follow_ups_files_line_is_read(self):
+        got = self.read(section("- Follow-ups: files in `docs/follow-ups/`"))
+        self.assertEqual(got["followUps"], {"in": "files", "path": "docs/follow-ups/"})
+
+    def test_AC11_spikes_reject_a_files_line(self):
+        got = self.read(section("- Spikes: files in `docs/spikes/`"))
+        self.assertIsNone(got["spikes"])
+
+    def test_AC11_spikes_reject_a_chat_line(self):
+        got = self.read(section("- Spikes: in chat only"))
+        self.assertIsNone(got["spikes"])
+
     # Sad path and edges
 
     def test_AC6_no_section_ideas_come_from_the_old_line(self):

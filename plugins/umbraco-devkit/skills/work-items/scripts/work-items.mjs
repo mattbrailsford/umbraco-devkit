@@ -12,6 +12,8 @@
 //   - The heading matches case aside. Lines in code blocks and HTML comments don't count.
 //   - A line that doesn't match the grammar is ignored, not an error.
 //   - `this repo`, and a bare `#N`, become the repo's own owner/name, from `git remote get-url origin`.
+//   - Ideas, pitches and follow-ups each take GitHub issues, files in a path, or in chat only.
+//     Spikes take draft PRs only.
 //   - A missing kind gets its default: ideas from the old `Ideas for later live in:` line, then
 //     docs/ideas/; pitches and spikes null; follow-ups chat; a closing feature leaves its source open.
 //
@@ -76,8 +78,10 @@ function sectionLines(lines) {
 function parseLocation(value, kind, repo) {
   const v = value.trim().replace(/\.$/, "");
   let m;
-  if (kind === "followUps" && /^in chat only$/i.test(v)) return { in: "chat" };
-  if ((m = v.match(/^files in `([^`]+)`$/i)) && kind === "ideas") return { in: "files", path: m[1] };
+  if (kind !== "spikes") {
+    if (/^in chat only$/i.test(v)) return { in: "chat" };
+    if ((m = v.match(/^files in `([^`]+)`$/i))) return { in: "files", path: m[1] };
+  }
   const place = "(this repo|`([^`/\\s]+\\/[^`/\\s]+)`)";
   const head = kind === "spikes" ? "draft PRs" : "GitHub issues";
   const re = new RegExp(`^${head} in ${place} labelled \`([^\`]+)\`$`, "i");
