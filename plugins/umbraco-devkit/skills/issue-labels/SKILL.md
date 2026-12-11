@@ -16,7 +16,7 @@ One home for the state labels, so the skills that move an issue along (triage,
 investigation, fixing, PR review, the backlog) all follow the same table, and the part that
 needs no judgment runs as code.
 
-The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/e8d233dfa0e2143309f6a44bb988533cf69f92f2)
+The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/c7e0b2205a1ba865b7c1ac40a5503ad7a17ea86a)
 contract, version 1.4, which other tools that write to the same issues follow too. If this
 skill and the contract ever differ, the contract wins and this skill needs updating.
 
