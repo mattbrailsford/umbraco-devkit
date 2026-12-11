@@ -20,7 +20,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Core
 
-- [ ] **T2** - story: WI1 (AC1-AC10). Write `skills/work-items/scripts/work-items.mjs`, Node,
+- [x] **T2** - story: WI1 (AC1-AC10). Write `skills/work-items/scripts/work-items.mjs`, Node,
   no packages, with `read [--claude-md <path>]` and `part-of <file | ->` exactly as SPEC's
   Commands. "this repo" resolves through `git remote get-url origin`. Move the pending
   `specs/test_work_items.py` to `scripts/tests/`, make each spec pass, and add every

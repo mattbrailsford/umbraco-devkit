@@ -4,3 +4,4 @@ PR: https://github.com/mattbrailsford/umbraco-devkit/pull/226
 Demo site: none (this repo is a Claude Code plugin; no site to run)
 
 - **T1** `7f166c3` Contract 1.4 published as gist revision e8d233d; check-contract.sh current; check-skill-scripts.sh 232 tests OK; reviewer FAIL then PASS after round 2; check-version waits on T17 bump
+- **T2** `408185f` test_work_items.py 17 tests OK (WI1 specs + contract work_items/part_of cases); check-skill-scripts.sh 249 OK; reviewer PASS round 1; plan-links findings on docs/ideas/ default judged false positive; no demo site
