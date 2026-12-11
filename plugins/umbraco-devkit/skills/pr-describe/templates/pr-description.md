@@ -35,6 +35,10 @@ when there are none. Every line starts with `> `.}
 
 {Exactly one sentence: the problem this PR solves and what becomes possible once it ships.}
 
+{Closes #<issue-number>, if any, on its own line.}
+
+Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue or the body has one>
+
 ## What it looks like
 
 {Only when the PR adds or changes backoffice UI. Omit the whole section otherwise.}

@@ -59,12 +59,12 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-stable-deps`
-- [`pr-describe`](#pr-describe): `pr-describe-starting-draft`
+- [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`project-init`](#project-init): `project-init-work-items-kept`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-explore-from-pitch-issue`
+- [`work-items`](#work-items): `feature-explore-from-pitch-issue` `pr-describe-part-of`
 
 ## Summary
 
@@ -95,7 +95,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`plain-writing`](#plain-writing) | knowledge | Proven | +75 | 9 | 0 | 6/10 | 1 |
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
-| [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 7 | 0 | – | – |
+| [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 8 | 0 | – | – |
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -115,7 +115,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Not run | – | 2 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Not run | – | 3 | 0 | – | – |
 
 ## How to read this
 
@@ -451,6 +451,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | `pr-describe-decision-callout` | 100 | 2026-10-26 |
 | `pr-describe-diagram-readability` | 80 | 2026-10-26 |
 | `pr-describe-gif` | 100 | 2026-10-23 |
+| `pr-describe-part-of` | – | – |
 | `pr-describe-plan-diagrams` | 100 | 2026-10-26 |
 | `pr-describe-plan-folder` | 100 | 2026-10-23 |
 | `pr-describe-stacked-pr` | 100 | 2026-10-23 |
@@ -767,4 +768,5 @@ Stays quiet on: `security-skip-generic-aspnet`
 | Eval | Score | Recorded |
 |---|---|---|
 | `feature-explore-from-pitch-issue` | – | – |
+| `pr-describe-part-of` | – | – |
 | `work-items-file-followups` | 100 | 2026-12-11 |
