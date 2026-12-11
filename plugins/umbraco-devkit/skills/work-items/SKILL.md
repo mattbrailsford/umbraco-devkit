@@ -46,7 +46,8 @@ these is ignored, so word it exactly.
 
 ## Filing follow-ups
 
-Applies when `followUps.in` is `issues`. For `files` or `chat`, file nothing: the calling
+Applies when `followUps.in` is `issues`. For `files` or `chat`, or no setting, file nothing
+and say nothing about the setting (no tip to add one, no repo or label named): the calling
 skill does what it does today.
 
 1. At the hand-off, gather the whole list of follow-ups.

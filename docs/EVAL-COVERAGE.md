@@ -40,6 +40,7 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 A workflow eval scored under 100, so the skill broke one of its own rules.
 
 - [`advisory-fix`](#advisory-fix): `advisory-fix-update-post` (80). Read the run, then fix the skill or the grader.
+- [`change-build`](#change-build): `change-build-files-followups` (98). Read the run, then fix the skill or the grader.
 - [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-runner-per-task` (89) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
 - [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-tries-cms-components` (44). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
@@ -73,7 +74,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`advisory-fix`](#advisory-fix) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
 | [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 2 | 0 | – | – |
-| [`change-build`](#change-build) | workflow | Keeps its rules | – | 5 | 0 | – | – |
+| [`change-build`](#change-build) | workflow | Broke a rule | – | 7 | 0 | – | – |
 | [`decision-review`](#decision-review) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
@@ -172,6 +173,8 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | Eval | Score | Recorded |
 |---|---|---|
 | `change-build-escalates` | 100 | 2026-11-16 |
+| `change-build-files-followups` | 98 | 2026-12-11 |
+| `change-build-no-followups-setting` | 100 | 2026-12-11 |
 | `change-build-plans-first` | 100 | 2026-11-16 |
 | `change-build-runner-per-task` | 100 | 2026-11-30 |
 | `change-build-security-stop` | 100 | 2026-11-26 |

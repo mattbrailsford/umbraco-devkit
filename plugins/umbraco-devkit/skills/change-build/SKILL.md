@@ -178,8 +178,8 @@ plan folder, as `major-upgrade`'s "Archive" does:
 
 - The status line goes at the top of the change file, under its title.
 - Step 2 reads the file's Decisions section.
-- Open Follow-ups: list them for the user to turn into tracker issues before the move.
-  Where the project files them: `work-items`' "Filing follow-ups".
+- Open Follow-ups: a Follow-ups line with no issue link is still open. Route those the way
+  the Hand off does, before the move.
 - The file moves to `<archive-path>/changes/<slug>.md`, and its screenshots folder with it.
 
 ## Rules
@@ -196,6 +196,9 @@ plan folder, as `major-upgrade`'s "Archive" does:
 Report the change file, tasks done with their commits, what the Repro showed, the review
 verdict, and the PR link. List the Follow-ups, one line each.
 
-- **If another skill started this one**, return those and stop. That skill decides what runs
-  next.
-- **Otherwise**, offer the Archive step once the PR merges.
+- **If another skill started this one**, return those, with the Follow-ups as drafts to
+  file, and stop. That skill decides what runs next.
+- **Otherwise**, offer the Archive step once the PR merges. Then load `work-items` and
+  follow its "Filing follow-ups" for the Follow-ups. If any were filed, write each issue's link beside its line in the
+  change file's Follow-ups, commit that on the change's branch and push it to the open PR
+  (`git-workflow`), so it merges with the change and Archive can tell what is filed.
