@@ -9,3 +9,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 
 - **T3** `f07b74c` work-items skill + eval work-items-file-followups 1.00 over 3 runs with skill loaded (first version 0.92, ask rule tightened); check-frontmatter, wiring, evals, callers, eval-coverage pass; check-skill-refs only flags spike-build (T18); reviewer PASS round 1; no demo site
 - **T4** `be90bcd` eval project-init-work-items-kept 1.00 x3 with plugin (sonnet judge, $2.27, skill loaded); reviewer PASS after 2 fix rounds; check scripts pass except expected spike-build ref and version bump
+- **T1 tidy-up**: b8c947b repinned to gist revision c7e0b22; check-contract.sh current; check-skill-scripts.sh 255 tests OK; pre-review checks clean; reviewer PASS
