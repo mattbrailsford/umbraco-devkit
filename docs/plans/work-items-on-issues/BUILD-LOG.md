@@ -7,3 +7,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **T2** `408185f` test_work_items.py 17 tests OK (WI1 specs + contract work_items/part_of cases); check-skill-scripts.sh 249 OK; reviewer PASS round 1; plan-links findings on docs/ideas/ default judged false positive; no demo site
 - **T2 fix**: 3932fe5 test_work_items.py 23 tests OK, check-skill-scripts.sh 255 OK; files/chat forms for ideas, pitches, follow-ups per contract 1.4; part-of exit 1 and docstring reviewed; reviewer PASS round 1
 
+- **T3** `f07b74c` work-items skill + eval work-items-file-followups 1.00 over 3 runs with skill loaded (first version 0.92, ask rule tightened); check-frontmatter, wiring, evals, callers, eval-coverage pass; check-skill-refs only flags spike-build (T18); reviewer PASS round 1; no demo site

@@ -28,7 +28,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: `test_work_items.py` passes on Linux, macOS and Windows in CI.
   depends-on: T1
 
-- [ ] **T3** - story: WI1 (AC1-AC9), WI5 (AC1-AC4). Write `skills/work-items/SKILL.md`,
+- [x] **T3** - story: WI1 (AC1-AC9), WI5 (AC1-AC4). Write `skills/work-items/SKILL.md`,
   `user-invocable: false`: where each kind lives (run the script, never read by eye), a
   "Filing follow-ups" section (one ask at hand-off, the named repo and label, a link back,
   drop on request, nothing filed without a setting), and the `Part of` rules (R8-R10). Its
