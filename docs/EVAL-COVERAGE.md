@@ -112,6 +112,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
+| [`work-items`](#work-items) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 
 ## How to read this
 
@@ -755,3 +756,9 @@ Stays quiet on: `security-skip-generic-aspnet`
 | Workflow | `user-stories-merge-and-split` | 67 | 11 | 56 | 3/3 | 2026-10-26 |
 | Scope boundaries | `user-stories-merge-and-split` | 67 | 11 | 56 | 3/3 | 2026-10-26 |
 | Output | `user-stories-merge-and-split` | 67 | 11 | 56 | 3/3 | 2026-10-26 |
+
+### `work-items`
+
+| Eval | Score | Recorded |
+|---|---|---|
+| `work-items-file-followups` | 100 | 2026-12-11 |

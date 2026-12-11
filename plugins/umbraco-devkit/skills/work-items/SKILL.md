@@ -1,0 +1,63 @@
+---
+name: work-items
+description: >-
+  Where a project keeps its ideas, pitches, follow-ups and spikes (GitHub issues, files or
+  chat), read from the `## Work items` section of `CLAUDE.md` by a script; how to file a
+  finished piece of work's follow-ups as issues in one yes; and the `Part of` line a PR
+  carries when its feature started from a pitch or idea issue. Use whenever a skill reads,
+  files or links an idea, pitch, follow-up or spike, or when work ends with loose ends to
+  record. Not for tracking a work item's stage.
+user-invocable: false
+---
+
+# work-items
+
+One home for "where does this kind of work item live", so no skill guesses a repo or a
+label. The team's own tool decides the stage of a work item; this skill is the code side.
+
+## Where each kind lives
+
+Run the script. Never read the `## Work items` section by eye.
+
+```bash
+node <this skill's folder>/scripts/work-items.mjs read
+```
+
+It prints JSON: `ideas`, `pitches`, `followUps`, `spikes` and `whenFeatureCloses`. Each kind
+has `in` (`issues`, `files` with a `path`, or `chat`), plus `repo` and `label` for issues.
+
+- **Ideas, pitches, follow-ups** accept issues, files or chat.
+- **Spikes** accept draft PRs only (`in: prs`).
+- A label or repo always comes from this JSON. Never name one in a skill, or invent one.
+- No section, or no line for a kind: the JSON holds today's default, so behave as before.
+  Chat means the calling skill does what it does without this skill.
+
+## Filing follow-ups
+
+Applies when `followUps.in` is `issues`. For `files` or `chat`, file nothing: the calling
+skill does what it does today.
+
+1. At the hand-off, gather the whole list of follow-ups.
+2. Ask once, for the whole list: where it goes (`followUps.repo`, `followUps.label`) and
+   what each issue is. One yes files all of it. The user can drop items ("file the first
+   two").
+   End the reply with that question, even when you also show what would be filed or the
+   tracker can't be reached from here: showing the commands is not asking.
+3. On the yes, file each in that repo with that label. Body from `git-workflow`'s issue
+   template.
+4. Each body links back to its source: the PR, or the plan or change file by name, never by
+   path.
+5. Say what was filed, as links.
+
+Nothing is filed without the setting and a yes.
+
+## Part of lines
+
+When `BRIEF.md` has a `Source pitch:` or `Source idea:` line naming an issue, the PR body
+carries `Part of <ref>` alone on its line: `#N` in the same repo, `owner/name#N` in another.
+
+- Check the body first: `node <this skill's folder>/scripts/work-items.mjs part-of <body file | ->`
+  prints the references already on `Part of` lines, as `owner/name#N`.
+- A body that already has a `Part of` line, from anyone, is left as it is. Never add a second.
+- `Part of` never replaces `Closes`. A PR can carry both.
+- A source idea file gets no line.

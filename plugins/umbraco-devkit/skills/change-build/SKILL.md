@@ -179,6 +179,7 @@ plan folder, as `major-upgrade`'s "Archive" does:
 - The status line goes at the top of the change file, under its title.
 - Step 2 reads the file's Decisions section.
 - Open Follow-ups: list them for the user to turn into tracker issues before the move.
+  Where the project files them: `work-items`' "Filing follow-ups".
 - The file moves to `<archive-path>/changes/<slug>.md`, and its screenshots folder with it.
 
 ## Rules
