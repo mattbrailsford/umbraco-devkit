@@ -55,6 +55,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 - [`feature-build`](#feature-build): `feature-build-draft-pr-comments`
+- [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-stable-deps`
@@ -63,6 +64,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
+- [`work-items`](#work-items): `feature-explore-from-pitch-issue`
 
 ## Summary
 
@@ -79,7 +81,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`feature-build`](#feature-build) | workflow | Broke a rule | – | 15 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
-| [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 1 | 0 | – | – |
+| [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-plan`](#feature-plan) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`git-workflow`](#git-workflow) | workflow | Broke a rule | – | 4 | 0 | – | – |
@@ -113,7 +115,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Keeps its rules | – | 1 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Not run | – | 2 | 0 | – | – |
 
 ## How to read this
 
@@ -287,6 +289,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `feature-explore-from-pitch-issue` | – | – |
 | `feature-explore-writes-brief` | 97 | 2026-10-27 |
 
 ### `feature-interrogate`
@@ -763,4 +766,5 @@ Stays quiet on: `security-skip-generic-aspnet`
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `feature-explore-from-pitch-issue` | – | – |
 | `work-items-file-followups` | 100 | 2026-12-11 |
