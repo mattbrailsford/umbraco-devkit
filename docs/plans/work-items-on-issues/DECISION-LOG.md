@@ -56,3 +56,6 @@
 - **11-12-2026** Eval prompt allows Bash and says gh can't run, so the script runs and commands are shown (feature-build, task 3, agent)
 - **11-12-2026** Added a one-line pointer in change-build to satisfy the wiring check until T7; allowlisted plan-doc names in skill-ref-allowlist.txt (feature-build, task 3, agent)
 - **11-12-2026** Added a Line shapes section to work-items so project-init points to it for line wording (feature-build, task T4, agent)
+- **11-12-2026, feature-plan.** The design phase's old "spike" (a `builder` throwaway plus a
+  `smoke-tester` try-out) is renamed "probe", so "spike" means only the `spike-build` kind. The
+  user's decision. T21 does the rename and lands before T18; no name a user types changes.

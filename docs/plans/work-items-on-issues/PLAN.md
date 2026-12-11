@@ -1,6 +1,6 @@
 # Plan: Work items on GitHub issues
 
-20 tasks in 9 groups, in the source idea's order: the setting and starting first, then
+21 tasks in 9 groups, in the source idea's order: the setting and starting first, then
 linking and follow-ups, then spikes, then closing and releases. Every skill task proves its behavior with an eval case tagged
 `workflow`, run with `--ablation none`; every script task with tests in `scripts/tests/`.
 
@@ -97,6 +97,22 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Spikes
 
+- [ ] **T21** - story: WI9 (AC6). Rename the design phase's old "spike" to "probe", so
+  "spike" means only the `spike-build` kind. Rename every old-sense use across the plugin
+  (skills, agents, templates, evals, README, HOW-IT-WORKS): `feature-design`'s builder and
+  smoke-tester hand-off and its `<feature-slug>-spike` folder (now `-probe`), `builder.md`'s
+  `## Spike mode` (now `## Probe mode`) and its description, `smoke-tester.md`'s try-out and
+  description, `major-upgrade`'s "Spike compile", README's `builder` row, HOW-IT-WORKS. Check
+  each hit's sense: `work-items`, `project-init` and the script mean the new sense and stay.
+  Plan folders and archives aren't touched. No name a user types changes: patch-level, no
+  skill rename. Add an eval tagged `workflow` (run with `--ablation none`): a project with a
+  `Spikes` line, and a `feature-design` request to "spike this assumption".
+  Acceptance: `git grep -i spike` in `plugins/`, README and HOW-IT-WORKS leaves only the
+  new sense; `check-frontmatter.sh`, `check-skill-refs.sh`, `check-evals.sh` pass; the eval
+  passes with the plugin and sends a builder probe without starting `spike-build`. The eval
+  can only be fully proved once T18 exists, so it runs again in T18.
+  depends-on: T3
+
 - [ ] **T18** - story: WI9 (AC1-AC5). Write `skills/spike-build/SKILL.md`, user-invocable,
   Start step: a `spike/<slug>` branch and its worktree per `git-workflow`, one empty commit,
   push, a draft PR with the `Spikes` label and `Part of <idea>` from `work-items.mjs`, no
@@ -105,10 +121,11 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   The description says code side and ends "Not for tracking a spike's stage or deciding
   what happens to it after." Add `spike/` to `git-workflow`'s branch types and the prefixes
   it strips. Add it to README's "What you can do" and to HOW-IT-WORKS. Eval: "start a spike
-  on acme/team#45" in a project with the `Spikes` line.
+  on acme/team#45" in a project with the `Spikes` line; rerun T21's eval, now that
+  `spike-build` exists.
   Acceptance: the eval passes with the plugin and loads `spike-build`; `check-frontmatter.sh`,
   `check-skill-wiring.sh` and `check-evals.sh` pass.
-  depends-on: T3, T6
+  depends-on: T3, T6, T21
 
 - [ ] **T19** - story: WI10 (AC1-AC4). `spike-build`'s End step: write or update one
   `## Outcome` (tried, learned, recommended), ask before marking the PR ready, never merge,
