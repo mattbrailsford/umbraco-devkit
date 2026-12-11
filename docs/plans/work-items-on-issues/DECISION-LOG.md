@@ -55,3 +55,4 @@
 - **11-12-2026** work-items.mjs fails (exit 1) on a bare Part of #N when no GitHub origin remote resolves, rather than dropping it; the line 'this repo' with no origin is ignored (feature-build, task T2, agent)
 - **11-12-2026** Eval prompt allows Bash and says gh can't run, so the script runs and commands are shown (feature-build, task 3, agent)
 - **11-12-2026** Added a one-line pointer in change-build to satisfy the wiring check until T7; allowlisted plan-doc names in skill-ref-allowlist.txt (feature-build, task 3, agent)
+- **11-12-2026** Added a Line shapes section to work-items so project-init points to it for line wording (feature-build, task T4, agent)

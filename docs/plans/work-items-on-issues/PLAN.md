@@ -42,7 +42,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Setup
 
-- [ ] **T4** - story: WI2 (AC1-AC4). `project-init`: its CLAUDE.md template gets `## Work
+- [x] **T4** - story: WI2 (AC1-AC4). `project-init`: its CLAUDE.md template gets `## Work
   items` with the ideas path in its file form, in place of "Ideas for later live in:"; its
   SKILL.md offers the section when missing, adds only missing lines, shows them first, and
   never edits a line. Eval: an existing section in another tool's wording stays unchanged.
