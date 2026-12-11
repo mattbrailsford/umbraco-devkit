@@ -1,0 +1,53 @@
+# Decision log
+
+- **11-12-2026, feature-explore.** Opening a draft PR when a build starts is left out. It
+  shipped in 8.13.0 and needs nothing.
+- **11-12-2026, feature-explore.** The setting's shape (change 1) is agreed before any other
+  skill changes, because every other change reads it.
+- **11-12-2026, feature-explore.** Build order: 1 and 2, then 3 and 6, then 5 and 7. Taken
+  as given from the source idea.
+- **11-12-2026, feature-explore.** Checked the brief against the plan of the tracking tool
+  that writes the three formats. It writes and checks the `## Work items` section (extra
+  lines allowed), plans to close pitches after a release (not built yet: today it only
+  shows a build as Shipped once a release tag holds it), plans to remind about unfiled
+  follow-ups when a session ends (also not built), and leaves telling reporters about a release to package tooling. So
+  `feature-close` now leaves a source issue open by default, and follow-ups are filed at
+  each hand-off.
+- **11-12-2026, feature-explore.** The three formats go into a new version of the Work state
+  contract, not only the skills. They're a shared process between tools, and the contract is
+  where the devkit already keeps those.
+- **11-12-2026, feature-explore.** The devkit owns telling the tracker after a release
+  (change 7). It already owns issue state up to "ready to ship", and the contract's
+  "Released" row is the next step. Run by hand or triggered by the release pipeline. Closing
+  a pitch once it ships stays with the tracking tool, which can see every repo.
+- **11-12-2026, feature-explore.** One Action for merge and release, not two. One install,
+  one token, one script reading one settings section. Renamed from `issue-state` while no
+  team uses it, so the name says it covers both.
+- **11-12-2026, feature-design.** The release search line goes in `## Issue tracker`, not
+  `## Work items` as the brief guessed: `issue-labels` owns that section and the release step.
+- **11-12-2026, feature-design.** `work-items` parses the section with a script, not by eye,
+  so the contract's cases can run against it in CI, as the state labels' cases do.
+- **11-12-2026, feature-design.** The release step finds issues through merged PRs' closing
+  references, not `Fixes #N` in commit messages, which is how the source skill did it.
+- **11-12-2026, feature-design.** The close setting reads `- When a feature closes: leave its
+  pitch or idea open` or `close its pitch or idea`. "Closing sources" used the brief's jargon.
+- **11-12-2026, feature-plan.** The contract goes first (T1): every script test runs its
+  cases, and the contract leads any change to a shared format.
+- **11-12-2026, feature-plan.** `issue-resolve`'s follow-up change (T11) lands before the
+  rename (T14), since both edit `issue-resolve`.
+- **11-12-2026, feature-plan.** Pending specs sit in the plan folder's `specs/`, not
+  `scripts/tests/`: `feature-build` commits only the plan folder to trunk before cutting the
+  branch, so files elsewhere would stay behind. T2 and T13 move them.
+- **11-12-2026, feature-plan.** Skill behavior is proved by `workflow` eval cases written in
+  each task, not by pending specs: evals have no pending state.
+- **11-12-2026, feature-explore.** The source idea added change 8, a spike lane on the code
+  side, and a naming rule: each skill's description says which side it's on. Build order is
+  now 1 and 2, then 3 and 6, then 8, then 5 and 7, as the source idea gives it.
+- **11-12-2026, feature-design.** `spike-build` writes no plan and runs no reviewer: the
+  source idea says a spike has no review gate, and its code is thrown away.
+- **11-12-2026, feature-plan.** Spikes (T18-T20) come before closing (T12) and releases
+  (T13-T16), as the source idea orders the changes. T12 and T13 depend on T20 for that
+  reason only.
+- **11-12-2026, feature-design.** A spike for the `Spikes` repo, started elsewhere: `spike-build`
+  says to open a session in a clone of that repo and stops. It doesn't clone for you; the
+  devkit can run in that clone like any repo.

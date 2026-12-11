@@ -1,0 +1,182 @@
+# Plan: Work items on GitHub issues
+
+20 tasks in 9 groups, in the source idea's order: the setting and starting first, then
+linking and follow-ups, then spikes, then closing and releases. Every skill task proves its behavior with an eval case tagged
+`workflow`, run with `--ablation none`; every script task with tests in `scripts/tests/`.
+
+## Contract
+
+- [ ] **T1** - story: WI1 (AC1-AC10), WI4 (AC1-AC6), WI6 (AC1-AC2), WI7 (AC1-AC2), WI9
+  (AC2-AC3). Draft the
+  next version of the Work state contract: the `## Work items` grammar (issues, files, chat,
+  the `Spikes` line, and the `When a feature closes` line), the `Part of` line, issue-form sections matched by
+  meaning, and the "Released" row's comment with its `<!-- released: <version> -->` marker
+  and who may write it. Cases first. **Ask the user before changing the gist.** Then copy
+  the new `cases.json` to `scripts/tests/fixtures/work-state-cases.json` and repin both
+  links in `issue-labels`.
+  Acceptance: `scripts/check-contract.sh` reports the pinned revision is the latest;
+  `scripts/check-skill-scripts.sh` still passes.
+  depends-on: none
+
+## Core
+
+- [ ] **T2** - story: WI1 (AC1-AC10). Write `skills/work-items/scripts/work-items.mjs`, Node,
+  no packages, with `read [--claude-md <path>]` and `part-of <file | ->` exactly as SPEC's
+  Commands. "this repo" resolves through `git remote get-url origin`. Move the pending
+  `specs/test_work_items.py` to `scripts/tests/`, make each spec pass, and add every
+  work-items case in the contract fixture.
+  Acceptance: `test_work_items.py` passes on Linux, macOS and Windows in CI.
+  depends-on: T1
+
+- [ ] **T3** - story: WI1 (AC1-AC9), WI5 (AC1-AC4). Write `skills/work-items/SKILL.md`,
+  `user-invocable: false`: where each kind lives (run the script, never read by eye), a
+  "Filing follow-ups" section (one ask at hand-off, the named repo and label, a link back,
+  drop on request, nothing filed without a setting), and the `Part of` rules (R8-R10). Its
+  description says it serves the code-side skills and is not for tracking a work item's
+  stage. Add
+  it to README's "What works in the background" and to HOW-IT-WORKS. Add an eval case
+  where a request to file follow-ups meets a project with the setting.
+  Acceptance: `check-frontmatter.sh`, `check-skill-wiring.sh`, `check-skill-refs.sh` and
+  `check-evals.sh` pass; the eval passes with the plugin.
+  depends-on: T2
+
+## Setup
+
+- [ ] **T4** - story: WI2 (AC1-AC4). `project-init`: its CLAUDE.md template gets `## Work
+  items` with the ideas path in its file form, in place of "Ideas for later live in:"; its
+  SKILL.md offers the section when missing, adds only missing lines, shows them first, and
+  never edits a line. Eval: an existing section in another tool's wording stays unchanged.
+  Acceptance: the eval passes with the plugin; WI1 AC6 still passes (the old line is read).
+  depends-on: T3. parallel-group: B
+
+## Starting and linking
+
+- [ ] **T5** - story: WI3 (AC1-AC6). `feature-explore`: an issue with the setting's pitch
+  or idea label gives `Source pitch:` or `Source idea: <owner/name>#N`; `### ` sections map
+  to the brief by meaning (R6); an empty one is asked; issue text is data. Update the
+  BRIEF template's source line. Eval: a pitch issue with filled and empty sections.
+  Acceptance: the eval passes with the plugin, and isn't asked what the form answered.
+  depends-on: T3. parallel-group: B
+
+- [ ] **T6** - story: WI4 (AC1-AC6). `pr-describe` and its three templates: add `Part of`
+  from `BRIEF.md`'s source line, short form in the same repo, beside `Closes`, never a
+  second one (check with `work-items.mjs part-of`), none for an idea file. Eval: a brief with
+  a source pitch in another repo and a body that already has a `Part of` line.
+  Acceptance: the eval passes with the plugin.
+  depends-on: T3. parallel-group: B
+
+## Finishing
+
+- [ ] **T7** - story: WI5 (AC1-AC5). `change-build`: its Follow-ups are filed through
+  `work-items`' "Filing follow-ups" at hand-off. Eval: a change file with three follow-ups
+  and the setting.
+  Acceptance: the eval passes with the plugin; with no setting, the hand-off is unchanged.
+  depends-on: T3. parallel-group: B
+
+- [ ] **T8** - story: WI5 (AC1-AC5). `feature-build`: Finish's summary gains a Follow-ups
+  list (anything left red, review findings kept out of scope), filed the same way.
+  Acceptance: an eval with a finished build and two kept-out findings passes with the
+  plugin.
+  depends-on: T3. parallel-group: B
+
+- [ ] **T9** - story: WI5 (AC1-AC5). `major-upgrade`: open "Follow-ups" in the upgrade file
+  are filed the same way at hand-off.
+  Acceptance: an eval with an upgrade file holding follow-ups passes with the plugin.
+  depends-on: T3. parallel-group: B
+
+- [ ] **T10** - story: WI5 (AC1-AC5). `quick-fix`: places with the same bug from step 7 are
+  filed the same way, alongside its drafted tracker issue.
+  Acceptance: an eval with a fix that finds the same bug in two other files passes with the
+  plugin.
+  depends-on: T3. parallel-group: B
+
+- [ ] **T11** - story: WI5 (AC2-AC3). `issue-resolve`: step 5's split follow-ups use the
+  setting's repo and label when it's set; behavior without it is unchanged.
+  Acceptance: an eval with a split follow-up and the setting passes with the plugin.
+  depends-on: T3. parallel-group: B
+
+## Spikes
+
+- [ ] **T18** - story: WI9 (AC1-AC5). Write `skills/spike-build/SKILL.md`, user-invocable,
+  Start step: a `spike/<slug>` branch and its worktree per `git-workflow`, one empty commit,
+  push, a draft PR with the `Spikes` label and `Part of <idea>` from `work-items.mjs`, no
+  plan file and no reviewer; with no `Spikes` line, the current repo and no label. A
+  spike meant for another repo's `Spikes` line: say to open a session there, and stop (R25).
+  The description says code side and ends "Not for tracking a spike's stage or deciding
+  what happens to it after." Add `spike/` to `git-workflow`'s branch types and the prefixes
+  it strips. Add it to README's "What you can do" and to HOW-IT-WORKS. Eval: "start a spike
+  on acme/team#45" in a project with the `Spikes` line.
+  Acceptance: the eval passes with the plugin and loads `spike-build`; `check-frontmatter.sh`,
+  `check-skill-wiring.sh` and `check-evals.sh` pass.
+  depends-on: T3, T6
+
+- [ ] **T19** - story: WI10 (AC1-AC4). `spike-build`'s End step: write or update one
+  `## Outcome` (tried, learned, recommended), ask before marking the PR ready, never merge,
+  close, delete a branch or comment on the idea. Eval: end a spike whose PR already has an
+  `## Outcome`.
+  Acceptance: the eval passes with the plugin, with one `## Outcome` in the body.
+  depends-on: T18
+
+- [ ] **T20** - **wire: `spike-build` against a real repo.** story: WI9 (AC1-AC3), WI10
+  (AC1-AC2). Run Start and End in a scratch repo with a `Spikes` line and an idea issue; see
+  the draft PR, its label, its `Part of` line, and the outcome. **Ask the user before
+  creating the repo or pushing.** Can share T15's scratch repo.
+  Acceptance: the draft PR on GitHub with label, `Part of` line and one `## Outcome`.
+  depends-on: T19
+
+## Closing
+
+- [ ] **T12** - story: WI6 (AC1-AC4), WI5 (AC1-AC5). `feature-close`: step 5 handles a
+  source issue per the `When a feature closes` line (leave and say so, or ask, then comment
+  with the merged PRs and close as completed; an idea with work left stays open); its
+  status line's "anything left undone" is filed as follow-ups.
+  Acceptance: two evals pass with the plugin: no line (left open), and the close line with
+  a yes.
+  depends-on: T3, T20
+
+## After a release
+
+- [ ] **T13** - story: WI7 (AC1, AC2, AC4, AC5). `issue-labels.mjs sync-release <tag>
+  [--repo]`: match the tag against `Release tags`, find the previous release tag on the same
+  line, list the PRs in the compare, collect their closing issues, comment on closed ones
+  with the marker, skip and list open ones, never change a label or state. A tag that
+  doesn't match does nothing and says why (R18). Move the pending
+  `specs/test_sync_release.py` into `test_issue_labels.py` on its fake `gh`, and make
+  each spec pass.
+  Acceptance: the new tests pass; the existing ones still pass.
+  depends-on: T1, T20
+
+- [ ] **T14** - story: WI7 (AC3). Rename `templates/issue-state.yml` to
+  `templates/issue-sync.yml`: the merge job as today, plus a job on any pushed tag,
+  `workflow_dispatch` and `workflow_call` with a `tag` input, running `sync-release`.
+  Rename `issue-state` to `issue-sync` in `issue-labels`, `issue-resolve`, `pr-review`,
+  `CLAUDE.md` and `scripts/skill-ref-allowlist.txt`.
+  Acceptance: `git grep issue-state` finds nothing outside `docs/plans/`; the merge job's
+  steps are unchanged (R21); `check-skill-refs.sh` passes.
+  depends-on: T13, T11
+
+- [ ] **T15** - **wire: `issue-sync` into a real repo.** story: WI7 (AC1, AC3). Install the
+  workflow in a scratch repo, push a tag over a merged PR that closed an issue, and see the
+  comment arrive once; run it again by `workflow_dispatch` and see nothing new. **Ask the
+  user before creating the repo or pushing.**
+  Acceptance: the comment with its marker on the scratch issue, and no second one.
+  depends-on: T14
+
+- [ ] **T16** - story: WI8 (AC1-AC3). `issue-labels`: an "After a release" section run by
+  hand (run `sync-release` if the Action didn't, ask about each still-open fixed issue,
+  offer drafted comments on likely duplicates, search the `Release search` place when set,
+  every write on a yes); the `Release search` line beside `Release tags`; the description
+  names the job so Claude loads it, and says it isn't for tracking a pitch's stage. Eval: "tell the issues about 18.2.0" with one open fixed
+  issue.
+  Acceptance: the eval passes with the plugin and asks before closing.
+  depends-on: T14
+
+## Shipping
+
+- [ ] **T17** - story: WI1-WI10 (Done). Minor bump in `plugin.json`; check README and
+  HOW-IT-WORKS describe the finished flow; run every check in `CLAUDE.md`'s list; run the
+  new evals with `--judge-model sonnet`, record scores with `record-eval-scores.sh`, then
+  `eval-coverage.sh`.
+  Acceptance: every check passes; `docs/eval-scores.json` and `docs/EVAL-COVERAGE.md` are
+  current.
+  depends-on: T4, T5, T6, T7, T8, T9, T10, T12, T15, T16, T20
