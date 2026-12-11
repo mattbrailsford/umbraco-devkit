@@ -59,3 +59,5 @@
 - **11-12-2026, feature-plan.** The design phase's old "spike" (a `builder` throwaway plus a
   `smoke-tester` try-out) is renamed "probe", so "spike" means only the `spike-build` kind. The
   user's decision. T21 does the rename and lands before T18; no name a user types changes.
+- **11-12-2026** AC6 in STORIES.md ("no git command runs") is read as no mutating git command: feature-explore's own preflight runs read-only git branch --show-current (feature-build, task T5, agent)
+- **11-12-2026** For a pitch or idea issue, an empty or missing Problem/Why now/Done when/Not doing section is an open question, overriding Assume then show (feature-build, task T5, agent)

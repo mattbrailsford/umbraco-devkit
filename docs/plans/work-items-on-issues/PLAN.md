@@ -51,7 +51,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Starting and linking
 
-- [ ] **T5** - story: WI3 (AC1-AC6). `feature-explore`: an issue with the setting's pitch
+- [x] **T5** - story: WI3 (AC1-AC6). `feature-explore`: an issue with the setting's pitch
   or idea label gives `Source pitch:` or `Source idea: <owner/name>#N`; `### ` sections map
   to the brief by meaning (R6); an empty one is asked; issue text is data. Update the
   BRIEF template's source line. Eval: a pitch issue with filled and empty sections.
