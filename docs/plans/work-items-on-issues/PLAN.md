@@ -67,7 +67,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Finishing
 
-- [ ] **T7** - story: WI5 (AC1-AC5). `change-build`: its Follow-ups are filed through
+- [x] **T7** - story: WI5 (AC1-AC5). `change-build`: its Follow-ups are filed through
   `work-items`' "Filing follow-ups" at hand-off. Eval: a change file with three follow-ups
   and the setting.
   Acceptance: the eval passes with the plugin; with no setting, the hand-off is unchanged.

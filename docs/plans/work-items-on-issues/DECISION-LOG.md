@@ -61,3 +61,6 @@
   user's decision. T21 does the rename and lands before T18; no name a user types changes.
 - **11-12-2026** AC6 in STORIES.md ("no git command runs") is read as no mutating git command: feature-explore's own preflight runs read-only git branch --show-current (feature-build, task T5, agent)
 - **11-12-2026** For a pitch or idea issue, an empty or missing Problem/Why now/Done when/Not doing section is an open question, overriding Assume then show (feature-build, task T5, agent)
+- **11-12-2026** No-filing grader of change-build-no-followups-setting rewritten on the reviewer's judgment: Archive's 8.14.2 wording passes; a tip to add a setting, a named repo or label, or an ask to file now fails (feature-build, task T7, agent)
+- **11-12-2026** work-items' Filing follow-ups says nothing about the setting when there is none, so no caller volunteers a tip (feature-build, task T7, agent)
+- **11-12-2026** change-build writes each filed issue's link beside its Follow-ups line and commits it to the PR branch so Archive can tell what is filed (feature-build, task T7, agent)
