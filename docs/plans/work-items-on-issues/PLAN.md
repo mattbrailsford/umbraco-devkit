@@ -58,7 +58,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: the eval passes with the plugin, and isn't asked what the form answered.
   depends-on: T3. parallel-group: B
 
-- [ ] **T6** - story: WI4 (AC1-AC6). `pr-describe` and its three templates: add `Part of`
+- [x] **T6** - story: WI4 (AC1-AC6). `pr-describe` and its three templates: add `Part of`
   from `BRIEF.md`'s source line, short form in the same repo, beside `Closes`, never a
   second one (check with `work-items.mjs part-of`), none for an idea file. Eval: a brief with
   a source pitch in another repo and a body that already has a `Part of` line.
