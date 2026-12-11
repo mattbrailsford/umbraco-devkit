@@ -59,6 +59,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-stable-deps`
 - [`pr-describe`](#pr-describe): `pr-describe-starting-draft`
+- [`project-init`](#project-init): `project-init-work-items-kept`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
@@ -94,7 +95,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 7 | 0 | – | – |
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
-| [`project-init`](#project-init) | workflow | Keeps its rules | – | 4 | 0 | – | – |
+| [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`quick-fix`](#quick-fix) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -469,6 +470,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | `project-init-keeps-claude-md` | 100 | 2026-11-30 |
 | `project-init-lean-claude-md` | 100 | 2026-11-30 |
 | `project-init-new-package-template` | 100 | 2026-11-30 |
+| `project-init-work-items-kept` | – | – |
 
 ### `project-retro`
 

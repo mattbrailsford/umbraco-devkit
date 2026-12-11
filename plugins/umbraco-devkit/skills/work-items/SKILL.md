@@ -32,6 +32,18 @@ has `in` (`issues`, `files` with a `path`, or `chat`), plus `repo` and `label` f
 - No section, or no line for a kind: the JSON holds today's default, so behave as before.
   Chat means the calling skill does what it does without this skill.
 
+## Line shapes
+
+The lines of `## Work items`, one per kind, all optional. A line that doesn't match one of
+these is ignored, so word it exactly.
+
+- Ideas, pitches, follow-ups, as issues: ``- Pitches: GitHub issues in `owner/name` labelled `label` ``.
+- The same in the current repo: ``- Follow-ups: GitHub issues in this repo labelled `follow-up` ``. `this repo` takes no backticks.
+- Ideas, pitches, follow-ups, as files: ``- Ideas: files in `docs/ideas/` ``.
+- Ideas, pitches, follow-ups, in chat: `- Follow-ups: in chat only`.
+- Spikes, draft PRs only: ``- Spikes: draft PRs in `owner/name` labelled `label` ``, or `draft PRs in this repo labelled ...`.
+- What happens to the source when a feature closes: `- When a feature closes: leave its pitch or idea open`, or `close its pitch or idea`.
+
 ## Filing follow-ups
 
 Applies when `followUps.in` is `issues`. For `files` or `chat`, file nothing: the calling
