@@ -113,7 +113,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   can only be fully proved once T18 exists, so it runs again in T18.
   depends-on: T3
 
-- [ ] **T18** - story: WI9 (AC1-AC5). Write `skills/spike-build/SKILL.md`, user-invocable,
+- [x] **T18** - story: WI9 (AC1-AC5). Write `skills/spike-build/SKILL.md`, user-invocable,
   Start step: a `spike/<slug>` branch and its worktree per `git-workflow`, one empty commit,
   push, a draft PR with the `Spikes` label and `Part of <idea>` from `work-items.mjs`, no
   plan file and no reviewer; with no `Spikes` line, the current repo and no label. A
