@@ -44,9 +44,10 @@ Every other skill you run works around those flows and never builds a feature or
   `## Work items` section of `CLAUDE.md`, read by a script. It also files a build's follow-ups
   as issues in one yes and adds `Part of` to a PR whose feature started from a pitch or idea
   issue.
-- **Starts a spike.** `spike-build` starts a team's spike: a `spike/` branch, worktree and draft PR with the
+- **Starts and ends a spike.** `spike-build` starts a team's spike: a `spike/` branch, worktree and draft PR with the
   Spikes label and a `Part of` line, before any throwaway code. It skips the gate: no plan,
-  no reviewer. Checking a design assumption is not a spike; `feature-design` does that with its
+  no reviewer. Ending it writes one `## Outcome` on the PR and asks before marking it ready.
+  Checking a design assumption is not a spike; `feature-design` does that with its
   own probe.
 - **Reviews and explains it.** `pr-review` runs the same reviewer over a PR from outside the
   team, fixes small problems itself, links the issue it fixes, and merges it on your yes. `feature-interrogate` adversarially stress-tests a plan before it's built;

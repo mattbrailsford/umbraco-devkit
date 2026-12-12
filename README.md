@@ -112,7 +112,7 @@ Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and comm
 
 | I want to... | Run |
 |---|---|
-| Start a spike: a `spike/` branch, worktree and draft PR, before any throwaway code | [`/spike-build`](plugins/umbraco-devkit/skills/spike-build/SKILL.md) |
+| Start a spike (a `spike/` branch, worktree and draft PR, before any throwaway code), or end it with an outcome on the PR | [`/spike-build`](plugins/umbraco-devkit/skills/spike-build/SKILL.md) |
 
 ### Work the issue tracker
 

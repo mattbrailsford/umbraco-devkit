@@ -1,10 +1,10 @@
 ---
 name: spike-build
 description: >-
-  Starts the code side of a team spike: a `spike/<slug>` branch and worktree, one empty
-  commit, and a draft PR carrying the Spikes label and a `Part of` line for its idea, all
-  before any spike code. Use when asked to start, begin or open a spike, or to "spike" a
-  question that only throwaway code can answer. Not for checking a design assumption, which
+  Starts and ends the code side of a team spike. Start: a `spike/<slug>` branch and worktree,
+  one empty commit, and a draft PR with the Spikes label and a `Part of` line for its idea,
+  before any spike code. End: an `## Outcome` in the PR body. Use when asked to start, begin,
+  open, end or finish a spike, or to "spike" a question that only throwaway code can answer. Not for checking a design assumption, which
   is `feature-design`'s probe. Not for tracking a spike's stage or deciding what happens to
   it after.
 user-invocable: true
@@ -14,7 +14,7 @@ argument-hint: "<what to try> [idea ref]"
 # spike-build
 
 A spike is a team's throwaway try at a question, shown on GitHub as a draft PR from the first
-minute. This skill starts its code side. The spike's code is then written freely: no plan
+minute. This skill starts and ends its code side. The spike's code is then written freely: no plan
 file, no builder, no reviewer.
 
 ## Start
@@ -49,3 +49,21 @@ Takes what to try, and optionally the idea it belongs to (`#N` or `owner/name#N`
 
 A spike has no plan file, no `docs/plans` folder and no reviewer. If the question is a design
 risk to settle before a build, that is `feature-design`'s probe, not this.
+
+## End
+
+Takes the spike's PR: the one for the current `spike/<slug>` branch, or a PR ref given.
+
+1. **Find the PR.** Look in the repo the branch is in (`gh pr list --head spike/<slug>`), not
+   the idea's repo. Fetch its body with `gh pr view <pr> --json body`.
+2. **Write the Outcome.** One `## Outcome` section, in plain words: what was tried, what was
+   learned, what is recommended. If the body already has an `## Outcome`, even one written by
+   another tool, replace that section in place; never add a second. Keep the rest of the body
+   as it is, including the `Part of` line. As in Start step 4, spike-build writes this body
+   itself (`pr-describe` has no plan or diff to work from): save it as
+   `.umbraco-devkit/spike-build/<slug>.md` and apply it with `gh pr edit <pr> --body-file <that file>`.
+3. **Ask once about ready.** Show the Outcome text in the reply and end with one question:
+   mark the PR ready for review? On a yes, run `gh pr ready <pr>`. On a no, leave it draft.
+
+The PR stays open: never merge it, close it, delete a branch or comment on the idea. What
+happens to the spike next is the team's call.

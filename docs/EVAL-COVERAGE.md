@@ -65,7 +65,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`project-init`](#project-init): `project-init-work-items-kept`
 - [`quick-fix`](#quick-fix): `quick-fix-files-followups`
-- [`spike-build`](#spike-build): `spike-build-start`
+- [`spike-build`](#spike-build): `spike-build-end` `spike-build-start`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
@@ -106,7 +106,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`quick-fix`](#quick-fix) | workflow | Not run | – | 5 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`spike-build`](#spike-build) | workflow | Not run | – | 1 | 0 | – | – |
+| [`spike-build`](#spike-build) | workflow | Not run | – | 2 | 0 | – | – |
 | [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions) | knowledge | Proven | +100 | 6 | 2 | 3/11 | 1 |
 | [`umbraco-backoffice-testing`](#umbraco-backoffice-testing) | knowledge | Proven | +67 | 2 | 0 | 2/2 | 0 |
 | [`umbraco-backoffice-ux`](#umbraco-backoffice-ux) | knowledge | Proven | +100 | 11 | 0 | 5/6 | 1 |
@@ -514,6 +514,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `spike-build-end` | – | – |
 | `spike-build-start` | – | – |
 
 ### `umbraco-backoffice-conventions`
