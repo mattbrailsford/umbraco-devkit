@@ -84,7 +84,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: an eval with an upgrade file holding follow-ups passes with the plugin.
   depends-on: T3. parallel-group: B
 
-- [ ] **T10** - story: WI5 (AC1-AC5). `quick-fix`: places with the same bug from step 7 are
+- [x] **T10** - story: WI5 (AC1-AC5). `quick-fix`: places with the same bug from step 7 are
   filed the same way, alongside its drafted tracker issue.
   Acceptance: an eval with a fix that finds the same bug in two other files passes with the
   plugin.

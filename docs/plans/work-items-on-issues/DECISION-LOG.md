@@ -65,3 +65,4 @@
 - **11-12-2026** work-items' Filing follow-ups says nothing about the setting when there is none, so no caller volunteers a tip (feature-build, task T7, agent)
 - **11-12-2026** change-build writes each filed issue's link beside its Follow-ups line and commits it to the PR branch so Archive can tell what is filed (feature-build, task T7, agent)
 - **12-12-2026** Filed follow-up links are recorded in a Follow-ups entry in BUILD-LOG.md, since feature-build owns it and has no change file (feature-build, task T8, agent)
+- **12-12-2026** quick-fix hand-off invokes work-items for step-7 same-bug places; commit ask and filing ask share the closing question (quick-fix, T10, agent)
