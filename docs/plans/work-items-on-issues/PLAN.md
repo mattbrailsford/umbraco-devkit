@@ -79,7 +79,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   plugin.
   depends-on: T3. parallel-group: B
 
-- [ ] **T9** - story: WI5 (AC1-AC5). `major-upgrade`: open "Follow-ups" in the upgrade file
+- [x] **T9** - story: WI5 (AC1-AC5). `major-upgrade`: open "Follow-ups" in the upgrade file
   are filed the same way at hand-off.
   Acceptance: an eval with an upgrade file holding follow-ups passes with the plugin.
   depends-on: T3. parallel-group: B
