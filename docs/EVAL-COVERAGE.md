@@ -59,6 +59,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
+- [`issue-resolve`](#issue-resolve): `issue-resolve-files-followups`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`project-init`](#project-init): `project-init-work-items-kept`
@@ -91,7 +92,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`investigate-bug`](#investigate-bug) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 10 | 1 | – | – |
 | [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
-| [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
+| [`issue-resolve`](#issue-resolve) | workflow | Not run | – | 4 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 6 | 0 | – | – |
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 22 | 5 | – | – |
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
@@ -366,6 +367,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `issue-resolve-files-followups` | – | – |
 | `issue-resolve-fold-follow-ups` | 100 | 2026-11-10 |
 | `issue-resolve-linked-pr` | 100 | 2026-10-19 |
 | `issue-resolve-security-stop` | 100 | 2026-10-16 |
