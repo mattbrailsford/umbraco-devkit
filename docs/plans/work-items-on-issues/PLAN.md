@@ -153,7 +153,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## After a release
 
-- [ ] **T13** - story: WI7 (AC1, AC2, AC4, AC5). `issue-labels.mjs sync-release <tag>
+- [x] **T13** - story: WI7 (AC1, AC2, AC4, AC5). `issue-labels.mjs sync-release <tag>
   [--repo]`: match the tag against `Release tags`, find the previous release tag on the same
   line, list the PRs in the compare, collect their closing issues, comment on closed ones
   with the marker, skip and list open ones, never change a label or state. A tag that

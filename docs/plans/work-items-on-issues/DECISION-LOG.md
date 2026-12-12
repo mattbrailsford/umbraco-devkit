@@ -73,3 +73,6 @@
 - **12-12-2026** spike-build's End step edits the PR body itself via gh pr edit --body-file with no extra ask; the one ask is marking the PR ready (feature-build, task T19, agent)
 - **12-12-2026** Work items lines name the repo as owner/name in T20's scratch setup, because `this repo` in backticks wasn't recognized by work-items.mjs; logged for the whole-feature review (feature-build, task 20, agent)
 - **12-12-2026** feature-close step 5 drafts the source-issue comment and close; the Hand off posts them, or returns them as drafts when another skill started the run, so the one ask comes before step 4 (feature-build, task T12, agent)
+- **12-12-2026** sync-release with no earlier release tag on the same major line posts nothing and says so (feature-build, task T13, agent)
+- **12-12-2026** A final release tag skips prerelease tags when picking its previous tag, so its comment covers fixes shipped only in an RC; a prerelease tag may use a prerelease as base (feature-build, task T13, agent)
+- **12-12-2026** sync-release reads tags and compare from --repo or the tracker Location; T14's Action must pass --repo; only the last 100 comments per issue are checked for the marker (feature-build, task T13, agent)
