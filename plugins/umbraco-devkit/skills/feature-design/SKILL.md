@@ -412,6 +412,7 @@ providers. When that's wrong, the build finds out: a task blocks on a question, 
 several fix rounds. In real builds, one CMS picker let an empty required value save, another's
 Choose button did nothing in a modal, and a question about the format a CMS editor saves
 blocked a build for 15 hours. Prove these while the design is still cheap to change.
+A team's spike (a draft PR, `spike-build`) is a different thing, and not started from here.
 
 1. **Pick them.** List each decision that rests on outside behaviour the docs and source
    don't state plainly for this use, and that would change the design if it's wrong. The
@@ -422,16 +423,16 @@ blocked a build for 15 hours. Prove these while the design is still cheap to cha
    For a CMS picker, input or property editor reused somewhere new: `required` with an empty
    value, a value pointing at a deleted item, each config option the design relies on, and
    the shape of the value it saves.
-3. **Hand it off and keep only the answers.** The spike's code, the browser and the source
+3. **Hand it off and keep only the answers.** The probe's code, the browser and the source
    stay out of this session.
    - **The project has a demo site:** dispatch a `builder` (Agent tool,
-     `subagent_type: builder`) in spike mode, with the assumption and how the design plans
+     `subagent_type: builder`) in probe mode, with the assumption and how the design plans
      to use it (the host, the config, the call). It writes the smallest throwaway that
-     exercises it, in one `<feature-slug>-spike` folder in the demo site. Where the CMS uses
+     exercises it, in one `<feature-slug>-probe` folder in the demo site. Where the CMS uses
      it differently from the plan, it builds the CMS's way as a second variant. Then dispatch
      a `smoke-tester` (`subagent_type: smoke-tester`) for a try-out of every variant, with the
-     list from step 2. If none works, send its report to one more `builder` spike and try
-     again. Delete the spike folder once you have the answers.
+     list from step 2. If none works, send its report to one more `builder` probe and try
+     again. Delete the probe folder once you have the answers.
    - **No demo site:** dispatch a `general-purpose` subagent to load `umbraco-cms-source` and
      `umbraco-docs`, read how it behaves at the project's release tag, and answer the list in
      one line each.

@@ -293,7 +293,7 @@ system temp folder, unless it's a process's own state (a server's port, a pid).
 whole-branch review after the last task. `quick-fix` and `change-backport` also dispatch
 `reviewer`. `major-upgrade` and `change-build` run the same builder/reviewer loop over their
 own checklist file. Both send each task's smoke test and screenshots to `agents/smoke-tester.md`, and
-`feature-design` sends a `builder` spike and a `smoke-tester` try-out to prove an assumption
+`feature-design` sends a `builder` probe and a `smoke-tester` try-out to prove an assumption
 the design rests on. `pr-review` sends `builder` a contributor PR's small fixes, then `reviewer`
 again, before anything is pushed to the contributor's branch.
 

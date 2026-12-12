@@ -193,7 +193,7 @@ or incomplete. Never treat "not in the docs" as "not a breaking change".
    CMS at the current tag, often on a default interface member or an overload. Grep for
    those too; each one the package uses is an entry.
 
-   **Spike compile.** In a scratch worktree, bump the CMS packages to the target and build
+   **Probe compile.** In a scratch worktree, bump the CMS packages to the target and build
    once. Fix nothing. Every error not already in the inventory is a new entry, and any
    `CS0618` from projects that compiled is an early look at the second list. Remove the
    worktree after. This is a cross-check, not the bump task.
