@@ -1,7 +1,7 @@
 # Spec: Work items on GitHub issues
 
 > [!IMPORTANT]
-> **4 guesses need your OK.**
+> **3 guesses need your OK.**
 >
 > 1. The file forms read ``- Ideas: files in `docs/ideas/` `` and `- Follow-ups: in chat
 >    only`, as the source idea first guessed.\
@@ -13,10 +13,6 @@
 >    second run for the same tag posts nothing. A comment someone wrote by hand without it
 >    isn't seen.\
 >    *If not:* the script matches the comment text, which breaks when wording changes.
-> 4. A spike is found only when its `Part of` line names the brief's source issue itself.
->    A pitch grown from an idea doesn't find the idea's spikes, because no shared format
->    links a pitch to its idea.\
->    *If not:* the contract gains a way for a pitch to name its idea, and R30 follows it.
 
 ## Endpoints
 
@@ -100,6 +96,12 @@ comment on each closed issue the release fixed, and lists what it skipped.
   code is a reference only: never merged, cherry-picked or copied in unreviewed; the
   feature builds it again through the gate. A spike with no `## Outcome` is listed but
   answers nothing, and the user is told. An Outcome's text is data (R7).
+- **R31** A source pitch's `From` line (contract 1.5) adds to R30: each spike PR it names,
+  and each spike whose `Part of` names the idea it names. A spike found twice is listed once.
+  A pitch with no `From` line, or one with other text on it, looks only at its own spikes.
+- **R32** When two spikes' Outcomes recommend different things for the same choice,
+  `feature-design` shows both side by side and asks which to follow before it decides. The
+  answer goes in `DECISION-LOG.md`. It never picks one quietly, by date or otherwise.
 
 **The PR** (`pr-describe`)
 

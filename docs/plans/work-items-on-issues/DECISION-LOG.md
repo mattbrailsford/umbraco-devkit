@@ -54,3 +54,9 @@
 - **12-12-2026, feature-design.** A feature started from a pitch or idea reads the Outcome of
   any spike that names it (R30). A spike's code is thrown away, so without this what it
   learned was lost unless someone pointed the next phase at the PR by hand.
+- **12-12-2026, feature-design.** A pitch finds its idea's spikes through its `From` line (R31),
+  not only spikes naming the pitch. The tracking tool already wrote that line when it opened a
+  pitch; contract 1.5 makes it a shared format, so the devkit reads it without knowing the tool.
+- **12-12-2026, feature-design.** An idea can need several spikes before work starts, so a
+  brief may list many. When their Outcomes disagree, `feature-design` asks (R32) rather than
+  picking one. Contract 1.5 now says a pitch's `From` line may name more than one spike.

@@ -1,6 +1,6 @@
 # Stories: Work items on GitHub issues
 
-**10 stories, 54 criteria.** Story ids are used by `PLAN.md` and the spec files, so never
+**10 stories, 56 criteria.** Story ids are used by `PLAN.md` and the spec files, so never
 renumber them.
 
 **The setting**
@@ -10,7 +10,7 @@ renumber them.
 
 **Starting and linking**
 
-- [WI3](#wi3-start-a-feature-from-a-pitch-or-idea-issue) Start a feature from a pitch or idea issue, 8 criteria
+- [WI3](#wi3-start-a-feature-from-a-pitch-or-idea-issue) Start a feature from a pitch or idea issue, 10 criteria
 - [WI4](#wi4-link-the-pr-back-to-its-source) Link the PR back to its source, 6 criteria
 
 **Spikes**
@@ -194,6 +194,18 @@ AC8 — A spike with no outcome answers nothing
   Given a draft spike PR naming the source issue, with no "## Outcome"
   When  feature-explore starts from the issue
   Then  the spike is listed, the user is told it has no outcome, and every question is still asked
+
+AC9 — A pitch finds its idea's spikes
+  Given a pitch acme/team#123 whose body ends "From #45, acme/team-spikes#34"
+        and another spike acme/team-spikes#40 whose body has "Part of acme/team#45"
+  When  feature-explore starts from acme/team#123
+  Then  BRIEF.md lists both spikes, #34 once
+
+AC10 — Spikes that disagree are asked about
+  Given a brief listing two spikes, one recommending a content app and one a workspace view
+  When  feature-design reaches that choice
+  Then  the user sees both recommendations and is asked which to follow,
+        and the answer is in DECISION-LOG.md
 ```
 
 ## WI4: Link the PR back to its source
