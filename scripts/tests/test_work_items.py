@@ -57,6 +57,25 @@ class Feature_WI1_KnowWhereEachKindLives(Harness):
         got = self.read(section("- Follow-ups: GitHub issues in this repo labelled `follow-up`"))
         self.assertEqual(got["followUps"]["repo"], "acme/widgets")
 
+    def test_AC2_this_repo_resolves_for_every_kind_with_or_without_backticks(self):
+        for this_repo in ("this repo", "`this repo`"):
+            for key, head, label, kind in (("ideas", "Ideas", "idea", "issues"),
+                                           ("pitches", "Pitches", "pitch", "issues"),
+                                           ("followUps", "Follow-ups", "follow-up", "issues"),
+                                           ("spikes", "Spikes", "spike", "prs")):
+                noun = "draft PRs" if key == "spikes" else "GitHub issues"
+                with self.subTest(this_repo=this_repo, kind=key):
+                    got = self.read(section(f"- {head}: {noun} in {this_repo} labelled `{label}`"))
+                    self.assertEqual(got[key], {"in": kind, "repo": "acme/widgets", "label": label})
+
+    def test_AC8_a_half_backticked_this_repo_is_ignored(self):
+        for bad in ("`this repo", "this repo`"):
+            with self.subTest(bad=bad):
+                got = self.read(section(f"- Follow-ups: GitHub issues in {bad} labelled `follow-up`",
+                                        f"- Spikes: draft PRs in {bad} labelled `spike`"))
+                self.assertEqual(got["followUps"], {"in": "chat"})
+                self.assertIsNone(got["spikes"])
+
     def test_AC3_a_files_line_is_read(self):
         got = self.read(section("- Ideas: files in `docs/ideas/`"))
         self.assertEqual(got["ideas"], {"in": "files", "path": "docs/ideas/"})

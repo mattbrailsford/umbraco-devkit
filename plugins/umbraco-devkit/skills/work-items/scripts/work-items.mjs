@@ -82,7 +82,7 @@ function parseLocation(value, kind, repo) {
     if (/^in chat only$/i.test(v)) return { in: "chat" };
     if ((m = v.match(/^files in `([^`]+)`$/i))) return { in: "files", path: m[1] };
   }
-  const place = "(this repo|`([^`/\\s]+\\/[^`/\\s]+)`)";
+  const place = "(this repo|`this repo`|`([^`/\\s]+\\/[^`/\\s]+)`)";
   const head = kind === "spikes" ? "draft PRs" : "GitHub issues";
   const re = new RegExp(`^${head} in ${place} labelled \`([^\`]+)\`$`, "i");
   if ((m = v.match(re))) {

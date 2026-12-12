@@ -38,7 +38,7 @@ The lines of `## Work items`, one per kind, all optional. A line that doesn't ma
 these is ignored, so word it exactly.
 
 - Ideas, pitches, follow-ups, as issues: ``- Pitches: GitHub issues in `owner/name` labelled `label` ``.
-- The same in the current repo: ``- Follow-ups: GitHub issues in this repo labelled `follow-up` ``. `this repo` takes no backticks.
+- The same in the current repo: ``- Follow-ups: GitHub issues in this repo labelled `follow-up` ``. `this repo` works with or without backticks.
 - Ideas, pitches, follow-ups, as files: ``- Ideas: files in `docs/ideas/` ``.
 - Ideas, pitches, follow-ups, in chat: `- Follow-ups: in chat only`.
 - Spikes, draft PRs only: ``- Spikes: draft PRs in `owner/name` labelled `label` ``, or `draft PRs in this repo labelled ...`.
