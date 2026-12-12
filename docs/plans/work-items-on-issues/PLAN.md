@@ -134,7 +134,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: the eval passes with the plugin, with one `## Outcome` in the body.
   depends-on: T18
 
-- [ ] **T20** - **wire: `spike-build` against a real repo.** story: WI9 (AC1-AC3), WI10
+- [x] **T20** - **wire: `spike-build` against a real repo.** story: WI9 (AC1-AC3), WI10
   (AC1-AC2). Run Start and End in a scratch repo with a `Spikes` line and an idea issue; see
   the draft PR, its label, its `Part of` line, and the outcome. **Ask the user before
   creating the repo or pushing.** Can share T15's scratch repo.
