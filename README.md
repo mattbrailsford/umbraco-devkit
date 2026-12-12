@@ -193,6 +193,7 @@ You don't run these. The skills above and the agents load them when the work nee
 | [`diagrams`](plugins/umbraco-devkit/skills/diagrams/SKILL.md) | Hand-placed SVG diagrams and charts, and text views such as file trees and table columns, for plans and PRs |
 | [`git-workflow`](plugins/umbraco-devkit/skills/git-workflow/SKILL.md) | Commits, branches, and asking before touching `main` |
 | [`issue-labels`](plugins/umbraco-devkit/skills/issue-labels/SKILL.md) | Tracker state labels from triage to merge, with a script and a GitHub Action that close an issue when its fix merges. Needs Node |
+| [`work-items`](plugins/umbraco-devkit/skills/work-items/SKILL.md) | Where a project keeps its ideas, pitches, follow-ups and spikes (issues, files or chat), filing follow-ups in one yes, and the `Part of` line on a PR. Needs Node |
 | [`plain-writing`](plugins/umbraco-devkit/skills/plain-writing/SKILL.md) | How every document a person reads gets written |
 
 ## How it works

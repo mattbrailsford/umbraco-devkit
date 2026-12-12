@@ -33,6 +33,7 @@ no decision to review. In its place:
    the change file's Problem, or the upgrade's target version. The task list link points at
    the branch, not a commit (`https://github.com/<owner>/<repo>/blob/<branch>/<path>`), so it
    shows each task as it's ticked. The full description at the end pins its links as usual.
+   Add the template's `Part of` line as "Part of line" below says.
 3. Save it where step 5 below saves a draft, then open the PR with `gh pr create --draft
    --body-file <the saved draft>`, following `git-workflow`'s "Pull requests" section for the
    push, title and base. If a PR is already open for the branch, report its URL and change
@@ -69,6 +70,7 @@ no decision to review. In its place:
 
 3. **Find or create the PR.**
    - `gh pr view --json url,number,title,state,baseRefName,headRefName` on the current branch.
+   - A PR exists: keep its body (`gh pr view --json body`) for the "Part of line" below.
    - No PR yet: carry on and write the description first. Step 5 opens the PR with it, using
      `git-workflow`'s "Pull requests" section for the push, title and base branch. Don't
      duplicate those rules here.
@@ -144,6 +146,12 @@ no decision to review. In its place:
      rollback. A diagram-heavy outline on a five-line fix is noise, not help.
    - Either way, write it following `plain-writing`: one person explaining a change to
      another, plain language, no jargon that isn't already in the codebase.
+
+   **Part of line.** When `BRIEF.md` (plan folder style) has a `Source pitch:` or
+   `Source idea:` line naming an issue, put the template's `Part of` line beside `Closes`,
+   following `work-items`' "Part of lines": its rules and its `work-items.mjs part-of` check on
+   the existing body. A body you replace with `gh pr edit` keeps the `Part of` line it already has, in
+   either style.
 
 5. **Save and publish.**
    - Plan folder found: save the draft to `docs/plans/<feature-slug>/PR-DESCRIPTION.md` first —

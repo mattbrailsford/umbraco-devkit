@@ -134,8 +134,10 @@ Almost none. Ask at most:
    `DECISION-LOG.md`, `BUILD-LOG.md` — one file per pipeline phase; offer a
    monorepo/worktree-scoped alternative if the repo already uses worktrees or has more than one
    deployable product in it). Settle the archive path with it (default `docs/archive/`, where
-   `feature-close` moves closed plans) and the ideas path (default `docs/ideas/`); don't
-   create either folder, the first archive run or idea does.
+   `feature-close` moves closed plans) and the ideas path (default `docs/ideas/`, written as
+   the `Ideas:` line of the `## Work items` section); don't create either folder, the first
+   archive run or idea does. Offer a `Pitches`, `Follow-ups` or `Spikes` line only if the
+   team says where they live; word it as `work-items`' "Line shapes" gives.
 4. Only if trunk-branch detection above was ambiguous: which branch new features should start
    from and be cut against (see `git-workflow`'s "Branch/worktree per feature" section — this
    is where `feature-build` commits the plan folder and cuts the feature branch/worktree).
@@ -162,6 +164,11 @@ through unfilled:
 
 - **`templates/CLAUDE.md`** → repo root (owned here — re-entrant, append missing sections
   rather than rewrite an existing one).
+  - **`## Work items`:** when the section is missing, offer it (the template's lines). When
+    it's there, possibly written by another tool, add only the lines for a kind it has no
+    line for. Show the lines first and write them on a yes. Never edit, reword, reorder or
+    remove a line already there, even one you'd word differently. An old
+    `Ideas for later live in:` line with no section stays as it is: skills still read it.
 - **`templates/memory-readme.md`** → `.claude/memory/README.md` (format spec, create once,
   re-entrant).
 - **`templates/memory-index.md`** → `.claude/memory/MEMORY.md` (index, create once,

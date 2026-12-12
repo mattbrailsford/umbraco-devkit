@@ -247,6 +247,22 @@
     "without": null,
     "withoutDate": null
   },
+  "change-build-files-followups": {
+    "date": "2026-12-11",
+    "runs": 6,
+    "skillLoaded": 6,
+    "with": 98,
+    "without": null,
+    "withoutDate": null
+  },
+  "change-build-no-followups-setting": {
+    "date": "2026-12-11",
+    "runs": 6,
+    "skillLoaded": 6,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "change-build-plans-first": {
     "date": "2026-11-16",
     "runs": 3,
@@ -2150,6 +2166,14 @@
     "with": 67,
     "without": 11,
     "withoutDate": "2026-10-26"
+  },
+  "work-items-file-followups": {
+    "date": "2026-12-11",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
   },
   "zz-net-smoke": {
     "date": "2026-10-16",

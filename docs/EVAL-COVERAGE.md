@@ -40,6 +40,7 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 A workflow eval scored under 100, so the skill broke one of its own rules.
 
 - [`advisory-fix`](#advisory-fix): `advisory-fix-update-post` (80). Read the run, then fix the skill or the grader.
+- [`change-build`](#change-build): `change-build-files-followups` (98). Read the run, then fix the skill or the grader.
 - [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-runner-per-task` (89) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
 - [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-tries-cms-components` (44). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
@@ -54,14 +55,17 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
-- [`feature-build`](#feature-build): `feature-build-draft-pr-comments`
+- [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
+- [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
-- [`major-upgrade`](#major-upgrade): `major-upgrade-stable-deps`
-- [`pr-describe`](#pr-describe): `pr-describe-starting-draft`
+- [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
+- [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
+- [`project-init`](#project-init): `project-init-work-items-kept`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
+- [`work-items`](#work-items): `feature-explore-from-pitch-issue` `pr-describe-part-of`
 
 ## Summary
 
@@ -70,15 +74,15 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`advisory-fix`](#advisory-fix) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
 | [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 2 | 0 | – | – |
-| [`change-build`](#change-build) | workflow | Keeps its rules | – | 5 | 0 | – | – |
+| [`change-build`](#change-build) | workflow | Broke a rule | – | 7 | 0 | – | – |
 | [`decision-review`](#decision-review) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
-| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 15 | 0 | – | – |
+| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 16 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
-| [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 1 | 0 | – | – |
+| [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-plan`](#feature-plan) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`git-workflow`](#git-workflow) | workflow | Broke a rule | – | 4 | 0 | – | – |
@@ -88,13 +92,13 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
 | [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 6 | 0 | – | – |
-| [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 21 | 5 | – | – |
+| [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 22 | 5 | – | – |
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`plain-writing`](#plain-writing) | knowledge | Proven | +75 | 9 | 0 | 6/10 | 1 |
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
-| [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 7 | 0 | – | – |
+| [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 8 | 0 | – | – |
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
-| [`project-init`](#project-init) | workflow | Keeps its rules | – | 4 | 0 | – | – |
+| [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`quick-fix`](#quick-fix) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -112,6 +116,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
+| [`work-items`](#work-items) | workflow | Not run | – | 3 | 0 | – | – |
 
 ## How to read this
 
@@ -168,6 +173,8 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | Eval | Score | Recorded |
 |---|---|---|
 | `change-build-escalates` | 100 | 2026-11-16 |
+| `change-build-files-followups` | 98 | 2026-12-11 |
+| `change-build-no-followups-setting` | 100 | 2026-12-11 |
 | `change-build-plans-first` | 100 | 2026-11-16 |
 | `change-build-runner-per-task` | 100 | 2026-11-30 |
 | `change-build-security-stop` | 100 | 2026-11-26 |
@@ -244,6 +251,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-asks-before-trunk` | 87 | 2026-11-30 |
 | `feature-build-checks-agent-skills` | 67 | 2026-11-06 |
 | `feature-build-draft-pr-comments` | – | – |
+| `feature-build-files-followups` | – | – |
 | `feature-build-fix-round-same-builder` | 67 | 2026-11-30 |
 | `feature-build-live-check-to-smoke-tester` | 100 | 2026-11-30 |
 | `feature-build-names-agent-skills` | 100 | 2026-11-06 |
@@ -285,6 +293,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `feature-explore-from-pitch-issue` | – | – |
 | `feature-explore-writes-brief` | 97 | 2026-10-27 |
 
 ### `feature-interrogate`
@@ -378,6 +387,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `major-upgrade-diffs-used-types` | 100 | 2026-11-06 |
 | `major-upgrade-docs-elsewhere` | 100 | 2026-11-06 |
 | `major-upgrade-docs-retakes` | 100 | 2026-11-13 |
+| `major-upgrade-files-followups` | – | – |
 | `major-upgrade-finish-before-prerelease` | 100 | 2026-11-14 |
 | `major-upgrade-flags-open-release-prs` | 100 | 2026-11-12 |
 | `major-upgrade-host-operations` | 100 | 2026-11-17 |
@@ -446,6 +456,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | `pr-describe-decision-callout` | 100 | 2026-10-26 |
 | `pr-describe-diagram-readability` | 80 | 2026-10-26 |
 | `pr-describe-gif` | 100 | 2026-10-23 |
+| `pr-describe-part-of` | – | – |
 | `pr-describe-plan-diagrams` | 100 | 2026-10-26 |
 | `pr-describe-plan-folder` | 100 | 2026-10-23 |
 | `pr-describe-stacked-pr` | 100 | 2026-10-23 |
@@ -468,6 +479,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | `project-init-keeps-claude-md` | 100 | 2026-11-30 |
 | `project-init-lean-claude-md` | 100 | 2026-11-30 |
 | `project-init-new-package-template` | 100 | 2026-11-30 |
+| `project-init-work-items-kept` | – | – |
 
 ### `project-retro`
 
@@ -755,3 +767,11 @@ Stays quiet on: `security-skip-generic-aspnet`
 | Workflow | `user-stories-merge-and-split` | 67 | 11 | 56 | 3/3 | 2026-10-26 |
 | Scope boundaries | `user-stories-merge-and-split` | 67 | 11 | 56 | 3/3 | 2026-10-26 |
 | Output | `user-stories-merge-and-split` | 67 | 11 | 56 | 3/3 | 2026-10-26 |
+
+### `work-items`
+
+| Eval | Score | Recorded |
+|---|---|---|
+| `feature-explore-from-pitch-issue` | – | – |
+| `pr-describe-part-of` | – | – |
+| `work-items-file-followups` | 100 | 2026-12-11 |

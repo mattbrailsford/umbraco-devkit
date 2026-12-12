@@ -36,12 +36,15 @@ if e2e tests exist.]
 
 The `builder` runs the lint/format check before reporting a task done.
 
+## Work items
+
+- Ideas: files in `[ideas path, default docs/ideas/]`
+
 ## Feature workflow
 
 This project uses the Umbraco Devkit. Feature plan folders live at:
 `[the path convention settled on in the interview]`
 Closed plans are archived under: `[archive path, default docs/archive/]`
-Ideas for later live in: `[ideas path, default docs/ideas/]`
 
 Pipeline: `/feature-explore` → `/feature-design` → `/feature-plan` → `/feature-build`, then
 `/feature-close` once the feature's PR is merged or the plan is dropped. Each phase owns its
