@@ -23,7 +23,7 @@ skill and the contract ever differ, the contract wins and this skill needs updat
 ## Scope
 
 - IN: the state label names and meanings, the lifecycle table, the `issue-labels.mjs`
-  script, the `issue-state` Action, and the `Hold label` and `Release tags` lines in
+  script, the `issue-sync` Action, and the `Hold label` and `Release tags` lines in
   `CLAUDE.md`'s `## Issue tracker`.
 - OUT: picking an issue's first state (`issue-triage`'s Picking the state), proving a cause
   (`investigate-bug`), type labels and tracker comments (`issue-triage`), and every label a
@@ -76,9 +76,9 @@ closed, and shipping belongs to the release process and the tracking tool.
 | Work put down before a PR: a spec parked to think on, or waiting for time | back to `state/ready`, unassigned, with a comment: why it was put down, what exists (spec, brief, branch, linked), and where to pick up | the skill working on it, on the user's yes |
 | Work found bigger than agreed, and worth asking whether to do it | back to `state/needs-decision`, with a comment saying what grew | the same |
 | A PR that fixes it is found | `state/in-progress` | `issue-triage` |
-| Ready to ship | closed as completed, no state label | the `issue-state` Action; without it, the skill that merges, or the next check |
+| Ready to ship | closed as completed, no state label | the `issue-sync` Action; without it, the skill that merges, or the next check |
 | Merged but held | stays `state/in-progress` until the hold comes off | the same |
-| Released | no label change; a comment naming the version | the release process |
+| Released | no label change; a comment naming the version | the `issue-sync` Action; without it, the release process |
 
 `state/in-progress` means someone holds the issue now, whether designing or building, so the
 team can trust it, and the assignee says who. Waiting on a reviewer still counts as held.
@@ -107,6 +107,8 @@ node "<skill folder>/scripts/issue-labels.mjs" board --json         # open issue
 - **`fix`** makes the changes `check` names: swaps the state label, closes as completed. A
   tracker write, so only on a yes, like any other.
 - **`sync-pr <pr>`** is what the Action runs: `fix` for every issue the merged PR closes.
+- **`sync-release <tag>`** is what the Action runs on a pushed tag: comments on each closed
+  issue the release fixed. Never closes, labels or reopens.
 - **`board`** counts open issues per state label, for `issue-backlog`'s board. Its To
   triage count is unlabelled issues only; replies and timeouts are still `issue-triage`'s.
 
@@ -116,13 +118,14 @@ tracker`; `--repo` and `--hold` override them. Exit 0 answered, 1 couldn't, 2 ba
 ## The Action
 
 A merge on github.com doesn't pass through a session, so a session can only catch it later.
-The `issue-state` Action handles it when it happens: on every merged PR, and when a label
-comes off a merged PR (the hold), it runs `sync-pr`.
+The `issue-sync` Action handles it when it happens: on every merged PR, and when a label
+comes off a merged PR (the hold), it runs `sync-pr`. On a pushed tag (or a manual run or a
+call from another workflow, with a `tag`), it runs `sync-release`.
 
 Offer it once per project, when `## Issue tracker` is GitHub Issues and
-`.github/workflows/issue-state.yml` doesn't exist:
+`.github/workflows/issue-sync.yml` doesn't exist:
 
-1. Copy `templates/issue-state.yml` to `.github/workflows/issue-state.yml`, and
+1. Copy `templates/issue-sync.yml` to `.github/workflows/issue-sync.yml`, and
    `scripts/issue-labels.mjs` to `.github/scripts/issue-labels.mjs`, unchanged.
 2. If the issues live in another repo than the code, the built-in token can't write there.
    Say so: the project adds a secret named `ISSUES_TOKEN` that can write issues in that repo.

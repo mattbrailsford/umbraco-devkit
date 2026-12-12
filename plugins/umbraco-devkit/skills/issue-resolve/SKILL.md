@@ -129,7 +129,7 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
    comment from `issue-triage`'s Tracker comments section, so the reporter hears what
    changed, not just a close. Once the PR merges, `issue-labels`' Label lifecycle says what
    the issue gets: closed as fixed with its state label removed unless the PR carries the
-   `Hold label`. Without the `issue-state` Action, run `issue-labels`' script with `check`
+   `Hold label`. Without the `issue-sync` Action, run `issue-labels`' script with `check`
    once the user says it merged, and offer its fix.
 3. Otherwise — a separate tracker, or a different repo than the source — draft a resolution
    comment following `issue-triage`'s Tracker comments section: what changed for the

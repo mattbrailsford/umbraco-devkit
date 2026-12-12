@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Keeps an issue's state label in step with the pull requests that fix it, the one part of
 // the label lifecycle that needs no judgment. Read by skills during a session, and run by the
-// `issue-state` GitHub Action the moment a PR merges, so a merge on github.com is handled then,
+// `issue-sync` GitHub Action the moment a PR merges, so a merge on github.com is handled then,
 // not on the next session.
 //
 // Commands:

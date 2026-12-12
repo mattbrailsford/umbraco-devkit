@@ -33,8 +33,8 @@ These decide what belongs in this repo. Check a new rule, skill, or section agai
   issue ID) that works in a fresh session.
 - **A foundation, not a finished house.** Covers the workflow from idea to merged PR. Release
   prep, CI, and hosting stay out; they live in each product repo. The one Action the plugin
-  offers, `issue-labels`' `issue-state`, keeps tracker labels in step at merge, since a merge
-  on github.com never passes through a session.
+  offers, `issue-labels`' `issue-sync`, keeps tracker labels in step at merge and comments on fixed
+  issues at release, since a merge on github.com never passes through a session.
 
 ## Layout
 

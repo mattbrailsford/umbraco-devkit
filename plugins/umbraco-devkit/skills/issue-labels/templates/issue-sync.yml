@@ -1,0 +1,88 @@
+# Keeps issue state labels in step the moment a pull request merges, wherever it was merged,
+# and tells reporters when a release has shipped their fix.
+#
+# Merge job: runs .github/scripts/issue-labels.mjs sync-pr, which reads the label names and
+# the hold label from CLAUDE.md's `## Issue tracker` section.
+#
+# - Merged, no hold label: each issue the PR closes is closed as completed and loses its
+#   state label (GitHub only closes issues itself for merges into the default branch).
+# - Merged with the hold label: the issues stay open as in-progress. Removing the label later
+#   runs this again and closes them.
+#
+# Release job: runs sync-release for a tag. It only comments: it never closes, labels or
+# reopens. It skips open issues and ones already told, reads `Release tags` from CLAUDE.md,
+# and does nothing when that is none or absent. A pushed tag and a workflow_call (a release
+# workflow calling this one with its `tag`) both reach it, as does a manual run.
+#
+# pull_request_target so it also runs for PRs from forks. It never checks out or runs the
+# PR's code: the checkout below is this repo's default branch.
+name: Issue sync
+
+on:
+  pull_request_target:
+    types: [closed, unlabeled]
+  push:
+    tags: ['**']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to tell the fixed issues about
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        description: The release tag to tell the fixed issues about
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  sync:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            CLAUDE.md
+            .github/scripts/issue-labels.mjs
+          sparse-checkout-cone-mode: false
+      - name: Sync the issues this PR closes
+        env:
+          # Issues in this repo: the built-in token is enough. Issues in another repo: add a
+          # secret named ISSUES_TOKEN that can write issues there.
+          GH_TOKEN: ${{ secrets.ISSUES_TOKEN || github.token }}
+        run: node .github/scripts/issue-labels.mjs sync-pr "${{ github.repository }}#${{ github.event.pull_request.number }}"
+  release:
+    if: github.event_name != 'pull_request_target'
+    # A pushed tag and a workflow_call for the same tag can fire together; taking turns lets
+    # the second run see the first's marker.
+    concurrency:
+      group: issue-sync-release-${{ inputs.tag || github.ref_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: |
+            CLAUDE.md
+            .github/scripts/issue-labels.mjs
+          sparse-checkout-cone-mode: false
+      - name: Tell the issues this release fixed
+        env:
+          # Issues in this repo: the built-in token is enough. Issues in another repo: add a
+          # secret named ISSUES_TOKEN that can write issues there.
+          GH_TOKEN: ${{ secrets.ISSUES_TOKEN || github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: node .github/scripts/issue-labels.mjs sync-release "$TAG" --repo ${{ github.repository }}
