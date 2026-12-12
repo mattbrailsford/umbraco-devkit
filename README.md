@@ -108,6 +108,12 @@ Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and comm
 | Port a merged change to another version line, still reviewed | [`/change-backport`](plugins/umbraco-devkit/skills/change-backport/SKILL.md) |
 | Fix a confirmed vulnerability under embargo, from report to published advisory, with the affected and fixed versions | [`/advisory-fix`](plugins/umbraco-devkit/skills/advisory-fix/SKILL.md) |
 
+### Try something
+
+| I want to... | Run |
+|---|---|
+| Start a spike: a `spike/` branch, worktree and draft PR, before any throwaway code | [`/spike-build`](plugins/umbraco-devkit/skills/spike-build/SKILL.md) |
+
 ### Work the issue tracker
 
 | I want to... | Run |

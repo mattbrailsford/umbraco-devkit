@@ -12,7 +12,7 @@ argument-hint: "[--start] [PR number | plan folder | task file | leave blank for
 # Describe a pull request
 
 `git-workflow` never writes a PR body by hand — it always runs this skill instead, for every
-PR. This skill decides, every time, which of its two styles fits: a diagram-based outline for a
+PR except a spike's opening body, which `spike-build` writes (no plan or diff yet). This skill decides, every time, which of its two styles fits: a diagram-based outline for a
 feature-sized change, or a plain summary for everything else. `--start` asks for a third: the
 short body of a draft PR opened before any code is built (see "Starting draft" below).
 

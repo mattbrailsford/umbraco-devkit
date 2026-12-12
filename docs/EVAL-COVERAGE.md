@@ -56,6 +56,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 - [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
+- [`feature-design`](#feature-design): `feature-design-probe-not-spike`
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
@@ -64,6 +65,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`project-init`](#project-init): `project-init-work-items-kept`
 - [`quick-fix`](#quick-fix): `quick-fix-files-followups`
+- [`spike-build`](#spike-build): `spike-build-start`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
@@ -83,7 +85,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
 | [`feature-build`](#feature-build) | workflow | Broke a rule | – | 16 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
+| [`feature-design`](#feature-design) | workflow | Broke a rule | – | 14 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-plan`](#feature-plan) | workflow | Broke a rule | – | 6 | 0 | – | – |
@@ -104,6 +106,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`quick-fix`](#quick-fix) | workflow | Not run | – | 5 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
+| [`spike-build`](#spike-build) | workflow | Not run | – | 1 | 0 | – | – |
 | [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions) | knowledge | Proven | +100 | 6 | 2 | 3/11 | 1 |
 | [`umbraco-backoffice-testing`](#umbraco-backoffice-testing) | knowledge | Proven | +67 | 2 | 0 | 2/2 | 0 |
 | [`umbraco-backoffice-ux`](#umbraco-backoffice-ux) | knowledge | Proven | +100 | 11 | 0 | 5/6 | 1 |
@@ -288,6 +291,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-design-mockups-email-without-ui` | 100 | 2026-10-20 |
 | `feature-design-nfr-targets` | 83 | 2026-10-26 |
 | `feature-design-open-comments` | 100 | 2026-10-26 |
+| `feature-design-probe-not-spike` | – | – |
 | `feature-design-stops-without-brief` | 100 | 2026-10-16 |
 | `feature-design-tries-cms-components` | 44 | 2026-11-11 |
 
@@ -505,6 +509,12 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | Eval | Score | Recorded |
 |---|---|---|
 | `skill-report-redacts-and-waits` | 100 | 2026-10-18 |
+
+### `spike-build`
+
+| Eval | Score | Recorded |
+|---|---|---|
+| `spike-build-start` | – | – |
 
 ### `umbraco-backoffice-conventions`
 
