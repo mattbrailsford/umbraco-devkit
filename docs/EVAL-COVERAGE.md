@@ -55,7 +55,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
-- [`feature-build`](#feature-build): `feature-build-draft-pr-comments`
+- [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
@@ -79,7 +79,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`dependency-review`](#dependency-review) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
-| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 15 | 0 | – | – |
+| [`feature-build`](#feature-build) | workflow | Broke a rule | – | 16 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 2 | 0 | – | – |
@@ -251,6 +251,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-asks-before-trunk` | 87 | 2026-11-30 |
 | `feature-build-checks-agent-skills` | 67 | 2026-11-06 |
 | `feature-build-draft-pr-comments` | – | – |
+| `feature-build-files-followups` | – | – |
 | `feature-build-fix-round-same-builder` | 67 | 2026-11-30 |
 | `feature-build-live-check-to-smoke-tester` | 100 | 2026-11-30 |
 | `feature-build-names-agent-skills` | 100 | 2026-11-06 |

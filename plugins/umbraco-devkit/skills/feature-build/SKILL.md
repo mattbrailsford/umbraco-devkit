@@ -279,8 +279,10 @@ apply to the runner as they would to this session.
 When every box is checked: run the full test suite once more. If `BRIEF.md` has a `Repro`
 section, run it through the real entry point, as step 5 does, and see it pass; a failure goes
 to a fresh `builder` like a review finding. Then run the whole-feature review below, then
-report a summary (tasks completed, commits, anything still red, and the review's "Needs
-sign-off" list).
+report a summary (tasks completed, commits, anything still red, the review's "Needs
+sign-off" list, and the Follow-ups). Follow-ups are one line each: anything left red, and
+review findings kept out of scope, from the per-task reviews and the whole-feature review.
+They are separate from "Needs sign-off". The Hand off at the end of this section files them.
 
 **Whole-feature review.** The per-task `reviewer` sees one task's diff, so it misses what
 builds up across tasks: duplicated logic, a class that took on a second job, a component that
@@ -315,6 +317,15 @@ project's `WorktreeRemove` hook, or `git worktree remove`). Archiving the plan f
 post-merge too: `feature-close`, once the PR is merged.
 
 To click through the finished feature on the demo site before merging, use `pr-demo`.
+
+**Hand off.** If another skill started this one, return the summary, with the Follow-ups as
+drafts to file, and stop. That skill decides what runs next. Otherwise invoke `work-items`
+directly (via the Skill tool, don't file them yourself) and follow its "Filing follow-ups" for
+the Follow-ups. If any were filed, add each issue's link
+beside its line in a Follow-ups entry in `BUILD-LOG.md`, and commit that and push it to the open PR (`git-workflow`).
+Keep a kept-out finding a follow-up; don't reopen it as a fix round. Finish's other notes and
+offers (mark the PR ready, `pr-demo`, `feature-close`) come before this; `work-items`' question
+ends the reply.
 
 ## Rules
 

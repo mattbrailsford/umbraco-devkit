@@ -59,7 +59,7 @@ skill does what it does today.
 3. On the yes, file each in that repo with that label. Body from `git-workflow`'s issue
    template.
 4. Each body links back to its source: the PR, or the plan or change file by name, never by
-   path.
+   path. A PR in another repo is `owner/name#N`; in the same repo, `#N` will do.
 5. Say what was filed, as links.
 
 Nothing is filed without the setting and a yes.
