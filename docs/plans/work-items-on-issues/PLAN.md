@@ -143,7 +143,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Closing
 
-- [ ] **T12** - story: WI6 (AC1-AC4), WI5 (AC1-AC5). `feature-close`: step 5 handles a
+- [x] **T12** - story: WI6 (AC1-AC4), WI5 (AC1-AC5). `feature-close`: step 5 handles a
   source issue per the `When a feature closes` line (leave and say so, or ask, then comment
   with the merged PRs and close as completed; an idea with work left stays open); its
   status line's "anything left undone" is filed as follow-ups.

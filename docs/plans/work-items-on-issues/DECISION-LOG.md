@@ -72,3 +72,4 @@
 - **12-12-2026** spike-build writes a spike's opening PR body by hand, since pr-describe needs a plan or diff; git-workflow and pr-describe name the exception (feature-build, task T18, agent)
 - **12-12-2026** spike-build's End step edits the PR body itself via gh pr edit --body-file with no extra ask; the one ask is marking the PR ready (feature-build, task T19, agent)
 - **12-12-2026** Work items lines name the repo as owner/name in T20's scratch setup, because `this repo` in backticks wasn't recognized by work-items.mjs; logged for the whole-feature review (feature-build, task 20, agent)
+- **12-12-2026** feature-close step 5 drafts the source-issue comment and close; the Hand off posts them, or returns them as drafts when another skill started the run, so the one ask comes before step 4 (feature-build, task T12, agent)
