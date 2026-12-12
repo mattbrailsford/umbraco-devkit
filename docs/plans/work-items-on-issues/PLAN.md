@@ -127,7 +127,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   `check-skill-wiring.sh` and `check-evals.sh` pass.
   depends-on: T3, T6, T21
 
-- [ ] **T19** - story: WI10 (AC1-AC4). `spike-build`'s End step: write or update one
+- [x] **T19** - story: WI10 (AC1-AC4). `spike-build`'s End step: write or update one
   `## Outcome` (tried, learned, recommended), ask before marking the PR ready, never merge,
   close, delete a branch or comment on the idea. Eval: end a spike whose PR already has an
   `## Outcome`.
