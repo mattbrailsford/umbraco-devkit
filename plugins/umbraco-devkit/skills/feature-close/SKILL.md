@@ -24,8 +24,9 @@ plan folder moves from `docs/plans/<feature-slug>/` to `docs/archive/plans/<feat
 - **Owns:** the move, and one `> **Status:**` line at the top of the plan folder's
   `README.md`. That line is the only edit this skill makes inside the plan folder.
 - **Writes outside it:** `.claude/memory/` entries and nested `CLAUDE.md` files for what the
-  plan decided, link fixes in lasting files (step 3), and moving a used-up source idea to
-  `docs/archive/ideas/` (step 5). It never edits an idea file.
+  plan decided, link fixes in lasting files (step 3), moving a used-up source idea file to
+  `docs/archive/ideas/` (step 5), and, when `work-items` says to close it, a comment and a
+  close on a source issue (step 5). It never edits an idea file.
 - **Never** edits any other file in the plan folder. They record what happened at the time;
   rewriting them after the fact loses that.
 
@@ -63,7 +64,9 @@ the same steps (see each one's "Archive" section).
 
 ## Close each plan
 
-Show the user what each step will change and wait for a yes before step 4.
+Show the user what each step will change and wait for a yes before step 4. Put every ask in
+that one question: the idea-left question and the source-issue close (step 5), and, if you
+know it by then, the push (step 6). Don't add a stop for any of them.
 
 1. **Write the status line.** Add it at the top of the plan folder's `README.md`, under the
    title:
@@ -76,6 +79,9 @@ Show the user what each step will change and wait for a yes before step 4.
 
    No `README.md`? Create one with the title, the status line, and a plain list of the files
    in the folder. Never copy the status line into the other files.
+
+   "Anything left undone", and any other loose end found while closing, is also a follow-up
+   to file (see Hand off).
 
 2. **Save what outlives the feature.** Read `DECISION-LOG.md`, `ARCHITECTURE.md`, and
    `SPEC.md`. For each decision or explanation that future work needs, pick its lasting home
@@ -107,11 +113,19 @@ Show the user what each step will change and wait for a yes before step 4.
 4. **Move the folder.** `git mv <plans-path>/<feature-slug> <archive-path>/plans/<feature-slug>`.
    Links inside the folder are relative, so they still work.
 
-5. **Check the source idea.** If `BRIEF.md` has a `Source idea:` line, it names the idea
-   (see `CLAUDE.md`'s "Ideas"). Ask the user whether anything in it is still left to do.
-   Other live plans may be building other parts of it. If nothing is left, `git mv
-   <ideas-path>/<idea-name>.md <archive-path>/ideas/`. References use the name, so nothing
-   needs fixing. If something is left, leave it where it is.
+5. **Check the source.** `BRIEF.md` may have a `Source pitch:` or `Source idea:` line.
+   - **An idea file name** (see `CLAUDE.md`'s "Ideas"): ask the user whether anything in it is
+     still left to do. Other live plans may be building other parts of it. If nothing is left,
+     `git mv <ideas-path>/<idea-name>.md <archive-path>/ideas/`. References use the name, so
+     nothing needs fixing. If something is left, leave it where it is.
+   - **An issue (`owner/name#N`):** run `work-items`' `read` and use `whenFeatureCloses`.
+     - `leave`, or no setting: don't touch the issue. The hand-off says it was left open for
+       the team.
+     - `close`: the yes or no was asked in the question before step 4, never silently; for an
+       idea issue, that question also asks whether anything in it is still left to do. On a
+       no, or when work is left, leave it open. On a yes with nothing left, draft the comment,
+       naming each merged PR as a full link (`https://github.com/owner/name/pull/N`), and the
+       close as completed. Post nothing here: the Hand off applies them.
 
 6. **Commit, then ask before pushing.** On a short-lived branch off this line's trunk, named
    per `git-workflow` (for example `docs/archive-plans` or `v18/docs/archive-plans`). One
@@ -128,5 +142,16 @@ Show the user what each step will change and wait for a yes before step 4.
 
 ## Hand off
 
-List each plan archived, how it ended, what was saved where, the links repointed, and any
-idea archived. Then the PR link.
+List each plan archived, how it ended, what was saved where, the links repointed, any idea
+archived, and what happened to a source issue (closed with its comment, or left open for the
+team). Then the PR link, and the follow-ups: the status line's "anything left undone" and any
+other loose ends, one line each.
+
+- **If another skill started this one**, return the source-issue drafts and the follow-ups as
+  drafts to file, and stop. That skill decides what runs next.
+- **Otherwise**, post the source-issue drafts (`gh issue comment`, then
+  `gh issue close --reason completed`). Then, when the project's Follow-ups setting is `issues`, invoke `work-items`
+  directly (via the Skill tool, don't file them yourself) and follow its "Filing follow-ups".
+  Link back to the plan by name, never by path: the folder has moved. The push ask and the
+  filing ask share one closing question, and `work-items`' question ends the reply. With no
+  setting, or another one, list them in the reply, one line each.
