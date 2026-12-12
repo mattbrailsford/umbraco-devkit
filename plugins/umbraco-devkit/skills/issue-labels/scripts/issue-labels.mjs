@@ -9,9 +9,12 @@
 //   fix <issue>...                        apply what check says (labels, close). Run only on a yes
 //   sync-pr <pr>                          fix every issue a merged PR closes (the Action runs this)
 //   board [--json]                        open issues counted per state, for issue-backlog
+//   sync-release <tag>                    comment on each closed issue a release fixed (never changes a
+//                                         label or state). <tag> must match CLAUDE.md's `Release tags`
 //
 // <issue> is N, #N, owner/repo#N or an issue link. <pr> is owner/repo#N, N (this repo) or a link.
-// Options: --repo owner/repo (the tracker; default: `## Issue tracker`'s Location in CLAUDE.md),
+// Options: --repo owner/repo (the tracker, and for sync-release the repo the tags live in;
+//          default: `## Issue tracker`'s Location in CLAUDE.md),
 //          --claude-md <path> (default ./CLAUDE.md), --hold <label>, --dry-run (print, don't write).
 //
 // Rules (issue-labels' "Label lifecycle"; this is the one copy in code):
@@ -63,7 +66,65 @@ export function readConfig(text) {
   let hold = line("Hold label");
   hold = hold ? hold.replace(/`/g, "").trim() : null;
   if (!hold || /^none\b/i.test(hold)) hold = null;
-  return { repo: repoMatch ? repoMatch[1] : null, labels, hold };
+  let releaseTags = null;
+  const rt = (line("Release tags") || "").match(/^`?([^`,]+?)`?\s*,\s*(after|before)\s+deploy\b/i);
+  if (rt) releaseTags = { pattern: rt[1].trim(), when: rt[2].toLowerCase() };
+  const releaseTagsNone = /^`?none\b/i.test(line("Release tags") || "");
+  return { repo: repoMatch ? repoMatch[1] : null, labels, hold, releaseTags, releaseTagsNone };
+}
+
+// ---------- release tags ----------
+
+const VERSION_RE = "(\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)*)";
+
+// `v{version}` -> a regex; every other character is literal. Returns the version, or null.
+export function tagVersion(pattern, tag) {
+  const re = pattern.split("{version}").map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(VERSION_RE);
+  const m = tag.match(new RegExp(`^${re}$`));
+  return m ? m[1] : null;
+}
+
+// Compares two versions: numbers first, then a prerelease sorts below its release.
+export function compareVersions(a, b) {
+  const split = (v) => {
+    const [core, ...pre] = v.split(/[-+]/);
+    return { nums: core.split(".").map(Number), pre: v.includes("-") ? pre[0] : "" };
+  };
+  const x = split(a), y = split(b);
+  for (let i = 0; i < 3; i++) if (x.nums[i] !== y.nums[i]) return x.nums[i] - y.nums[i];
+  if (x.pre === y.pre) return 0;
+  if (!x.pre) return 1;
+  if (!y.pre) return -1;
+  const xp = x.pre.split("."), yp = y.pre.split(".");
+  for (let i = 0; i < Math.max(xp.length, yp.length); i++) {
+    if (xp[i] === undefined) return -1;
+    if (yp[i] === undefined) return 1;
+    if (xp[i] === yp[i]) continue;
+    const xn = /^\d+$/.test(xp[i]), yn = /^\d+$/.test(yp[i]);
+    if (xn && yn) return Number(xp[i]) - Number(yp[i]);
+    if (xn !== yn) return xn ? -1 : 1;
+    return xp[i] < yp[i] ? -1 : 1;
+  }
+  return 0;
+}
+
+// The highest tag matching the pattern on the same major version, strictly below `version`.
+// A final release skips prerelease tags, so issues fixed before an RC still get its comment.
+export function previousTag(pattern, tags, version) {
+  const major = version.split(".")[0];
+  const final = !version.includes("-");
+  let best = null;
+  for (const t of tags) {
+    const v = tagVersion(pattern, t);
+    if (!v || v.split(".")[0] !== major || compareVersions(v, version) >= 0) continue;
+    if (final && v.includes("-")) continue;
+    if (!best || compareVersions(v, best.v) > 0) best = { tag: t, v };
+  }
+  return best ? best.tag : null;
+}
+
+export function releasedComment(when, version) {
+  return `${when === "before" ? "Releasing" : "Released"} in ${version}.\n\n<!-- released: ${version} -->`;
 }
 
 // ---------- the rule ----------
@@ -139,6 +200,9 @@ function fetchIssue(repo, n) {
 const PR_Q = `query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){
  number state closingIssuesReferences(first:25){nodes{number repository{nameWithOwner}}}}}}`;
 
+const COMMENTS_Q = `query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){issue(number:$n){
+ state comments(last:100){nodes{body}}}}}`;
+
 function parseRef(s, defaultRepo) {
   const url = s.match(/github\.com\/([^/]+\/[^/]+)\/(?:issues|pull)\/(\d+)/);
   if (url) return { repo: url[1], n: Number(url[2]) };
@@ -179,6 +243,53 @@ function openIssues(repo) {
   return JSON.parse(out).map((i) => i.number);
 }
 
+// The PRs merged between two tags: the compare's commits, then each commit's merged PRs.
+function releasePrs(repo, prev, tag) {
+  const shas = gh(["api", `repos/${repo}/compare/${prev}...${tag}?per_page=100`, "--paginate", "--jq", ".commits[].sha"])
+    .split("\n").filter(Boolean);
+  const prs = new Set();
+  for (const sha of shas) {
+    const out = gh(["api", `repos/${repo}/commits/${sha}/pulls`, "--jq", ".[] | select(.merged_at != null) | .number"]);
+    for (const n of out.split("\n").filter(Boolean)) prs.add(Number(n));
+  }
+  return [...prs];
+}
+
+function syncRelease(cfg, repo, tag, dryRun) {
+  const say = (m) => process.stdout.write(m + "\n");
+  if (cfg.releaseTagsNone) return say("Release tags is none; nothing to do");
+  if (!cfg.releaseTags) return say("No `Release tags` line in CLAUDE.md's `## Issue tracker`; nothing to do");
+  const { pattern, when } = cfg.releaseTags;
+  const version = tagVersion(pattern, tag);
+  if (!version) return say(`Tag ${tag} doesn't match the Release tags pattern ${pattern}; nothing to do`);
+  if (!repo) fail("no repo: pass --repo or add `## Issue tracker` to CLAUDE.md");
+  const tags = gh(["api", `repos/${repo}/tags?per_page=100`, "--paginate", "--jq", ".[].name"]).split("\n").filter(Boolean);
+  const prev = previousTag(pattern, tags, version);
+  if (!prev) return say(`No earlier release tag on the ${version.split(".")[0]}.x line; nothing to do`);
+
+  const issues = new Map();
+  for (const n of releasePrs(repo, prev, tag)) {
+    const p = graphql(PR_Q, { owner: repo.split("/")[0], name: repo.split("/")[1], n })?.repository?.pullRequest;
+    for (const i of p?.closingIssuesReferences.nodes ?? []) {
+      issues.set(`${i.repository.nameWithOwner}#${i.number}`, { repo: i.repository.nameWithOwner, n: i.number });
+    }
+  }
+  say(`${tag}: ${issues.size} issue(s) fixed since ${prev}`);
+  const body = releasedComment(when, version);
+  const marker = `<!-- released: ${version} -->`;
+  for (const [ref, { repo: r, n }] of issues) {
+    const issue = graphql(COMMENTS_Q, { owner: r.split("/")[0], name: r.split("/")[1], n })?.repository?.issue;
+    if (!issue) say(`${ref}: not found, skipped`);
+    else if (issue.state === "OPEN") say(`${ref}: still open, skipped`);
+    else if (issue.comments.nodes.some((c) => c.body.includes(marker))) say(`${ref}: already told, skipped`);
+    else if (dryRun) say(`would post to ${ref}: ${body.split("\n")[0]}`);
+    else {
+      gh(["issue", "comment", String(n), "-R", r, "--body-file", "-"], body);
+      say(`${ref}: posted "${body.split("\n")[0]}"`);
+    }
+  }
+}
+
 function board(cfg, repo, json) {
   const L = cfg.labels;
   const count = (q) =>
@@ -211,7 +322,7 @@ function main(argv) {
     else rest.push(a);
   }
   const [cmd, ...args] = rest;
-  if (!cmd) usage("give a command: check, fix, sync-pr or board");
+  if (!cmd) usage("give a command: check, fix, sync-pr, sync-release or board");
   const cfg = existsSync(opts.claudeMd) ? readConfig(readFileSync(opts.claudeMd, "utf8")) : readConfig("");
   if (opts.hold !== undefined) cfg.hold = opts.hold && opts.hold !== "none" ? opts.hold : null;
   const repo = opts.repo || cfg.repo;
@@ -219,6 +330,11 @@ function main(argv) {
   if (cmd === "board") {
     if (!repo) fail("no tracker repo: pass --repo or add `## Issue tracker` to CLAUDE.md");
     return board(cfg, repo, opts.json);
+  }
+
+  if (cmd === "sync-release") {
+    if (args.length !== 1) usage("sync-release takes one tag");
+    return syncRelease(cfg, repo, args[0], opts.dryRun);
   }
 
   let refs;

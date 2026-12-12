@@ -20,17 +20,44 @@ FAKE_GH = r'''
 import json, os, sys
 args = sys.argv[1:]
 state = json.load(open(os.environ["FAKE_STATE"]))
+tags = state.get("tags", [])
 with open(os.environ["FAKE_LOG"], "a") as log:
     log.write(json.dumps(args) + "\n")
 def field(name):
     for i, a in enumerate(args):
         if a in ("-f", "-F") and args[i + 1].startswith(name + "="):
             return args[i + 1].split("=", 1)[1]
-if args[:2] == ["api", "graphql"]:
+if args[:1] == ["api"] and len(args) > 1 and args[1].startswith("repos/"):
+    path = args[1].split("?")[0]
+    if path.endswith("/tags"):
+        print("\n".join(tags))
+    elif "/compare/" in path:
+        base, head = path.split("/compare/")[1].split("...")
+        for k, v in state["prs"].items():
+            rel = v.get("inRelease")
+            if rel in tags and tags.index(base) < tags.index(rel) <= tags.index(head):
+                print("sha-" + k.split("#")[1])
+    elif "/commits/" in path and path.endswith("/pulls"):
+        num = path.split("/commits/")[1].split("/")[0].replace("sha-", "")
+        for k, v in state["prs"].items():
+            if k.endswith("#" + num) and v["state"] == "MERGED":
+                print(num)
+elif args[:2] == ["issue", "comment"]:
+    repo = args[args.index("-R") + 1]
+    assert args[-2:] == ["--body-file", "-"], args
+    with open(os.environ["FAKE_LOG"] + ".comments", "a") as c:
+        c.write(json.dumps([repo + "#" + args[2], sys.stdin.read()]) + "\n")
+elif args[:2] == ["api", "graphql"]:
     q = field("query")
     repo = field("owner") + "/" + field("name")
     n = int(field("n"))
-    if "pullRequest(" in q:
+    if "comments(" in q:
+        issue = state["issues"].get(f"{repo}#{n}")
+        node = None if issue is None else {
+            "state": issue["state"],
+            "comments": {"nodes": [{"body": b} for b in issue.get("comments", [])]}}
+        print(json.dumps({"data": {"repository": {"issue": node}}}))
+    elif "pullRequest(" in q:
         pr = state["prs"].get(f"{repo}#{n}")
         node = None if pr is None else {
             "number": n, "state": pr["state"],
@@ -84,9 +111,9 @@ class Harness(unittest.TestCase):
         with open(self.claude_md, "w", encoding="utf-8") as f:
             f.write(CLAUDE_MD)
 
-    def state(self, issues, prs):
+    def state(self, issues, prs, tags=()):
         with open(self.state_file, "w") as f:
-            json.dump({"issues": issues, "prs": prs}, f)
+            json.dump({"issues": issues, "prs": prs, "tags": list(tags)}, f)
 
     def run_script(self, *args):
         env = dict(os.environ, ISSUE_LABELS_GH=json.dumps([sys.executable, self.fake]),
@@ -100,6 +127,13 @@ class Harness(unittest.TestCase):
         with open(self.log) as f:
             calls = [json.loads(l) for l in f]
         return [c for c in calls if c[:2] in (["issue", "edit"], ["issue", "close"])]
+
+    def posted(self):
+        path = self.log + ".comments"
+        if not os.path.exists(path):
+            return []
+        with open(path) as f:
+            return [tuple(json.loads(l)) for l in f]
 
     def check(self, issue):
         out = self.run_script("check", issue, "--json")
@@ -247,6 +281,159 @@ class ContractCaseTests(Harness):
                                                "blocked", "ready", "in-progress")}
                     left = [l for l in labels if l in state]
                     self.assertEqual(left, [want["label"]] if want["label"] else [])
+
+
+AFTER = "- Release tags: v{version}, after deploy"
+BEFORE = "- Release tags: v{version}, before deploy"
+TAGS = ["v18.1.0", "v18.2.0"]
+PRS = {"acme/pkg#50": {"state": "MERGED", "closes": ["acme/pkg#30"], "inRelease": "v18.2.0"}}
+CLOSED = {"acme/pkg#30": {"state": "CLOSED", "labels": [], "comments": []}}
+RELEASED = "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class Feature_WI7_TellFixedIssuesWhichRelease(Harness):
+
+    def release(self, tags, prs, issues, tag, release_tags_line, *extra):
+        md = CLAUDE_MD.replace("- Hold label: `flag/held`\n",
+                               "- Hold label: `flag/held`\n" + (release_tags_line + "\n" if release_tags_line else ""))
+        with open(self.claude_md, "w", encoding="utf-8") as f:
+            f.write(md)
+        self.state(issues, prs, tags)
+        out = self.run_script("sync-release", tag, *extra)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return out.stdout
+
+    # Happy path
+
+    def test_AC1_a_closed_fixed_issue_gets_the_released_comment(self):
+        self.release(TAGS, PRS, CLOSED, "v18.2.0", AFTER)
+        self.assertEqual(self.posted(), [("acme/pkg#30", RELEASED)])
+
+    def test_AC2_a_tag_made_before_deploy_says_releasing(self):
+        self.release(TAGS, PRS, CLOSED, "v18.2.0", BEFORE)
+        self.assertTrue(self.posted()[0][1].startswith("Releasing in 18.2.0."))
+
+    # Sad path and edges
+
+    def test_AC4_a_second_run_posts_nothing(self):
+        marked = {"acme/pkg#30": {"state": "CLOSED", "labels": [], "comments": [RELEASED]}}
+        self.release(TAGS, PRS, marked, "v18.2.0", AFTER)
+        self.assertEqual(self.posted(), [])
+
+    def test_AC5_an_open_fixed_issue_gets_no_comment(self):
+        prs = {"acme/pkg#51": {"state": "MERGED", "closes": ["acme/pkg#31"], "inRelease": "v18.2.0"}}
+        held = {"acme/pkg#31": {"state": "OPEN", "labels": ["state/in-progress"], "comments": []}}
+        self.release(TAGS, prs, held, "v18.2.0", AFTER)
+        self.assertEqual(self.posted(), [])
+
+    def test_AC5_an_open_fixed_issue_keeps_its_labels(self):
+        prs = {"acme/pkg#51": {"state": "MERGED", "closes": ["acme/pkg#31"], "inRelease": "v18.2.0"}}
+        held = {"acme/pkg#31": {"state": "OPEN", "labels": ["state/in-progress"], "comments": []}}
+        self.release(TAGS, prs, held, "v18.2.0", AFTER)
+        self.assertEqual(self.writes(), [])
+
+    def test_AC5_an_open_fixed_issue_is_listed_as_skipped(self):
+        prs = {"acme/pkg#51": {"state": "MERGED", "closes": ["acme/pkg#31"], "inRelease": "v18.2.0"}}
+        held = {"acme/pkg#31": {"state": "OPEN", "labels": ["state/in-progress"], "comments": []}}
+        out = self.release(TAGS, prs, held, "v18.2.0", AFTER)
+        self.assertIn("acme/pkg#31", out)
+
+    def test_R18_a_tag_off_the_pattern_does_nothing(self):
+        self.release(TAGS + ["nightly-42"], PRS, CLOSED, "nightly-42", AFTER)
+        self.assertEqual(self.posted(), [])
+
+    def test_R18_a_tag_off_the_pattern_says_why(self):
+        out = self.release(TAGS + ["nightly-42"], PRS, CLOSED, "nightly-42", AFTER)
+        self.assertIn("doesn't match", out)
+
+    def test_R18_no_release_tags_line_does_nothing(self):
+        self.release(TAGS, PRS, CLOSED, "v18.2.0", "")
+        self.assertEqual(self.posted(), [])
+
+    def test_R18_no_release_tags_line_says_why(self):
+        out = self.release(TAGS, PRS, CLOSED, "v18.2.0", "")
+        self.assertIn("No `Release tags` line", out)
+
+    def test_R18_a_none_release_tags_line_does_nothing(self):
+        self.release(TAGS, PRS, CLOSED, "v18.2.0", "- Release tags: none")
+        self.assertEqual(self.posted(), [])
+
+    def test_R18_a_none_release_tags_line_says_so(self):
+        out = self.release(TAGS, PRS, CLOSED, "v18.2.0", "- Release tags: none")
+        self.assertIn("Release tags is none", out)
+
+    def test_a_final_release_skips_prerelease_tags_as_its_base(self):
+        # #50 shipped only in the rc; the final must still tell its issue.
+        prs = {"acme/pkg#50": {"state": "MERGED", "closes": ["acme/pkg#30"], "inRelease": "v18.2.0-rc.1"}}
+        self.release(["v18.1.0", "v18.2.0-rc.1", "v18.2.0"], prs, CLOSED, "v18.2.0", AFTER)
+        self.assertEqual(self.posted(), [("acme/pkg#30", RELEASED)])
+
+    def test_a_prerelease_uses_the_highest_lower_tag_even_a_prerelease(self):
+        prs = {"acme/pkg#50": {"state": "MERGED", "closes": ["acme/pkg#30"], "inRelease": "v18.2.0-rc.1"}}
+        self.release(["v18.1.0", "v18.2.0-rc.1", "v18.2.0-rc.2"], prs, CLOSED, "v18.2.0-rc.2", AFTER)
+        self.assertEqual(self.posted(), [])
+
+    def test_prerelease_numbers_compare_as_numbers(self):
+        # rc.2 is below rc.10, so rc.10's base is rc.2 and rc.2's PR is not told again.
+        prs = {"acme/pkg#50": {"state": "MERGED", "closes": ["acme/pkg#30"], "inRelease": "v18.2.0-rc.2"},
+               "acme/pkg#51": {"state": "MERGED", "closes": ["acme/pkg#31"], "inRelease": "v18.2.0-rc.10"}}
+        issues = dict(CLOSED, **{"acme/pkg#31": {"state": "CLOSED", "labels": [], "comments": []}})
+        self.release(["v18.1.0", "v18.2.0-rc.2", "v18.2.0-rc.10"], prs, issues, "v18.2.0-rc.10", AFTER)
+        self.assertEqual([i for i, _ in self.posted()], ["acme/pkg#31"])
+
+    def test_no_previous_tag_on_the_line_does_nothing(self):
+        self.release(["v17.9.0", "v18.2.0"], PRS, CLOSED, "v18.2.0", AFTER)
+        self.assertEqual(self.posted(), [])
+
+    def test_no_previous_tag_on_the_line_says_why(self):
+        out = self.release(["v17.9.0", "v18.2.0"], PRS, CLOSED, "v18.2.0", AFTER)
+        self.assertIn("No earlier release tag", out)
+
+    def test_the_previous_tag_is_the_highest_lower_one_on_the_line(self):
+        # v18.1.0's PR is already out; only v18.2.0's PR (after v18.1.1) may be told.
+        prs = {"acme/pkg#50": {"state": "MERGED", "closes": ["acme/pkg#30"], "inRelease": "v18.1.1"},
+               "acme/pkg#52": {"state": "MERGED", "closes": ["acme/pkg#32"], "inRelease": "v18.2.0"}}
+        issues = dict(CLOSED, **{"acme/pkg#32": {"state": "CLOSED", "labels": [], "comments": []}})
+        self.release(["v18.1.0", "v18.1.1", "v19.0.0", "v18.2.0"], prs, issues, "v18.2.0", AFTER)
+        self.assertEqual([i for i, _ in self.posted()], ["acme/pkg#32"])
+
+    def test_dry_run_posts_nothing(self):
+        self.release(TAGS, PRS, CLOSED, "v18.2.0", AFTER, "--dry-run")
+        self.assertEqual(self.posted(), [])
+
+    def test_dry_run_says_what_it_would_post(self):
+        out = self.release(TAGS, PRS, CLOSED, "v18.2.0", AFTER, "--dry-run")
+        self.assertIn("would post to acme/pkg#30", out)
+
+    def test_an_issue_in_another_repo_is_commented_there(self):
+        prs = {"acme/pkg#50": {"state": "MERGED", "closes": ["acme/issues#9"], "inRelease": "v18.2.0"}}
+        issues = {"acme/issues#9": {"state": "CLOSED", "labels": [], "comments": []}}
+        self.release(TAGS, prs, issues, "v18.2.0", AFTER)
+        self.assertEqual(self.posted(), [("acme/issues#9", RELEASED)])
+
+    def test_an_issue_fixed_by_two_prs_gets_one_comment(self):
+        prs = dict(PRS, **{"acme/pkg#53": {"state": "MERGED", "closes": ["acme/pkg#30"], "inRelease": "v18.2.0"}})
+        self.release(TAGS, prs, CLOSED, "v18.2.0", AFTER)
+        self.assertEqual(len(self.posted()), 1)
+
+    def test_it_never_edits_or_closes_anything(self):
+        self.release(TAGS, PRS, CLOSED, "v18.2.0", AFTER)
+        self.assertEqual(self.writes(), [])
+
+    def test_contract_released_comment_cases(self):
+        with open(CASES, encoding="utf-8") as f:
+            cases = json.load(f)["released_comments"]
+        for case in cases:
+            with self.subTest(case["name"]):
+                for stale in (self.log + ".comments",):
+                    if os.path.exists(stale):
+                        os.remove(stale)
+                line = f"- Release tags: {case['release_tags']}" if case["release_tags"] else ""
+                issues = {"acme/pkg#30": {"state": "CLOSED", "labels": [], "comments": case["comments"]}}
+                self.release(["v18.1.0", "v18.2.0", case["tag"]], PRS, issues, case["tag"], line)
+                want = case["expect"]["comment"]
+                self.assertEqual(self.posted(), [] if want is None else [("acme/pkg#30", want)])
 
 
 if __name__ == "__main__":
