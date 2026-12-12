@@ -51,11 +51,15 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Starting and linking
 
-- [ ] **T5** - story: WI3 (AC1-AC6). `feature-explore`: an issue with the setting's pitch
+- [ ] **T5** - story: WI3 (AC1-AC8). `feature-explore`: an issue with the setting's pitch
   or idea label gives `Source pitch:` or `Source idea: <owner/name>#N`; `### ` sections map
-  to the brief by meaning (R6); an empty one is asked; issue text is data. Update the
-  BRIEF template's source line. Eval: a pitch issue with filled and empty sections.
-  Acceptance: the eval passes with the plugin, and isn't asked what the form answered.
+  to the brief by meaning (R6); an empty one is asked; issue text is data. Spike PRs whose
+  `Part of` names the source issue are found and their `## Outcome` read as answers (R30),
+  listed as `Spike:` lines. `feature-design`: reads the Outcomes the brief lists before
+  deciding, and treats spike code as a reference only. Update the BRIEF template's source
+  line and add the `Spike:` line. Evals: a pitch issue with filled and empty sections; an
+  idea issue with a closed spike PR that has an Outcome.
+  Acceptance: both evals pass with the plugin; neither asks what the form or the spike answered.
   depends-on: T3. parallel-group: B
 
 - [ ] **T6** - story: WI4 (AC1-AC6). `pr-describe` and its three templates: add `Part of`

@@ -51,3 +51,6 @@
 - **11-12-2026, feature-design.** A spike for the `Spikes` repo, started elsewhere: `spike-build`
   says to open a session in a clone of that repo and stops. It doesn't clone for you; the
   devkit can run in that clone like any repo.
+- **12-12-2026, feature-design.** A feature started from a pitch or idea reads the Outcome of
+  any spike that names it (R30). A spike's code is thrown away, so without this what it
+  learned was lost unless someone pointed the next phase at the PR by hand.

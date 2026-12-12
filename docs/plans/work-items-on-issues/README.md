@@ -4,8 +4,8 @@
 |---|---|---|
 | ✅ [Brief](./BRIEF.md) | Work items as issues; spikes as draft PRs | 8 guesses |
 | ✅ [Architecture](./ARCHITECTURE.md) | New `work-items` and `spike-build` skills; `issue-sync` | 9 guesses |
-| ✅ [Spec](./SPEC.md) | Settings, script commands, 29 rules | 3 guesses |
-| ✅ [Stories](./STORIES.md) | 10 stories, 52 criteria | |
+| ✅ [Spec](./SPEC.md) | Settings, script commands, 30 rules | 4 guesses |
+| ✅ [Stories](./STORIES.md) | 10 stories, 54 criteria | |
 | ✅ [Plan](./PLAN.md) | 20 tasks in 9 groups | |
 
 What was built: [BUILD-LOG.md](./BUILD-LOG.md) · Why things changed: [DECISION-LOG.md](./DECISION-LOG.md)
