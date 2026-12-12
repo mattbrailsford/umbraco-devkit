@@ -90,7 +90,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   plugin.
   depends-on: T3. parallel-group: B
 
-- [ ] **T11** - story: WI5 (AC2-AC3). `issue-resolve`: step 5's split follow-ups use the
+- [x] **T11** - story: WI5 (AC2-AC3). `issue-resolve`: step 5's split follow-ups use the
   setting's repo and label when it's set; behavior without it is unchanged.
   Acceptance: an eval with a split follow-up and the setting passes with the plugin.
   depends-on: T3. parallel-group: B

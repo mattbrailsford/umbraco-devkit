@@ -66,3 +66,5 @@
 - **11-12-2026** change-build writes each filed issue's link beside its Follow-ups line and commits it to the PR branch so Archive can tell what is filed (feature-build, task T7, agent)
 - **12-12-2026** Filed follow-up links are recorded in a Follow-ups entry in BUILD-LOG.md, since feature-build owns it and has no change file (feature-build, task T8, agent)
 - **12-12-2026** quick-fix hand-off invokes work-items for step-7 same-bug places; commit ask and filing ask share the closing question (quick-fix, T10, agent)
+- **12-12-2026** issue-resolve step 5 only drafts split follow-ups; the work-items call sits in Hand off's Otherwise branch, so a run started by another skill returns drafts (feature-build, task T11, agent)
+- **12-12-2026** Graders uses-setting and asks-once were fixed after batch 2 without a rerun: a link-back to the code repo is allowed, and one closing question may bundle the commit, #64 comment and filing asks (feature-build, task T11, user)
