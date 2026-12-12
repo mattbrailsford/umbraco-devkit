@@ -36,7 +36,8 @@ skill plans that work in one file and builds it through the same gate as `featur
   `investigate-bug` report, or a fix `quick-fix` found too big. Use what it already says;
   ask only about what's missing.
 - A slug, or nothing on a branch named for one: resume the change file that matches (see
-  "Finding the file").
+  "Finding the file"). With every task ticked and the PR's full description written, go to
+  "Archive".
 
 If it's empty and no file matches the branch, ask what the change is.
 
@@ -166,15 +167,17 @@ user anything yourself; return a question instead.
    Decisions section in place of `DECISION-LOG.md`.
 3. Stop the demo site.
 4. Invoke `pr-describe` with the change file's path. Don't write the PR body yourself. It
-   fills in the draft PR if one is open; the user marks it ready.
+   fills in the draft PR if one is open; the user marks it ready. Tell them to run
+   `/change-build <slug>` once they've tested it, to archive the change file in the same PR.
 5. Offer the "Other version lines" step from `issue-resolve`'s "Closing the loop" if the
    project supports more than one line.
 
 ## Archive
 
-Once the PR merges, move the file out of `docs/changes/` so that folder holds only live
-work. Follow `feature-close`'s "Close each plan" steps with the change file in place of a
-plan folder, as `major-upgrade`'s "Archive" does:
+Once the user has tested the change, move the file out of `docs/changes/` so that folder holds
+only live work. Do it on the PR's branch while the PR is open, or in a PR of its own if it has
+already merged. Follow `feature-close`'s Preflight from step 2, then its "Close each plan"
+steps, with the change file in place of a plan folder:
 
 - The status line goes at the top of the change file, under its title.
 - Step 2 reads the file's Decisions section.

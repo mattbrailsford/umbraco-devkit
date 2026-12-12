@@ -39,7 +39,8 @@ to the newest CMS release of the major (the next RC, or the final release) and h
 what changed since the release the file records. Skip to "Refresh" below. If the file doesn't
 exist and the project already targets that major, say so and stop, unless the run is for
 another product's new major (below). If the file targets the
-major's final release and its PR is merged, the upgrade is done: skip to "Archive" instead.
+major's final release and its PR is merged, or is open with every task ticked, its CI green
+and no newer CMS release to move to, the upgrade is done: skip to "Archive" instead.
 
 **Another Umbraco product's new major.** When a product the package uses (Deploy, Forms,
 Commerce) ships its release for the major, the target is still the CMS major. If the upgrade
@@ -562,14 +563,17 @@ a green build and unit tests aren't Finish.
    side, with the click path, and says how each difference was sorted.
 9. **Watch the PR's first CI run** to the end. It's the first restore and build from a clean
    machine, so an SDK, feed or lock file change shows here first. A failure becomes a task,
-   built and reviewed as above. Hand back only once CI passes.
+   built and reviewed as above. Hand back only once CI passes. If the target is the major's
+   final release, tell the user to run `/major-upgrade <major>` once they've tested it, to
+   archive the upgrade file in the same PR.
 
 ## Archive
 
-Once the upgrade is done (its PR merged, targeting the final release), move the upgrade file
-out of `docs/upgrades/` so that folder holds only live upgrades. From a clean tree on the
-line's trunk, follow `feature-close`'s
-"Close each plan" steps, with the upgrade file in place of a plan folder:
+Once the upgrade is done (built, tested, and targeting the final release), move the upgrade
+file out of `docs/upgrades/` so that folder holds only live upgrades. Do it on the PR's branch
+while the PR is open, or in a PR of its own if it has already merged. An upgrade to a beta or
+RC stays live: the next refresh needs the file. Follow `feature-close`'s Preflight from step
+2, then its "Close each plan" steps, with the upgrade file in place of a plan folder:
 
 - The status line goes at the top of the upgrade file itself, under its title.
 - Step 2 reads the file's "Decisions" section. Open "Follow-ups" have no lasting home here:

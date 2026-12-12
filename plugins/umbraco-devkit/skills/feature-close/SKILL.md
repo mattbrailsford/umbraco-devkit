@@ -2,8 +2,9 @@
 name: feature-close
 description: >-
   Closes a feature's plan folder once the work is over: records how it ended, moves lasting
-  decisions into project memory, and archives the folder. Use after the feature's PR merges
-  on each version line it shipped to, or when a plan is dropped or replaced.
+  decisions into project memory, and archives the folder. Use once a feature is built and
+  tested, to archive its plan inside the open PR before it merges; after a merge, if that was
+  missed; or when a plan is dropped or replaced.
 user-invocable: true
 argument-hint: "[feature slug or plan folder path, one or more, optional]"
 ---
@@ -14,6 +15,10 @@ Keep the plans folder to work that's still live. A closed plan moves out, so an 
 easy to find, and Claude stops reading an old design as if it were the current one. What the
 plan decided that still matters moves somewhere that lasts first, so nothing points into the
 archive.
+
+The best time is **when the user has tested the feature and its PR is still open**. The move
+is then the PR's last commit: no second PR to review, and trunk only gets the move if the
+feature merges.
 
 ## Where this writes
 
@@ -26,6 +31,7 @@ plan folder moves from `docs/plans/<feature-slug>/` to `docs/archive/plans/<feat
 - **Writes outside it:** `.claude/memory/` entries and nested `CLAUDE.md` files for what the
   plan decided, link fixes in lasting files (step 3), and moving a used-up source idea to
   `docs/archive/ideas/` (step 5). It never edits an idea file.
+- **On GitHub:** the PR's "Before merge" line (step 7), and nothing else in its description.
 - **Never** edits any other file in the plan folder. They record what happened at the time;
   rewriting them after the fact loses that.
 
@@ -35,27 +41,33 @@ the same steps (see each one's "Archive" section).
 ## Scope
 
 - IN: one or more closed plan folders on one version line.
-- OUT: plans still in progress, or with a PR still open. Reference docs, memory, and logs:
+- OUT: plans with work left to build. Reference docs, memory, and logs:
   those describe how things are now, so they get updated, never archived.
 
 ## Preflight
 
 1. **Resolve the plan folders.** Use the argument; else list the folders under the plans
    path and ask which are closed. Don't guess from age or file contents.
-2. **Check the working tree is clean** and you're on the version line's trunk branch (see
-   `CLAUDE.md`'s "Feature workflow" section). If not, stop and report.
-3. **Find how each plan ended.** Look for its PR by the feature's branch name:
+2. **Find where each plan stands.** Look for its PR by the feature's branch name:
    ```bash
-   gh pr list --head <branch> --state all --json number,state,baseRefName,mergedAt,url
+   gh pr list --head <branch> --state all --json number,state,isDraft,baseRefName,mergedAt,url
    ```
-   - **Merged into this line's trunk:** shipped. Note the PR and the merge date.
-   - **Open:** stop. The plan isn't closed yet.
+   - **Open, draft or not:** archive on the PR's own branch. If `PLAN.md` has an unticked
+     task (`- [ ]`), stop: the feature isn't built yet. Name the tasks left and send the user
+     to `feature-build`.
+   - **Merged into this line's trunk:** shipped. Note the PR and the merge date. Archive on a
+     new branch off trunk.
    - **Closed without merging, or no PR at all:** ask whether it was abandoned (and why, in
-     one line) or superseded (and by which plan).
+     one line) or superseded (and by which plan). Archive on a new branch off trunk.
 
    A feature that ships to more than one version line (`v17/dev` and `v18/dev`) is archived
-   on each line by its own run, once that line's PR is merged. Each line's archive is its
-   own.
+   on each line by its own run, in that line's PR or after it merges. Each line's archive is
+   its own.
+
+3. **Check the working tree is clean** and you're on the right branch: the PR's branch, level
+   with its remote, for an open PR (work in its worktree if it has one); the version line's
+   trunk (see `CLAUDE.md`'s "Feature workflow" section) otherwise. If the tree isn't clean or
+   the branch has diverged, stop and report.
 
 4. **Check for unresolved review comments** in each plan folder, following
    `markdown-preview`'s "Comments before moving on". Archiving takes the plan out of the
@@ -63,16 +75,28 @@ the same steps (see each one's "Archive" section).
 
 ## Close each plan
 
-Show the user what each step will change and wait for a yes before step 4.
+**Stop and ask first.** Before writing or moving any file, show the user what each step will
+change, ask for a yes, and end your reply there. "Close out the plan" starts this skill; it
+isn't the yes, however finished the feature sounds. Only an answer to this question, or a
+message that already approves the archive itself ("you've got my yes for the archive"), is.
+For an open PR, the question also:
+
+- says the PR is still open, gives its number, and says the plan is archived on its branch;
+- asks whether they've finished testing, since feedback is easier to handle while the plan is
+  live;
+- covers the push, and, for a draft, offers to mark the PR ready for review afterwards. They
+  can say no to that part and click the button on GitHub themselves.
 
 1. **Write the status line.** Add it at the top of the plan folder's `README.md`, under the
    title:
 
    ```md
-   > **Status:** Shipped <date>, #<PR> into `<trunk>`. <one line: anything left undone>
+   > **Status:** Shipped in #<PR> into `<trunk>`. <one line: anything left undone>
    > **Status:** Abandoned <date>. <one line: why>
    > **Status:** Superseded <date> by `<other-slug>`. <one line: what carried over>
    ```
+
+   The "Shipped" line has no date: an open PR hasn't merged yet, and the PR has the date.
 
    No `README.md`? Create one with the title, the status line, and a plain list of the files
    in the folder. Never copy the status line into the other files.
@@ -113,15 +137,44 @@ Show the user what each step will change and wait for a yes before step 4.
    <ideas-path>/<idea-name>.md <archive-path>/ideas/`. References use the name, so nothing
    needs fixing. If something is left, leave it where it is.
 
-6. **Commit, then ask before pushing.** On a short-lived branch off this line's trunk, named
-   per `git-workflow` (for example `docs/archive-plans` or `v18/docs/archive-plans`). One
-   commit for the whole run: `docs: archive <feature-slug> plan`, or `docs: archive shipped
-   plans` when there are several. Ask before pushing. Then invoke `pr-describe` to open the
-   PR.
+6. **Commit.**
+   - **Open PR:** one commit on its branch, `docs: archive <feature-slug> plan`, then a plain
+     push. Don't open another PR.
+   - **Otherwise:** on a short-lived branch off this line's trunk, named per `git-workflow`
+     (for example `docs/archive-plans` or `v18/docs/archive-plans`). One commit for the whole
+     run: `docs: archive <feature-slug> plan`, or `docs: archive shipped plans` when there are
+     several. Ask before pushing. Then invoke `pr-describe` to open the PR.
+
+7. **Open PR only: update its description, then its draft state.** Read the live body
+   (`gh pr view <n> --json body`), since the user may have edited it on GitHub. Swap its
+   `**Before merge:**` line for the one below, or add this at the end if there's none. Change
+   nothing else in it: other tools read lines such as `Part of`. Save it to a temporary file
+   and use `gh pr edit <n> --body-file`. Links pinned to a commit still work after the move.
+
+   ```md
+   **Plan archived:** the plan folder moves to `<archive-path>/plans/<feature-slug>/` in this PR. The move needs no review<; what it saved in `<file>` does>.
+   ```
+
+   If the user said yes to marking a draft ready: `gh pr ready <n>`.
+
+## Feedback after the plan is archived
+
+The PR can still change after its plan is archived.
+
+- **A fix to the code:** make it on the branch. The plan stays where it is; a decision worth
+  keeping is added to `DECISION-LOG.md` there, by the skill making the fix.
+- **The design has to change:** the plan needs to be live again. With the user's yes,
+  `git revert` the archive commit, push, put the PR back to draft (`gh pr ready <n> --undo`),
+  and put the `**Before merge:**` line back (`pr-describe`'s templates have it). Hand off to
+  `feature-design`, and run this skill again when the rework is tested.
+- **The PR is closed without merging:** trunk still has the live plan. Run this skill again to
+  record why it was dropped.
 
 ## Rules
 
-- Never archive a plan whose PR is still open on this line.
+- Never archive an open PR's plan on trunk or in a separate PR: it goes on that PR's branch.
+- Never archive a plan that still has unticked tasks in an open PR.
+- Never merge the PR.
 - Never edit a plan's files beyond its `README.md` status line.
 - Step 3 is what makes the move safe. The link rule itself lives in `CLAUDE.md`'s "Plans
   and the archive" section.
@@ -129,4 +182,5 @@ Show the user what each step will change and wait for a yes before step 4.
 ## Hand off
 
 List each plan archived, how it ended, what was saved where, the links repointed, and any
-idea archived. Then the PR link.
+idea archived. Then the PR link, and, for an open PR, whether it's a draft or ready for
+review.

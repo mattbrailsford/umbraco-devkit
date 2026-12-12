@@ -14,3 +14,5 @@
 <what could go wrong, how to revert>
 
 Closes #<issue-number, if any>
+
+<Change or upgrade file only — omit otherwise: "**Before merge:** once you've tested this, run `<command>` to archive its plan in this PR.">

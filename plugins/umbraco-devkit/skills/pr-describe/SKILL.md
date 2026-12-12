@@ -45,7 +45,10 @@ no decision to review. In its place:
    (the feature-* pipeline ran for this feature)? This decides which style you write in step 4 — a
    `quick-fix` or trunk-based commit won't have one, and that's expected, not an error. A
    change file (`docs/changes/<slug>.md`, from `change-build`), given as the argument or
-   matching the branch, is not a plan folder: use the plain summary style.
+   matching the branch, is not a plan folder: use the plain summary style. Not there? Look in
+   the archive (`docs/archive/plans/`, or the path `CLAUDE.md` sets): `feature-close` archives
+   a plan while its PR is still open. Use it from there, and read `docs/plans/<feature-slug>/`
+   below as that folder.
 
 2. **Gather context.**
    - Resolve `<base>` first, using `git-workflow`'s "Resolving the base branch" (branch
@@ -142,6 +145,11 @@ no decision to review. In its place:
        after the branch is deleted.
    - **No plan folder** — use `templates/pr-plain.md`: Summary, Why, How to verify, Risk /
      rollback. A diagram-heavy outline on a five-line fix is noise, not help.
+   - **Before merge line.** A PR with a plan folder, change file or upgrade file ends with the
+     template's `**Before merge:**` line, naming the command that archives it:
+     `/feature-close <slug>`, `/change-build <slug>` or `/major-upgrade <major>`. Leave it out
+     for an upgrade to a beta or RC, whose file stays live. Once the file is in the archive,
+     keep the body's `**Plan archived:**` line in its place.
    - Either way, write it following `plain-writing`: one person explaining a change to
      another, plain language, no jargon that isn't already in the codebase.
 

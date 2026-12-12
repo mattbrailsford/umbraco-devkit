@@ -287,7 +287,8 @@ people watch the work and talk about it while it runs.
   - Don't reply on the PR while the build runs. Replies follow "Replying to feedback on your
     own PR" above.
 - **At the end**, `pr-describe` replaces the short body with the full description. The PR
-  stays a draft: the user marks it ready (`gh pr ready`), since that asks reviewers to look.
+  stays a draft: the user marks it ready (on GitHub, or by saying yes when `feature-close`
+  offers), since that asks reviewers to look.
 
 ## Sanity rules
 

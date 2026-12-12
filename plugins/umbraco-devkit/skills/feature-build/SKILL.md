@@ -301,8 +301,9 @@ problems. If this feature is (or completes) a standalone package ready to publis
 `umbraco-marketplace` before tagging a release; it's not part of this loop.
 
 **Open the PR, or fill in the draft: invoke `pr-describe` directly (via the Skill tool). Don't
-write the body yourself.** A draft opened in Preflight stays a draft; tell the user to mark it
-ready once they've looked. Claude Code's built-in `gh pr create --body "$(cat <<'EOF' ... EOF)"` recipe does
+write the body yourself.** A draft opened in Preflight stays a draft. Tell the user to run
+`/feature-close <feature-slug>` once they've tested it: it archives the plan in this same PR
+and can mark it ready. Don't run it for them here; their feedback comes first. Claude Code's built-in `gh pr create --body "$(cat <<'EOF' ... EOF)"` recipe does
 **not** apply here. Per `git-workflow`, the PR body is always `pr-describe`'s job, no
 exceptions: never `--body` at all. `pr-describe` handles branch/push via `git-workflow` and
 runs `decision-review`, so the assumptions, deviations, and workarounds in `DECISION-LOG.md`
@@ -311,8 +312,7 @@ an earlier look.)
 
 Stop the demo site the build started: a site left running keeps files in the worktree open.
 If this feature built inside a worktree, don't remove it here. That's post-merge cleanup (the
-project's `WorktreeRemove` hook, or `git worktree remove`). Archiving the plan folder is
-post-merge too: `feature-close`, once the PR is merged.
+project's `WorktreeRemove` hook, or `git worktree remove`).
 
 To click through the finished feature on the demo site before merging, use `pr-demo`.
 

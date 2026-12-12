@@ -52,8 +52,8 @@ Every other skill you run works around those flows and never changes code itself
   replies on each comment.
   `dependency-review` sorts Dependabot PRs, security alerts, and out-of-date packages by what
   each touches, and hands chosen bumps to `quick-fix`.
-- **Tidies up after.** `feature-close` moves a closed plan out of the plans folder once
-  its PR is merged or the plan is dropped.
+- **Tidies up after.** `feature-close` moves a closed plan out of the plans folder,
+  in the feature's own PR once you've tested it, or when the plan is dropped.
 - **Sets up and ships.** `project-init` prepares a project, `github-init` its first public
   repo, and `umbraco-marketplace` its Marketplace listing.
 - **Learns from a session.** `skill-report` turns a mistake a skill should have caught into
@@ -115,8 +115,14 @@ way: a plan's folder name is its name, and other plans refer to it by that.
 
 ### When a plan closes
 
-Once a feature's PR is merged, or the plan is dropped or replaced, `feature-close` moves the
-folder to `docs/archive/plans/<feature-slug>/`. `major-upgrade` does the same for its upgrade
+Once you've tested a feature, run `feature-close` while its PR is still open. It archives the
+plan as the PR's last commit, so there's no second PR to review, and trunk only gets the move if
+the feature merges. It can mark a draft ready too, or you can click that on GitHub. If the PR
+has already merged, or the plan was dropped or replaced, it opens a small PR for the move
+instead. If review then shows the design has to change, the archive commit is undone and the
+plan is live again.
+
+`feature-close` moves the folder to `docs/archive/plans/<feature-slug>/`. `major-upgrade` does the same for its upgrade
 file, into `docs/archive/upgrades/`, and `change-build` for its change file, into
 `docs/archive/changes/`. This keeps the plans folder to live work, so an active
 plan is easy to find, and Claude doesn't mistake an old design for the current one.
