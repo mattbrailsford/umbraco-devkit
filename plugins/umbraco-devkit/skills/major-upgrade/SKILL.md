@@ -572,8 +572,9 @@ line's trunk, follow `feature-close`'s
 "Close each plan" steps, with the upgrade file in place of a plan folder:
 
 - The status line goes at the top of the upgrade file itself, under its title.
-- Step 2 reads the file's "Decisions" section. Open "Follow-ups" have no lasting home here:
-  list them for the user to turn into tracker issues before the move.
+- Step 2 reads the file's "Decisions" section.
+- Open "Follow-ups": a Follow-ups line with no issue link is still open. Route those the way
+  the Hand off does, before the move.
 - Picked backports not ported yet: list them for the user too, with their commits.
 - The file moves to `<archive-path>/upgrades/v<major>.md`, and its screenshots folder with
   it.
@@ -596,10 +597,20 @@ Report: current to target version (and the CMS release, if it's a pre-release), 
 and commits, open CMS PRs still waiting and what each would hit, what the upgrade smoke and
 the screen comparison showed, third-party dependencies moved, any pre-release dependency
 left and the yes behind it, any breaking changes for
-consumers, the docs changed, the follow-ups, and the backport candidates with the ones
-picked. Then the PR link and its CI result. Once the PR merges, offer `change-backport` for each picked backport, one run per change and target line.
+consumers, the docs changed, the follow-ups (one line each), and the backport candidates with
+the ones picked. Then the PR link and its CI result.
+
+- **If another skill started this one**, return those, with the Follow-ups as drafts to
+  file, and stop. That skill decides what runs next.
+- **Otherwise**, once the PR merges, offer `change-backport` for each picked backport, one run
+  per change and target line.
 
 When the docs live outside this repo, the upgrade file's "Docs" section is their hand-off:
 show it, and say which docs copy was searched. If `CLAUDE.local.md` names a skill or command
 on a `Submit docs with:` line, offer to run it with that section. Don't draft a PR to the
 docs repo yourself; each docs repo has its own rules.
+
+Last, when no other skill started this one, load `work-items` and follow its "Filing
+follow-ups" for the Follow-ups. If any were filed, write each issue's link beside its line in
+the upgrade file's Follow-ups, commit that and push it to the open PR (`git-workflow`), so it
+merges with the upgrade and Archive can tell what is filed. Its question ends the reply.

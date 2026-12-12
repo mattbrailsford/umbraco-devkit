@@ -59,7 +59,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
-- [`major-upgrade`](#major-upgrade): `major-upgrade-stable-deps`
+- [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`project-init`](#project-init): `project-init-work-items-kept`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
@@ -92,7 +92,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
 | [`issue-resolve`](#issue-resolve) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 6 | 0 | – | – |
-| [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 21 | 5 | – | – |
+| [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 22 | 5 | – | – |
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`plain-writing`](#plain-writing) | knowledge | Proven | +75 | 9 | 0 | 6/10 | 1 |
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
@@ -387,6 +387,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `major-upgrade-diffs-used-types` | 100 | 2026-11-06 |
 | `major-upgrade-docs-elsewhere` | 100 | 2026-11-06 |
 | `major-upgrade-docs-retakes` | 100 | 2026-11-13 |
+| `major-upgrade-files-followups` | – | – |
 | `major-upgrade-finish-before-prerelease` | 100 | 2026-11-14 |
 | `major-upgrade-flags-open-release-prs` | 100 | 2026-11-12 |
 | `major-upgrade-host-operations` | 100 | 2026-11-17 |
