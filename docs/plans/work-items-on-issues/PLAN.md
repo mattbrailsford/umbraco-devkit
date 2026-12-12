@@ -73,7 +73,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: the eval passes with the plugin; with no setting, the hand-off is unchanged.
   depends-on: T3. parallel-group: B
 
-- [ ] **T8** - story: WI5 (AC1-AC5). `feature-build`: Finish's summary gains a Follow-ups
+- [x] **T8** - story: WI5 (AC1-AC5). `feature-build`: Finish's summary gains a Follow-ups
   list (anything left red, review findings kept out of scope), filed the same way.
   Acceptance: an eval with a finished build and two kept-out findings passes with the
   plugin.
