@@ -103,3 +103,5 @@ only when most of it is new or a diff would hide ownership or order. Tables neve
 - {One line per item.}
 
 </details>
+
+**Before merge:** once you've tested this, run `{command}` to archive its plan in this PR.

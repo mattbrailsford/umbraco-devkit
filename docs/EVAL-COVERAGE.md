@@ -76,7 +76,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
 | [`feature-build`](#feature-build) | workflow | Broke a rule | – | 15 | 0 | – | – |
-| [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 1 | 0 | – | – |
+| [`feature-close`](#feature-close) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 13 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 1 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -261,7 +261,8 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `feature-close-open-pr` | 100 | 2026-10-16 |
+| `feature-close-open-pr` | 100 | 2026-12-12 |
+| `feature-close-unfinished-plan` | 100 | 2026-12-12 |
 
 ### `feature-design`
 

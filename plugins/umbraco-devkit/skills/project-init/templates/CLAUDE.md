@@ -44,7 +44,8 @@ Closed plans are archived under: `[archive path, default docs/archive/]`
 Ideas for later live in: `[ideas path, default docs/ideas/]`
 
 Pipeline: `/feature-explore` → `/feature-design` → `/feature-plan` → `/feature-build`, then
-`/feature-close` once the feature's PR is merged or the plan is dropped. Each phase owns its
+`/feature-close` once the feature is tested, while its PR is still open (it archives the plan
+in that PR), or when the plan is dropped. Each phase owns its
 own file in the feature's plan folder (`BRIEF.md`, `ARCHITECTURE.md` + `SPEC.md`,
 `STORIES.md` + `PLAN.md`, `BUILD-LOG.md`) — see the devkit's README for the file-ownership
 table.

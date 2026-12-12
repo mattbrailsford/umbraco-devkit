@@ -238,8 +238,9 @@ preserve when editing these skills:
   - `feature-plan`: `STORIES.md`, `PLAN.md`.
   - `feature-build`: `BUILD-LOG.md`, `screenshots/`.
   - `pr-describe`: `PR-DESCRIPTION.md`, only when a plan folder exists.
-  - `feature-close`: moving a closed folder to `docs/archive/plans/<feature-slug>/`, after
-    the PR is merged or the plan is dropped, and its source idea to `docs/archive/ideas/`
+  - `feature-close`: moving a closed folder to `docs/archive/plans/<feature-slug>/`, in the
+    feature's open PR once it's tested (or after a merge, or when the plan is dropped), and its
+    source idea to `docs/archive/ideas/`
     once nothing in it is left.
 
   Ideas (`docs/ideas/`, consumer-defined) have no owner skill and no shape. `feature-explore`
@@ -265,8 +266,8 @@ preserve when editing these skills:
   inventing the content.
 - **Git boundary.** `feature-explore`/`feature-design`/`feature-plan` never touch git.
   `feature-build` asks, then commits the plan folder to trunk and cuts the feature
-  branch/worktree. `feature-close` moves closed plans on a short-lived branch and opens a
-  PR for the move.
+  branch/worktree. `feature-close` commits the move to the feature's open PR; with no
+  open PR, it uses a short-lived branch and opens a PR for the move.
 
 ## Where devkit working data lives
 

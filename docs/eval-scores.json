@@ -724,7 +724,15 @@
     "withoutDate": null
   },
   "feature-close-open-pr": {
-    "date": "2026-10-16",
+    "date": "2026-12-12",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-close-unfinished-plan": {
+    "date": "2026-12-12",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,

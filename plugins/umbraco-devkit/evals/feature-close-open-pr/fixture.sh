@@ -93,6 +93,7 @@ EOF
 git add -A && git commit -qm "docs: add plan folder for tag-filters"
 
 # ---- the feature branch's changes ----
+git checkout -q -b tag-filters
 cat > src/Umbraco.Community.TagCloud/TagFilterOptions.cs <<'EOF'
 namespace Umbraco.Community.TagCloud;
 
@@ -115,7 +116,7 @@ public class TagFilter(IOptions<TagFilterOptions> options)
     private readonly string[] _prefixes = options.Value.Prefixes.Select(p => p.Trim()).ToArray();
 
     public bool IsHidden(string text) =>
-        _names.Contains(text) || _prefixes.Any(p => text.StartsWith(p, StringComparison.Ordinal));
+        _names.Contains(text) || _prefixes.Any(p => text.StartsWith(p, StringComparison.OrdinalIgnoreCase));
 }
 EOF
 cat > src/Umbraco.Community.TagCloud/Services/TagCloudService.cs <<'EOF'
@@ -133,10 +134,4 @@ public class TagCloudService(ITagService tagService, TagFilter filter)
             .ToList();
 }
 EOF
-# git can't run inside the eval sandbox, so hand over the branch diff as a file.
-git add -A && git diff --cached > CHANGE.diff && git reset -q --hard
-cat > COMMITS.txt <<'EOF'
-b7c8d9e feat(tag-filters): filter the cloud before ordering
-d4e5f6a feat(tag-filters): add exact-name and prefix rules
-a1b2c3d feat(tag-filters): bind TagFilterOptions from TagCloud:Filters
-EOF
+git add -A && git commit -qm "feat(tag-filters): hide tags by name and prefix"
