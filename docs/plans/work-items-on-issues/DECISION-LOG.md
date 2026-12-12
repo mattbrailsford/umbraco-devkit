@@ -68,3 +68,4 @@
 - **12-12-2026** quick-fix hand-off invokes work-items for step-7 same-bug places; commit ask and filing ask share the closing question (quick-fix, T10, agent)
 - **12-12-2026** issue-resolve step 5 only drafts split follow-ups; the work-items call sits in Hand off's Otherwise branch, so a run started by another skill returns drafts (feature-build, task T11, agent)
 - **12-12-2026** Graders uses-setting and asks-once were fixed after batch 2 without a rerun: a link-back to the code repo is allowed, and one closing question may bundle the commit, #64 comment and filing asks (feature-build, task T11, user)
+- **12-12-2026** Renamed the design phase's old spike to probe; kept 'try-out' wording and added one pointer sentence in feature-design saying a team's spike (spike-build) isn't started from design (feature-build, task T21, agent)

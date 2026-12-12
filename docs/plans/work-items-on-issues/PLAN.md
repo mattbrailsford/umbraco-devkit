@@ -97,7 +97,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Spikes
 
-- [ ] **T21** - story: WI9 (AC6). Rename the design phase's old "spike" to "probe", so
+- [x] **T21** - story: WI9 (AC6). Rename the design phase's old "spike" to "probe", so
   "spike" means only the `spike-build` kind. Rename every old-sense use across the plugin
   (skills, agents, templates, evals, README, HOW-IT-WORKS): `feature-design`'s builder and
   smoke-tester hand-off and its `<feature-slug>-spike` folder (now `-probe`), `builder.md`'s
