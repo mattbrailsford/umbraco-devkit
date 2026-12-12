@@ -76,3 +76,5 @@
 - **12-12-2026** sync-release with no earlier release tag on the same major line posts nothing and says so (feature-build, task T13, agent)
 - **12-12-2026** A final release tag skips prerelease tags when picking its previous tag, so its comment covers fixes shipped only in an RC; a prerelease tag may use a prerelease as base (feature-build, task T13, agent)
 - **12-12-2026** sync-release reads tags and compare from --repo or the tracker Location; T14's Action must pass --repo; only the last 100 comments per issue are checked for the marker (feature-build, task T13, agent)
+- **12-12-2026** Allowlisted the old name issue-state in skill-ref-allowlist.txt because plan docs under docs/plans still name it and check-skill-refs scans them; this is the one git grep hit outside plans (feature-build, task 14, agent)
+- **12-12-2026** Added concurrency group per tag to the release job so a pushed tag and a workflow_call for the same tag take turns and the already-told marker holds (feature-build, task 14, agent)

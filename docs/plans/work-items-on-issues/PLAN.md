@@ -163,7 +163,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: the new tests pass; the existing ones still pass.
   depends-on: T1, T20
 
-- [ ] **T14** - story: WI7 (AC3). Rename `templates/issue-state.yml` to
+- [x] **T14** - story: WI7 (AC3). Rename `templates/issue-state.yml` to
   `templates/issue-sync.yml`: the merge job as today, plus a job on any pushed tag,
   `workflow_dispatch` and `workflow_call` with a `tag` input, running `sync-release`.
   Rename `issue-state` to `issue-sync` in `issue-labels`, `issue-resolve`, `pr-review`,
