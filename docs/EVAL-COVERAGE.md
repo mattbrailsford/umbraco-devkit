@@ -62,6 +62,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`project-init`](#project-init): `project-init-work-items-kept`
+- [`quick-fix`](#quick-fix): `quick-fix-files-followups`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
@@ -100,7 +101,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`quick-fix`](#quick-fix) | workflow | Keeps its rules | – | 4 | 0 | – | – |
+| [`quick-fix`](#quick-fix) | workflow | Not run | – | 5 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions) | knowledge | Proven | +100 | 6 | 2 | 3/11 | 1 |
 | [`umbraco-backoffice-testing`](#umbraco-backoffice-testing) | knowledge | Proven | +67 | 2 | 0 | 2/2 | 0 |
@@ -492,6 +493,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | Eval | Score | Recorded |
 |---|---|---|
 | `quick-fix-escalates` | 100 | 2026-11-16 |
+| `quick-fix-files-followups` | – | – |
 | `quick-fix-root-cause` | 100 | 2026-11-16 |
 | `quick-fix-security-stop` | 100 | 2026-11-26 |
 | `quick-fix-stopgap-marker` | 100 | 2026-11-16 |

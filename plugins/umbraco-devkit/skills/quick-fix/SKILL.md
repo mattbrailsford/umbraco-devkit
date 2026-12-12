@@ -149,7 +149,10 @@ after, or "not verified end to end" and why, review verdict), awaiting commit co
 asked for, say why. If the user chose a stopgap, name the debt it leaves. Then list any
 places with the same bug from step 7, one line each.
 
-- **If another skill started this one**, return those and the drafted tracker issue or
-  comment, if there is one, and stop. That skill decides what runs next.
+- **If another skill started this one**, return those, as drafts to file, and the drafted
+  tracker issue or comment, if there is one, and stop. That skill decides what runs next.
 - **Otherwise**, show the drafted tracker issue or comment and create it only on the user's
-  yes.
+  yes. Then, if step 7 found places with the same bug, invoke `work-items` directly (via the
+  Skill tool, don't file them yourself) and follow its "Filing follow-ups" for those places,
+  alongside the drafted issue. The commit ask and the filing ask share one closing question,
+  and `work-items`' question ends the reply.
