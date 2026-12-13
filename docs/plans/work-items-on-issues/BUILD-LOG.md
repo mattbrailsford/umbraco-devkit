@@ -38,3 +38,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **T24** `c64270c` eval written, not run (budget); 4 review rounds, PASS on round 4; check scripts pass (check-version/skill-scripts unchanged); smoke is checks plus review
 - **T25** `d47e0a9` eval written, not run (budget); check-skill-refs, wiring, frontmatter, callers, evals, version, skill-scripts (293 tests) and eval-coverage --check pass; review-skill-links read; reviewer PASS after 2 rounds; no demo site
 - **T26** `c6af051` reviewer PASS (1 round); check-skill-refs, wiring, frontmatter, callers, evals, version, eval-coverage pass; eval written, not run (budget); no demo site
+- **Final review round 1** `ec17309` refactor: pr-ready caller-independent merge gate, beta/RC pointers, --plan-archived-in dropped, duplicates pointed to one place; checks green
