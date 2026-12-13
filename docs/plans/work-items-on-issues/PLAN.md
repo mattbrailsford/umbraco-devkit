@@ -179,7 +179,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   Acceptance: the comment with its marker on the scratch issue, and no second one.
   depends-on: T14
 
-- [ ] **T16** - story: WI8 (AC1-AC3). `issue-labels`: an "After a release" section run by
+- [x] **T16** - story: WI8 (AC1-AC3). `issue-labels`: an "After a release" section run by
   hand (run `sync-release` if the Action didn't, ask about each still-open fixed issue,
   offer drafted comments on likely duplicates, search the `Release search` place when set,
   every write on a yes); the `Release search` line beside `Release tags`; the description
