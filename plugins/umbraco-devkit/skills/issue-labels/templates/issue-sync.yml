@@ -72,10 +72,15 @@ jobs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
       - id: sha
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
-        run: echo "sha=$(gh api "repos/${{ github.repository }}/commits/$TAG" --jq .sha)" >> "$GITHUB_OUTPUT"
+        # refs/tags/ so a branch with the same name can't be picked; works for annotated tags too.
+        run: |
+          sha=$(gh api "repos/${{ github.repository }}/commits/refs/tags/$TAG" --jq .sha)
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
   release:
     needs: resolve
     if: github.event_name != 'pull_request_target'
