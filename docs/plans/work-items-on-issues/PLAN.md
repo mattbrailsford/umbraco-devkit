@@ -172,7 +172,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   steps are unchanged (R21); `check-skill-refs.sh` passes.
   depends-on: T13, T11
 
-- [ ] **T15** - **wire: `issue-sync` into a real repo.** story: WI7 (AC1, AC3). Install the
+- [x] **T15** - **wire: `issue-sync` into a real repo.** story: WI7 (AC1, AC3). Install the
   workflow in a scratch repo, push a tag over a merged PR that closed an issue, and see the
   comment arrive once; run it again by `workflow_dispatch` and see nothing new. **Ask the
   user before creating the repo or pushing.**
