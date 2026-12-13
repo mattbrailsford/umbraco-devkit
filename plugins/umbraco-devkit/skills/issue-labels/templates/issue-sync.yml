@@ -9,10 +9,12 @@
 # - Merged with the hold label: the issues stay open as in-progress. Removing the label later
 #   runs this again and closes them.
 #
-# Release job: runs sync-release for a tag. It only comments: it never closes, labels or
-# reopens. It skips open issues and ones already told, reads `Release tags` from CLAUDE.md,
-# and does nothing when that is none or absent. A pushed tag and a workflow_call (a release
-# workflow calling this one with its `tag`) both reach it, as does a manual run.
+# Release job: runs sync-release for a tag, for every release tag on that tag's commit. It
+# writes the issue's one Released comment and, when CLAUDE.md sets `Release labels`, the
+# release label. It never changes a state label, closes or reopens an issue. It skips open
+# issues and ones already told, reads `Release tags` from CLAUDE.md, and does nothing when that
+# is none or absent. A pushed tag and a workflow_call (a release workflow calling this one
+# with its `tag`) both reach it, as does a manual run.
 #
 # pull_request_target so it also runs for PRs from forks. It never checks out or runs the
 # PR's code: the checkout below is this repo's default branch.
@@ -59,12 +61,32 @@ jobs:
           # secret named ISSUES_TOKEN that can write issues there.
           GH_TOKEN: ${{ secrets.ISSUES_TOKEN || github.token }}
         run: node .github/scripts/issue-labels.mjs sync-pr "${{ github.repository }}#${{ github.event.pull_request.number }}"
-  release:
+  # Finds the commit the tag points at: an expression can't turn a tag name into a commit, and
+  # github.sha is the wrong commit for a workflow_call or a manual run on a branch.
+  resolve:
     if: github.event_name != 'pull_request_target'
-    # A pushed tag and a workflow_call for the same tag can fire together; taking turns lets
-    # the second run see the first's marker.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - id: sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: echo "sha=$(gh api "repos/${{ github.repository }}/commits/$TAG" --jq .sha)" >> "$GITHUB_OUTPUT"
+  release:
+    needs: resolve
+    if: github.event_name != 'pull_request_target'
+    # One run at a time per commit, so tags pushed together (one per package, say) take turns
+    # and the later run sees the earlier one's comment. Per commit, not per tag, because one
+    # run handles every release tag on its commit; not repo-wide, so releases of other commits
+    # never wait. GitHub keeps only one pending run per group and cancels an older pending one,
+    # which is safe here: the run that stays handles every release tag on the same commit. Keep
+    # cancel-in-progress false so a run that has started always finishes.
     concurrency:
-      group: issue-sync-release-${{ inputs.tag || github.ref_name }}
+      group: issue-sync-release-${{ needs.resolve.outputs.sha }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:

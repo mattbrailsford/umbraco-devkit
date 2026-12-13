@@ -16,14 +16,14 @@ One home for the state labels, so the skills that move an issue along (triage,
 investigation, fixing, PR review, the backlog) all follow the same table, and the part that
 needs no judgment runs as code.
 
-The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/c7e0b2205a1ba865b7c1ac40a5503ad7a17ea86a)
-contract, version 1.4, which other tools that write to the same issues follow too. If this
+The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/d8f83e81287c9aa990cab1e07a39d8e6cd5d6183)
+contract, version 1.6, which other tools that write to the same issues follow too. If this
 skill and the contract ever differ, the contract wins and this skill needs updating.
 
 ## Scope
 
 - IN: the state label names and meanings, the lifecycle table, the `issue-labels.mjs`
-  script, the `issue-sync` Action, and the `Hold label` and `Release tags` lines in
+  script, the `issue-sync` Action, and the `Hold label`, `Release tags` and `Release labels` lines in
   `CLAUDE.md`'s `## Issue tracker`.
 - OUT: picking an issue's first state (`issue-triage`'s Picking the state), proving a cause
   (`investigate-bug`), type labels and tracker comments (`issue-triage`), and every label a
@@ -107,8 +107,9 @@ node "<skill folder>/scripts/issue-labels.mjs" board --json         # open issue
 - **`fix`** makes the changes `check` names: swaps the state label, closes as completed. A
   tracker write, so only on a yes, like any other.
 - **`sync-pr <pr>`** is what the Action runs: `fix` for every issue the merged PR closes.
-- **`sync-release <tag>`** is what the Action runs on a pushed tag: comments on each closed
-  issue the release fixed. Never closes, labels or reopens.
+- **`sync-release <tag>`** is what the Action runs on a pushed tag: for each closed issue the
+  release fixed, writes the one Released comment and the release label, for every release tag
+  on that tag's commit. Never changes a state label, or closes or reopens an issue.
 - **`board`** counts open issues per state label, for `issue-backlog`'s board. Its To
   triage count is unlabelled issues only; replies and timeouts are still `issue-triage`'s.
 
@@ -138,16 +139,21 @@ project's copy.
 
 ## Config lines
 
-Two lines in `## Issue tracker`, asked for the first time a merged fix needs them, then
-added:
+Lines in `## Issue tracker`. `Hold label` and `Release tags` are asked for the first time a
+merged fix needs them, then added; `Release labels` is optional and added only if the team
+wants release labels:
 
 ```markdown
 - Hold label: none   <!-- or the label that keeps a merged PR back, e.g. flag/held -->
-- Release tags: none   <!-- or the tag pattern and when it's made, e.g. v{version}, after deploy -->
+- Release tags: none   <!-- or the tag pattern and when it's made, e.g. v{version}, after deploy; {package}@{version} for a repo with packages -->
+- Release labels: none   <!-- optional; or the label pattern, e.g. release/{version}, release/{package}/{version} -->
 ```
 
 `Release tags` says whether a tag means "about to ship" or "shipped", so the release comment
 says "releasing" or "released". Some teams tag to trigger the deploy, others after it.
+`Release labels` is optional: leave it out and no label is written. How packages, the release
+range, duplicates and label patterns work is the contract's "Released comment" and "Release
+labels"; the script follows it.
 
 ## Rules
 

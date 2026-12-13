@@ -9,8 +9,11 @@
 //   fix <issue>...                        apply what check says (labels, close). Run only on a yes
 //   sync-pr <pr>                          fix every issue a merged PR closes (the Action runs this)
 //   board [--json]                        open issues counted per state, for issue-backlog
-//   sync-release <tag>                    comment on each closed issue a release fixed (never changes a
-//                                         label or state). <tag> must match CLAUDE.md's `Release tags`
+//   sync-release <tag>                    tell each closed issue a release fixed: one Released comment per
+//                                         issue, extended as each release ships, plus a release label when
+//                                         CLAUDE.md sets `Release labels`. Handles every release tag on
+//                                         <tag>'s commit. Never changes a state label or an issue's state.
+//                                         <tag> must match CLAUDE.md's `Release tags`
 //
 // <issue> is N, #N, owner/repo#N or an issue link. <pr> is owner/repo#N, N (this repo) or a link.
 // Options: --repo owner/repo (the tracker, and for sync-release the repo the tags live in;
@@ -25,6 +28,13 @@
 //   - A closed issue carries no state label.
 // Label names come from CLAUDE.md's `## Issue tracker` (`State labels`, `Hold label`), never
 // typed here beyond the documented defaults.
+//
+// sync-release follows the Work state contract's "Released comment", "Release labels" and
+// "Duplicates" (version 1.6): which tag a release is measured from, the single comment and its
+// markers, the release label, and when a duplicate comment may be deleted. Every release tag on
+// the triggering tag's commit is handled in one run, each measured on its own range. A comment is
+// read back after a write and merged if another run changed it; a rerun changes nothing that is
+// already there. It adds labels one at a time and never removes one.
 //
 // Exit 0 done (check: also when labels are out of step), 1 couldn't answer, 2 bad usage.
 // Node only, no dependencies; reads and writes GitHub through `gh` (GH_TOKEN works, as for gh).
@@ -63,6 +73,14 @@ export function readConfig(text) {
       if (STATES.includes(key)) labels[key] = m[2];
     }
   }
+  const typeLabels = { bug: "bug", enhancement: "enhancement" };
+  const typeMapping = line("Type labels");
+  if (typeMapping && !/^default\b/i.test(typeMapping)) {
+    for (const pair of typeMapping.split(/[,;]/)) {
+      const m = pair.match(/`?([\w-]+?)`?\s*(?:→|->)\s*`?([^`\s,;]+)`?/);
+      if (m && m[1] in typeLabels) typeLabels[m[1]] = m[2];
+    }
+  }
   let hold = line("Hold label");
   hold = hold ? hold.replace(/`/g, "").trim() : null;
   if (!hold || /^none\b/i.test(hold)) hold = null;
@@ -70,31 +88,56 @@ export function readConfig(text) {
   const rt = (line("Release tags") || "").match(/^`?([^`,]+?)`?\s*,\s*(after|before)\s+deploy\b/i);
   if (rt) releaseTags = { pattern: rt[1].trim(), when: rt[2].toLowerCase() };
   const releaseTagsNone = /^`?none\b/i.test(line("Release tags") || "");
-  return { repo: repoMatch ? repoMatch[1] : null, labels, hold, releaseTags, releaseTagsNone };
+  let releaseLabels = (line("Release labels") || "").replace(/`/g, "").trim();
+  if (!releaseLabels || /^none\b/i.test(releaseLabels)) releaseLabels = null;
+  return { repo: repoMatch ? repoMatch[1] : null, labels, typeLabels, hold, releaseTags, releaseTagsNone, releaseLabels };
 }
 
 // ---------- release tags ----------
 
-const VERSION_RE = "(\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)*)";
+const PACKAGE_CLASS = /^[A-Za-z0-9._-]+$/;
+const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
-// `v{version}` -> a regex; every other character is literal. Returns the version, or null.
-export function tagVersion(pattern, tag) {
-  const re = pattern.split("{version}").map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(VERSION_RE);
-  const m = tag.match(new RegExp(`^${re}$`));
-  return m ? m[1] : null;
+// Reads a tag with the `Release tags` pattern (`v{version}`, `{package}@{version}`): { pkg, version },
+// pkg "" for a tag with no package. null when it doesn't match, or when it splits into a package and
+// a version in more than one way.
+export function parseTag(pattern, tag) {
+  const parts = pattern.split(/(\{package\}|\{version\})/).filter((p) => p !== "");
+  const count = (x) => parts.filter((p) => p === x).length;
+  if (count("{version}") !== 1 || count("{package}") > 1) return null;
+  const found = new Map();
+  const walk = (i, pos, pkg, version) => {
+    if (i === parts.length) {
+      if (pos === tag.length) found.set(`${pkg}\0${version}`, { pkg, version });
+      return;
+    }
+    const part = parts[i];
+    if (part.startsWith("{")) {
+      const isPkg = part === "{package}";
+      for (let end = pos + 1; end <= tag.length; end++) {
+        const s = tag.slice(pos, end);
+        if ((isPkg ? PACKAGE_CLASS : SEMVER).test(s)) walk(i + 1, end, isPkg ? s : pkg, isPkg ? version : s);
+      }
+    } else if (tag.startsWith(part, pos)) walk(i + 1, pos + part.length, pkg, version);
+  };
+  walk(0, 0, "", null);
+  return found.size === 1 ? [...found.values()][0] : null;
 }
+
+const releaseName = (pkg, version) => (pkg ? `${pkg} ${version}` : version);
 
 // Compares two versions: numbers first, then a prerelease sorts below its release.
 export function compareVersions(a, b) {
   const split = (v) => {
-    const [core, ...pre] = v.split(/[-+]/);
-    return { nums: core.split(".").map(Number), pre: v.includes("-") ? pre[0] : "" };
+    const m = v.match(/^(\d+)\.(\d+)\.(\d+)(?:-(.*))?$/);
+    return m ? { nums: m.slice(1, 4).map(Number), pre: m[4] ?? null } : null;
   };
   const x = split(a), y = split(b);
+  if (!x || !y) return a < b ? -1 : a > b ? 1 : 0;
   for (let i = 0; i < 3; i++) if (x.nums[i] !== y.nums[i]) return x.nums[i] - y.nums[i];
   if (x.pre === y.pre) return 0;
-  if (!x.pre) return 1;
-  if (!y.pre) return -1;
+  if (x.pre === null) return 1;
+  if (y.pre === null) return -1;
   const xp = x.pre.split("."), yp = y.pre.split(".");
   for (let i = 0; i < Math.max(xp.length, yp.length); i++) {
     if (xp[i] === undefined) return -1;
@@ -108,23 +151,75 @@ export function compareVersions(a, b) {
   return 0;
 }
 
-// The highest tag matching the pattern on the same major version, strictly below `version`.
-// A final release skips prerelease tags, so issues fixed before an RC still get its comment.
-export function previousTag(pattern, tags, version) {
-  const major = version.split(".")[0];
-  const final = !version.includes("-");
-  let best = null;
-  for (const t of tags) {
-    const v = tagVersion(pattern, t);
-    if (!v || v.split(".")[0] !== major || compareVersions(v, version) >= 0) continue;
-    if (final && v.includes("-")) continue;
-    if (!best || compareVersions(v, best.v) > 0) best = { tag: t, v };
-  }
-  return best ? best.tag : null;
+// Orders release names: no package first, then package as case-sensitive text, then version.
+export function compareNames(a, b) {
+  const split = (n) => (n.includes(" ") ? [n.slice(0, n.indexOf(" ")), n.slice(n.indexOf(" ") + 1)] : ["", n]);
+  const [ap, av] = split(a), [bp, bv] = split(b);
+  if (ap !== bp) return ap < bp ? -1 : 1;
+  return compareVersions(av, bv);
 }
 
-export function releasedComment(when, version) {
-  return `${when === "before" ? "Releasing" : "Released"} in ${version}.\n\n<!-- released: ${version} -->`;
+// The release a release is measured from: `releases` is every release tag of the repo, as
+// { tag, pkg, version }. Stays inside the target's package. A final release takes the highest earlier
+// final; only when the package has none does it take the highest earlier tag of any kind. A prerelease
+// takes the highest earlier tag of any kind. "Earlier" is version order. Because a lower version is
+// never on a higher line, the highest earlier one is also the highest on the same line when there is
+// one, so "the same line first" needs no separate step. null when there is none.
+export function previousRelease(releases, target) {
+  const earlier = releases.filter((r) => r.pkg === target.pkg && compareVersions(r.version, target.version) < 0);
+  const highest = (list) => list.reduce((b, r) => (!b || compareVersions(r.version, b.version) > 0 ? r : b), null);
+  if (target.version.includes("-")) return highest(earlier);
+  return highest(earlier.filter((r) => !r.version.includes("-"))) || highest(earlier);
+}
+
+// ---------- the Released comment ----------
+
+const MARKER = /<!-- released: (.*?) -->/g;
+const markersOf = (body) => [...body.matchAll(MARKER)].map((m) => m[1]);
+
+function listNames(names) {
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+const releasedLine = (when, names) => `${when === "before" ? "Releasing" : "Released"} in ${listNames(names)}.`;
+const markerRun = (names) => names.map((n) => `<!-- released: ${n} -->`).join("");
+
+export function releasedComment(when, names) {
+  const sorted = [...names].sort(compareNames);
+  return `${releasedLine(when, sorted)}\n\n${markerRun(sorted)}`;
+}
+
+// Edits only the Released line and the markers; any other text stays.
+export function extendComment(body, when, names) {
+  const sorted = [...names].sort(compareNames);
+  let first = true;
+  let out = body.replace(MARKER, () => (first ? ((first = false), markerRun(sorted)) : ""));
+  const line = /^(Released|Releasing) in .*$/m;
+  out = line.test(out) ? out.replace(line, () => releasedLine(when, sorted)) : `${releasedLine(when, sorted)}\n\n${out}`;
+  return out;
+}
+
+// A comment the contract's "Duplicates" lets a release step delete: its whole body is the text the
+// contract writes for exactly its markers, in either word.
+export function isExactReleased(body) {
+  const names = [...new Set(markersOf(body))];
+  if (!names.length) return false;
+  const text = body.replace(/\r\n/g, "\n").replace(/\s+$/, "");
+  return ["after", "before"].some((w) => text === releasedComment(w, names));
+}
+
+// ---------- release labels ----------
+
+const TRACKING_PREFIXES = ["state/", "kind/", "flag/", "size/", "product/", "tag/"];
+
+// Why the `Release labels` pattern can't be used, or null.
+export function releaseLabelPatternProblem(pattern, cfg) {
+  if (!pattern.includes("{version}")) return "it has no {version}";
+  const fixed = pattern.slice(0, pattern.indexOf("{")).toLowerCase();
+  const prefixes = [...TRACKING_PREFIXES];
+  for (const l of Object.values(cfg.labels)) if (l.includes("/")) prefixes.push(l.slice(0, l.indexOf("/") + 1));
+  if (prefixes.some((p) => fixed.startsWith(p.toLowerCase()))) return "it would land in the state or tracking labels";
+  if (Object.values(cfg.typeLabels).some((t) => fixed === t.toLowerCase() || fixed === `${t.toLowerCase()}/`)) return "it would land in the type labels";
+  return null;
 }
 
 // ---------- the rule ----------
@@ -169,6 +264,24 @@ function gh(args, input) {
     fail(`gh ${args.slice(0, 2).join(" ")} failed: ${(e.stderr || e.message || "").toString().trim().split("\n")[0]}`);
   }
 }
+// Like gh, but returns null on failure instead of stopping (a comment another run deleted).
+function ghMaybe(args, input) {
+  try {
+    return execFileSync(GH, [...GH_PRE, ...args], { encoding: "utf8", input, stdio: ["pipe", "pipe", "pipe"] });
+  } catch {
+    return null;
+  }
+}
+// Reads with gh; only a 404 (Not Found) is an answer ("gone"), any other failure stops the run.
+function ghRead(args) {
+  try {
+    return { out: execFileSync(GH, [...GH_PRE, ...args], { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }) };
+  } catch (e) {
+    const err = (e.stderr || e.message || "").toString();
+    if (/\b404\b|Not Found/i.test(err)) return { gone: true };
+    fail(`gh ${args.slice(0, 2).join(" ")} failed: ${err.trim().split("\n")[0]}`);
+  }
+}
 function graphql(query, vars) {
   const args = ["api", "graphql", "-f", `query=${query}`];
   for (const [k, v] of Object.entries(vars)) args.push(typeof v === "number" ? "-F" : "-f", `${k}=${v}`);
@@ -199,9 +312,6 @@ function fetchIssue(repo, n) {
 
 const PR_Q = `query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){
  number state closingIssuesReferences(first:25){nodes{number repository{nameWithOwner}}}}}}`;
-
-const COMMENTS_Q = `query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){issue(number:$n){
- state comments(last:100){nodes{body}}}}}`;
 
 function parseRef(s, defaultRepo) {
   const url = s.match(/github\.com\/([^/]+\/[^/]+)\/(?:issues|pull)\/(\d+)/);
@@ -255,39 +365,159 @@ function releasePrs(repo, prev, tag) {
   return [...prs];
 }
 
+const jsonLines = (out) => out.split("\n").filter(Boolean).map((l) => JSON.parse(l));
+
+function readIssue(r, n) {
+  return JSON.parse(gh(["api", `repos/${r}/issues/${n}`, "--jq", "{state: .state, labels: [.labels[].name]}"]));
+}
+function readComments(r, n) {
+  return jsonLines(gh(["api", `repos/${r}/issues/${n}/comments?per_page=100`, "--paginate", "--jq", ".[] | {id: .id, body: .body}"]));
+}
+
+// Makes sure the one Released comment on an issue lists every release in `need` (names), following the
+// contract's "Released comment" and "Duplicates". Reads the comments back after each write and merges
+// what another run changed; deletes a duplicate only after folding it into the oldest. Returns a summary.
+function syncComment(r, n, need, when, dryRun) {
+  const did = [];
+  let wrote = false;
+  for (let round = 0; round < 4; round++) {
+    const comments = readComments(r, n);
+    const marked = comments.filter((c) => markersOf(c.body).length);
+    const found = new Set(marked.flatMap((c) => markersOf(c.body)));
+    // Every release this run handles is already on the issue: change nothing.
+    if (!wrote && need.every((x) => found.has(x))) return did;
+    const target = [...new Set([...found, ...need])];
+    if (!marked.length) {
+      const body = releasedComment(when, target);
+      if (dryRun) return [`would post to ${r}#${n}: ${body.split("\n")[0]}`];
+      gh(["issue", "comment", String(n), "-R", r, "--body-file", "-"], body);
+      did.push(`posted "${body.split("\n")[0]}"`);
+      wrote = true;
+      continue;
+    }
+    const oldest = marked[0];
+    const have = new Set(markersOf(oldest.body));
+    if (!target.every((x) => have.has(x))) {
+      const body = extendComment(oldest.body, when, target);
+      if (dryRun) return [`would edit its Released comment: ${body.split("\n")[0]}`];
+      gh(["api", "-X", "PATCH", `repos/${r}/issues/comments/${oldest.id}`, "--input", "-"], JSON.stringify({ body }));
+      did.push(`edited its Released comment: ${releasedLine(when, [...target].sort(compareNames))}`);
+      wrote = true;
+      continue;
+    }
+    // This run wrote, so fold-and-delete duplicates. The oldest is read again before each delete.
+    for (const c of marked.slice(1)) {
+      if (!isExactReleased(c.body)) continue;
+      const fresh = ghMaybe(["api", `repos/${r}/issues/comments/${oldest.id}`, "--jq", "{id: .id, body: .body}"]);
+      if (!fresh) continue;
+      const kept = new Set(markersOf(JSON.parse(fresh).body));
+      if (!markersOf(c.body).every((x) => kept.has(x))) continue;
+      if (ghMaybe(["api", "-X", "DELETE", `repos/${r}/issues/comments/${c.id}`]) !== null) did.push("deleted a duplicate comment");
+    }
+    return did;
+  }
+  did.push("comments kept changing under it; rerun to finish");
+  return did;
+}
+
+// Adds each release label the issue lacks, one at a time (adding a label the repo doesn't have yet
+// makes it). Names compare ignoring case. Never removes a label.
+function syncLabels(r, n, names, dryRun) {
+  const did = [];
+  const have = new Set(readIssue(r, n).labels.map((l) => l.toLowerCase()));
+  for (const name of names) {
+    if (have.has(name.toLowerCase())) continue;
+    if (dryRun) did.push(`would add label ${name}`);
+    else {
+      gh(["api", "-X", "POST", `repos/${r}/issues/${n}/labels`, "-f", `labels[]=${name}`]);
+      did.push(`added label ${name}`);
+    }
+  }
+  return did;
+}
+
 function syncRelease(cfg, repo, tag, dryRun) {
   const say = (m) => process.stdout.write(m + "\n");
   if (cfg.releaseTagsNone) return say("Release tags is none; nothing to do");
   if (!cfg.releaseTags) return say("No `Release tags` line in CLAUDE.md's `## Issue tracker`; nothing to do");
   const { pattern, when } = cfg.releaseTags;
-  const version = tagVersion(pattern, tag);
-  if (!version) return say(`Tag ${tag} doesn't match the Release tags pattern ${pattern}; nothing to do`);
+  if (!parseTag(pattern, tag)) return say(`Tag ${tag} doesn't match the Release tags pattern ${pattern}; nothing to do`);
   if (!repo) fail("no repo: pass --repo or add `## Issue tracker` to CLAUDE.md");
-  const tags = gh(["api", `repos/${repo}/tags?per_page=100`, "--paginate", "--jq", ".[].name"]).split("\n").filter(Boolean);
-  const prev = previousTag(pattern, tags, version);
-  if (!prev) return say(`No earlier release tag on the ${version.split(".")[0]}.x line; nothing to do`);
+  const all = gh(["api", `repos/${repo}/tags?per_page=100`, "--paginate", "--jq", '.[] | .name + "\t" + .commit.sha'])
+    .split("\n").filter(Boolean).map((l) => l.split("\t"));
+  const releases = all.map(([t, sha]) => ({ tag: t, sha, ...parseTag(pattern, t) })).filter((x) => x.version);
+  let trigger = releases.find((x) => x.tag === tag);
+  if (!trigger) {
+    say(`Tag ${tag} isn't in the repo's tag list yet; handling it alone`);
+    trigger = { tag, sha: null, ...parseTag(pattern, tag) };
+    releases.push(trigger);
+  }
+  const sha = trigger.sha;
+  // Every release tag on the triggering tag's commit, each measured on its own range.
+  const group = releases.filter((x) => x.tag === tag || (sha && x.sha === sha));
 
-  const issues = new Map();
-  for (const n of releasePrs(repo, prev, tag)) {
-    const p = graphql(PR_Q, { owner: repo.split("/")[0], name: repo.split("/")[1], n })?.repository?.pullRequest;
-    for (const i of p?.closingIssuesReferences.nodes ?? []) {
-      issues.set(`${i.repository.nameWithOwner}#${i.number}`, { repo: i.repository.nameWithOwner, n: i.number });
+  const prIssues = new Map();
+  const issuesOf = (pr) => {
+    if (!prIssues.has(pr)) {
+      const [owner, name] = repo.split("/");
+      const p = graphql(PR_Q, { owner, name, n: pr })?.repository?.pullRequest;
+      prIssues.set(pr, (p?.closingIssuesReferences.nodes ?? []).map((i) => ({ repo: i.repository.nameWithOwner, n: i.number })));
     }
-  }
-  say(`${tag}: ${issues.size} issue(s) fixed since ${prev}`);
-  const body = releasedComment(when, version);
-  const marker = `<!-- released: ${version} -->`;
-  for (const [ref, { repo: r, n }] of issues) {
-    const issue = graphql(COMMENTS_Q, { owner: r.split("/")[0], name: r.split("/")[1], n })?.repository?.issue;
-    if (!issue) say(`${ref}: not found, skipped`);
-    else if (issue.state === "OPEN") say(`${ref}: still open, skipped`);
-    else if (issue.comments.nodes.some((c) => c.body.includes(marker))) say(`${ref}: already told, skipped`);
-    else if (dryRun) say(`would post to ${ref}: ${body.split("\n")[0]}`);
-    else {
-      gh(["issue", "comment", String(n), "-R", r, "--body-file", "-"], body);
-      say(`${ref}: posted "${body.split("\n")[0]}"`);
+    return prIssues.get(pr);
+  };
+  const issues = new Map(); // ref -> { repo, n, names: Set of release names that fixed it }
+  const labelFor = new Map(); // release name -> label name, or null
+  const packages = [...new Set(releases.map((x) => x.pkg))];
+  for (const rel of group) {
+    rel.name = releaseName(rel.pkg, rel.version);
+    const prev = previousRelease(releases, rel);
+    if (!prev) {
+      say(`No earlier release tag before ${rel.tag}; nothing to do`);
+      continue;
     }
+    labelFor.set(rel.name, releaseLabel(cfg, rel, packages, say));
+    const found = new Set();
+    for (const pr of releasePrs(repo, prev.tag, rel.tag)) for (const i of issuesOf(pr)) found.add(`${i.repo}#${i.n}`);
+    for (const ref of found) {
+      const [r, n] = [ref.slice(0, ref.indexOf("#")), Number(ref.slice(ref.indexOf("#") + 1))];
+      if (!issues.has(ref)) issues.set(ref, { repo: r, n, names: new Set() });
+      issues.get(ref).names.add(rel.name);
+    }
+    say(`${rel.tag}: ${found.size} issue(s) fixed since ${prev.tag}`);
   }
+  for (const [ref, { repo: r, n, names }] of issues) {
+    const issue = ghRead(["api", `repos/${r}/issues/${n}`, "--jq", "{state: .state, labels: [.labels[].name]}"]);
+    if (issue.gone) {
+      say(`${ref}: not found, skipped`);
+      continue;
+    }
+    if (JSON.parse(issue.out).state !== "closed") {
+      say(`${ref}: still open, skipped`);
+      continue;
+    }
+    const did = [
+      ...syncComment(r, n, [...names], when, dryRun),
+      ...syncLabels(r, n, [...names].map((x) => labelFor.get(x)).filter(Boolean), dryRun),
+    ];
+    say(`${ref}: ${did.length ? did.join("; ") : "already told, skipped"}`);
+  }
+}
+
+// The release label for a release, or null with a line saying why none is written.
+function releaseLabel(cfg, rel, packages, say) {
+  if (!cfg.releaseLabels) return null;
+  const skip = (why) => (say(`Release labels: no release label written for ${rel.tag}: ${why}`), null);
+  const problem = releaseLabelPatternProblem(cfg.releaseLabels, cfg);
+  if (problem) return skip(`the pattern ${cfg.releaseLabels} is ignored, ${problem}`);
+  const hasPackage = cfg.releaseLabels.includes("{package}");
+  if (rel.pkg && !hasPackage) return skip("the tag has a package but the pattern has no {package}");
+  if (!rel.pkg && hasPackage) return skip("the pattern has {package} but the tag has none");
+  if (rel.pkg && packages.some((p) => p !== rel.pkg && p.toLowerCase() === rel.pkg.toLowerCase())) {
+    return skip(`another package has the same name ignoring case as ${rel.pkg}`);
+  }
+  const label = cfg.releaseLabels.split("{package}").join(rel.pkg).split("{version}").join(rel.version);
+  if (label.length > 50) return skip(`the label ${label} is over 50 characters`);
+  return label;
 }
 
 function board(cfg, repo, json) {

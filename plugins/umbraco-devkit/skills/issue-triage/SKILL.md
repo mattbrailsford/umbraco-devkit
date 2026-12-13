@@ -84,10 +84,11 @@ Append the answers to `CLAUDE.md`:
 - Needs-info timeout: 30 days
 - Hold label: none   <!-- or the label that keeps a merged PR back from shipping, e.g. flag/held -->
 - Release tags: none   <!-- or the tag pattern and when it's made, e.g. v{version}, after deploy -->
+- Release labels: none   <!-- optional; or the label pattern, e.g. release/{version} -->
 ```
 
 `Hold label` and `Release tags` aren't asked in the interview; `issue-labels` asks for them
-the first time a merged fix needs one.
+the first time a merged fix needs one. `Release labels` is optional and never asked.
 
 ## The dedup pre-pass (only when more than one issue is in scope)
 

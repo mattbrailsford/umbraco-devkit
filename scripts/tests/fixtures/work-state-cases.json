@@ -1,7 +1,7 @@
 {
   "contract": "Work state on GitHub",
-  "version": "1.4",
-  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it. 'work_items': the `## Work items` section of a project's CLAUDE.md, read into where each kind of work item lives. Each case: the repo the project lives in, the CLAUDE.md text, and the expected setting (a kind that isn't set is null; follow-ups default to chat, and whenFeatureCloses to leave). 'part_of': the references a PR body or issue body makes with `Part of` lines. Each case: the repo, a body, and the references in order as owner/name#N. 'form_sections': how an issue form's `### ` sections map by meaning to what a feature's brief needs. Each case: the section heading, optionally its body, and expect.field (problem, why_now, done_when, not_doing, or null when it has no match; expect.missing is true when the body is empty or a placeholder such as `_No response_`). 'released_comments': the comment an issue gets when a release ships its fix. Each case: the Release tags line, the tag, the comments already on the issue, and expect.comment (the text to post, or null when nothing is posted).",
+  "version": "1.6",
+  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it. 'work_items': the `## Work items` section of a project's CLAUDE.md, read into where each kind of work item lives. Each case: the repo the project lives in, the CLAUDE.md text, and the expected setting (a kind that isn't set is null; follow-ups default to chat, and whenFeatureCloses to leave). 'part_of': the references a PR body or issue body makes with `Part of` lines. Each case: the repo, a body, and the references in order as owner/name#N. 'form_sections': how an issue form's `### ` sections map by meaning to what a feature's brief needs. Each case: the section heading, optionally its body, and expect.field (problem, why_now, done_when, not_doing, or null when it has no match; expect.missing is true when the body is empty or a placeholder such as `_No response_`). 'released_comments': the one Released comment an issue has when releases ship its fix. Each case: the Release tags line, the tag, the comments already on the issue (oldest first), and expect.comment (a release's name is its version, or the package, a space and the version, as in 'Pkg.A 17.2.0'; the full text the comment has after the run, the whole body, one marker per release, or null when nothing is written). expect.edits is the position in comments of the comment that is edited to that text; without it, the text is posted as a new comment. 'from_lines': the things a pitch says it came from, on its `From` line. Each case: the repo the pitch lives in, its body, and the references in order as owner/name#N. 'release_labels': the release labels a release adds to a fixed issue. Each case: the Release tags line, the Release labels line (null when not set), the tag, other_packages (when set: other packages the repo has release tags for), the issue (its state and labels; comment_marker_versions are the release names already in its Released comment), and expect.labels_after (the labels the issue ends with; a release label is only ever added) expect.skipped (true for an open issue, which is skipped and listed) and expect.says (true when the tool says why it wrote nothing; left out means false). 'release_range': the previous release tag a release is measured from. Each case: the Release tags line, every tag in the repo (in no particular order; 'below' means version order, within the tag's package), the tag being released, and expect.previous (a tag, or null when there is no earlier release tag and the tool writes nothing; a final release skips prereleases). 'release_races': what several release steps at once leave on one issue, as the issue ends up after every run for the tags on the commit has finished, however the tool orders them. Each case: the Release tags line, the tag the run is for, same_commit_tags (the other release tags on the same commit), same_commit_tags_not_fixing (left out means none: the ones among them whose own range doesn't fix this issue; they add no marker), comments (the issue's comments when the run reads them, oldest first), comments_on_read_back (what the issue holds after this run's write, when another run's write landed too; null when nothing else changed; when set, expect.edits and expect.deleted point into it), and expect.comment and expect.edits (as in released_comments). In release_labels, issue.added_by_another_run are labels added after the tool read the issue, and same_commit_tags are the other release tags on the same commit, all of whose own range fixes the issue unless same_commit_tags_not_fixing says otherwise. 'release_duplicates': what a release step does when an issue has more than one comment with a marker. Each case: the Release tags line, the tag, comments (oldest first), authors (who wrote each; it never changes the result), and expect.comment and expect.edits (as in released_comments), and expect.deleted (the positions in comments, or in comments_on_read_back when that is set, a tool may delete, after the oldest has taken in every marker they hold; a tool may delete fewer, never others; left out means none).",
   "cases": [
     {
       "name": "no linked PR: no opinion",
@@ -1131,14 +1131,15 @@
       }
     },
     {
-      "name": "the marker for another version doesn't stop it",
+      "name": "a later version extends the comment instead of posting another",
       "release_tags": "v{version}, after deploy",
       "tag": "v18.2.0",
       "comments": [
         "Released in 18.1.0.\n\n<!-- released: 18.1.0 -->"
       ],
       "expect": {
-        "comment": "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+        "comment": "Released in 18.1.0 and 18.2.0.\n\n<!-- released: 18.1.0 --><!-- released: 18.2.0 -->",
+        "edits": 0
       }
     },
     {
@@ -1169,7 +1170,1718 @@
       "expect": {
         "comment": null
       }
+    },
+    {
+      "name": "a second version line extends the comment",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a third version is listed with commas and 'and'",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "four versions",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.1.0",
+      "comments": [
+        "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1, 19.0.0 and 19.1.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 --><!-- released: 19.1.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a backport tagged after a newer line goes in version order",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v17.3.1",
+      "comments": [
+        "Released in 19.0.0.\n\n<!-- released: 19.0.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 19.0.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a backport goes in the middle of the list",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 19.0.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a second run for a version whose marker is present changes nothing",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": null
+      }
+    },
+    {
+      "name": "a 1.4 comment with one version is extended",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "two 1.4 comments: the oldest is extended with every version; the newer one may then be deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "two 1.4 comments with every marker already there: nothing changes, nothing is cleaned up",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": null,
+        "deleted": []
+      }
+    },
+    {
+      "name": "before deploy extends with Releasing",
+      "release_tags": "v{version}, before deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Releasing in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Releasing in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "the word follows the setting now, not the old comment",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Releasing in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a hand-written comment is skipped; the one with the marker is extended",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 18.2.1.",
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 1
+      }
+    },
+    {
+      "name": "a prerelease comes before its release",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.0",
+      "comments": [
+        "Released in 18.2.0-rc.1.\n\n<!-- released: 18.2.0-rc.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 18.2.0-rc.1 and 18.2.0.\n\n<!-- released: 18.2.0-rc.1 --><!-- released: 18.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a prerelease tagged after its release still sorts first",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.0-rc.2",
+      "comments": [
+        "Released in 18.2.0.\n\n<!-- released: 18.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 18.2.0-rc.2 and 18.2.0.\n\n<!-- released: 18.2.0-rc.2 --><!-- released: 18.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "numbers sort as numbers, not text",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v17.10.0",
+      "comments": [
+        "Released in 17.9.0.\n\n<!-- released: 17.9.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.9.0 and 17.10.0.\n\n<!-- released: 17.9.0 --><!-- released: 17.10.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a version must match whole: 8.2.1 is not in an 18.2.1 marker",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v8.2.1",
+      "comments": [
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 8.2.1 and 18.2.1.\n\n<!-- released: 8.2.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a prerelease marker is not the release's marker",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 18.2.1-rc.1.\n\n<!-- released: 18.2.1-rc.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 18.2.1-rc.1 and 18.2.1.\n\n<!-- released: 18.2.1-rc.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "two 1.4 comments, the newer holding the lower version: the merged list is sorted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->",
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "a package tag posts its release name",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->"
+      }
+    },
+    {
+      "name": "another package, same version, extends the comment",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in Pkg.B 17.2.0.\n\n<!-- released: Pkg.B 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "the same package on another line is ordered by version",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in Pkg.A 18.0.0.\n\n<!-- released: Pkg.A 18.0.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.A 18.0.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.A 18.0.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "packages sort first, then versions within a package",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in Pkg.A 18.0.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 18.0.0 --><!-- released: Pkg.B 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0, Pkg.A 18.0.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.A 18.0.0 --><!-- released: Pkg.B 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a second run for a package release whose marker is present changes nothing",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": null
+      }
+    },
+    {
+      "name": "a package name must match whole: Pkg.AA is not Pkg.A",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in Pkg.AA 17.2.0.\n\n<!-- released: Pkg.AA 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.AA 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.AA 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "package names are case-sensitive and sort as text",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in Pkg.a 17.2.0.\n\n<!-- released: Pkg.a 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.a 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.a 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a package-less marker is not a package release's marker; it sorts first",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [
+        "Released in 17.2.0.\n\n<!-- released: 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.2.0 and Pkg.A 17.2.0.\n\n<!-- released: 17.2.0 --><!-- released: Pkg.A 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "before deploy with a package says Releasing",
+      "release_tags": "{package}@{version}, before deploy",
+      "tag": "Pkg.A@17.2.0",
+      "comments": [],
+      "expect": {
+        "comment": "Releasing in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->"
+      }
+    },
+    {
+      "name": "a package-less tag extends a comment holding a package marker; package-less first",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v17.2.0",
+      "comments": [
+        "Released in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.2.0 and Pkg.A 17.2.0.\n\n<!-- released: 17.2.0 --><!-- released: Pkg.A 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a tag that splits into package and version one way is read",
+      "release_tags": "{package}-{version}, after deploy",
+      "tag": "My-Pkg-1.0.0-rc.1",
+      "comments": [],
+      "expect": {
+        "comment": "Released in My-Pkg 1.0.0-rc.1.\n\n<!-- released: My-Pkg 1.0.0-rc.1 -->"
+      }
+    },
+    {
+      "name": "a tag that splits two ways does nothing",
+      "release_tags": "{package}-{version}, after deploy",
+      "tag": "Pkg-1.0.0-2.0.0",
+      "comments": [],
+      "expect": {
+        "comment": null
+      }
+    },
+    {
+      "name": "extra text in the comment stays when it is extended",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1.\n\nThanks all, this one was a long time coming!\n\n<!-- released: 17.3.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\nThanks all, this one was a long time coming!\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
     }
   ],
-  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/c7e0b2205a1ba865b7c1ac40a5503ad7a17ea86a"
+  "from_lines": [
+    {
+      "name": "idea and spike, short form in the same repo",
+      "repo": "acme/team",
+      "body": "### Problem\n\nEditors can't find old drafts.\n\nFrom #12, acme/team-spikes#34\n",
+      "expect": [
+        "acme/team#12",
+        "acme/team-spikes#34"
+      ]
+    },
+    {
+      "name": "idea and two spikes",
+      "repo": "acme/team",
+      "body": "From #12, acme/team-spikes#34, acme/team-spikes#40\n",
+      "expect": [
+        "acme/team#12",
+        "acme/team-spikes#34",
+        "acme/team-spikes#40"
+      ]
+    },
+    {
+      "name": "idea only",
+      "repo": "acme/team",
+      "body": "### Problem\n\nSlow search.\n\nFrom #12\n",
+      "expect": [
+        "acme/team#12"
+      ]
+    },
+    {
+      "name": "trailing spaces, any case, no space after the comma",
+      "repo": "acme/team",
+      "body": "from #12,acme/team-spikes#34  \n",
+      "expect": [
+        "acme/team#12",
+        "acme/team-spikes#34"
+      ]
+    },
+    {
+      "name": "other text on the line: not a reference",
+      "repo": "acme/team",
+      "body": "From acme/product#8. Size: medium.\n",
+      "expect": []
+    },
+    {
+      "name": "From inside a sentence: not a reference",
+      "repo": "acme/team",
+      "body": "Taken from #12 and reworded.\n",
+      "expect": []
+    },
+    {
+      "name": "no From line",
+      "repo": "acme/team",
+      "body": "### Problem\n\nSlow search.\n",
+      "expect": []
+    },
+    {
+      "name": "Part of is not From",
+      "repo": "acme/team",
+      "body": "Part of #12\n",
+      "expect": []
+    }
+  ],
+  "release_labels": [
+    {
+      "name": "the label is added to a closed issue",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/18.2.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "no Release labels line writes no label",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": null,
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "an open issue is skipped and listed",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "open",
+        "labels": [
+          "bug",
+          "state/in-progress"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "state/in-progress"
+        ],
+        "skipped": true
+      }
+    },
+    {
+      "name": "earlier release labels stay",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug",
+          "release/17.3.1",
+          "release/18.2.0"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/17.3.1",
+          "release/18.2.0",
+          "release/18.2.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "a second run for the same tag changes nothing",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug",
+          "release/18.2.1"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/18.2.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "another pattern is used as written",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "rel-{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": []
+      },
+      "expect": {
+        "labels_after": [
+          "rel-18.2.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "the version is the one in the tag, prerelease and all",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v19.0.0-rc.1",
+      "issue": {
+        "state": "closed",
+        "labels": []
+      },
+      "expect": {
+        "labels_after": [
+          "release/19.0.0-rc.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "before deploy still adds the label",
+      "release_tags": "v{version}, before deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": []
+      },
+      "expect": {
+        "labels_after": [
+          "release/18.2.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "no Release tags line does nothing",
+      "release_tags": null,
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "a tag off the pattern does nothing",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "nightly-42",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "the version is in the comment marker but the label is missing",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ],
+        "comment_marker_versions": [
+          "18.2.1"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/18.2.1"
+        ],
+        "skipped": false
+      }
+    },
+    {
+      "name": "a pattern without {version} writes nothing",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "released",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a package label uses the package and the version",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "Pkg.A@17.2.0",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/Pkg.A/17.2.0"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "two packages, one issue: each adds its own label",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "Pkg.B@17.2.0",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug",
+          "release/Pkg.A/17.2.0"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/Pkg.A/17.2.0",
+          "release/Pkg.B/17.2.0"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "a packaged tag and a pattern without {package} writes nothing and says so",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "Pkg.A@17.2.0",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a package-less tag and a pattern with {package} writes nothing and says so",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "v17.2.0",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a pattern in the tracking tool's labels is ignored",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "flag/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a pattern starting with a state label prefix is ignored",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "state/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a label name of exactly 50 characters is written",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP@17.2.0",
+      "issue": {
+        "state": "closed",
+        "labels": []
+      },
+      "expect": {
+        "labels_after": [
+          "release/PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP/17.2.0"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "a label name over 50 characters is not written, and the tool says so",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP@17.2.0",
+      "issue": {
+        "state": "closed",
+        "labels": []
+      },
+      "expect": {
+        "labels_after": [],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "packages that differ only in case get no label, and the tool says so",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "Pkg.A@17.2.0",
+      "other_packages": [
+        "Pkg.a"
+      ],
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a pattern that starts like a type label but isn't one is fine",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "bugfix-{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "bugfix-18.2.1"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "a pattern that is exactly a type label and a slash is ignored",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "bug/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a pattern that is exactly a type label is ignored",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "enhancement{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a pattern starting with another tracking tool prefix is ignored",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "kind/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a prefix that only looks like a state prefix is fine",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "statement-{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "statement-18.2.1"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "a type label deeper in the pattern is fine",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "bug/x/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "bug/x/18.2.1"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "the check ignores letter case",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "State/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug"
+        ],
+        "skipped": false,
+        "says": true
+      }
+    },
+    {
+      "name": "a label another run added meanwhile stays",
+      "release_tags": "v{version}, after deploy",
+      "release_labels": "release/{version}",
+      "tag": "v18.2.1",
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ],
+        "added_by_another_run": [
+          "release/19.0.0"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/18.2.1",
+          "release/19.0.0"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "a run for one tag also adds the labels of the other tags on its commit",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "Pkg.A@17.2.0",
+      "same_commit_tags": [
+        "Pkg.B@17.2.0"
+      ],
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/Pkg.A/17.2.0",
+          "release/Pkg.B/17.2.0"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    },
+    {
+      "name": "a same-commit tag that doesn't fix the issue adds no label",
+      "release_tags": "{package}@{version}, after deploy",
+      "release_labels": "release/{package}/{version}",
+      "tag": "Pkg.A@17.2.0",
+      "same_commit_tags": [
+        "Pkg.B@17.2.0"
+      ],
+      "same_commit_tags_not_fixing": [
+        "Pkg.B@17.2.0"
+      ],
+      "issue": {
+        "state": "closed",
+        "labels": [
+          "bug"
+        ]
+      },
+      "expect": {
+        "labels_after": [
+          "bug",
+          "release/Pkg.A/17.2.0"
+        ],
+        "skipped": false,
+        "says": false
+      }
+    }
+  ],
+  "release_range": [
+    {
+      "name": "the previous tag on the same line",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.3.0",
+        "v17.3.1",
+        "v18.2.0",
+        "v18.2.1"
+      ],
+      "tag": "v18.2.1",
+      "expect": {
+        "previous": "v18.2.0"
+      }
+    },
+    {
+      "name": "version order decides, not the order tags were made",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.3.1",
+        "v18.2.0",
+        "v17.3.2"
+      ],
+      "tag": "v17.3.2",
+      "expect": {
+        "previous": "v17.3.1"
+      }
+    },
+    {
+      "name": "the first release on a new line takes the highest earlier tag on any line",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.3.1",
+        "v18.2.1",
+        "v19.0.0"
+      ],
+      "tag": "v19.0.0",
+      "expect": {
+        "previous": "v18.2.1"
+      }
+    },
+    {
+      "name": "only earlier tags count, even when a newer line exists",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.3.1",
+        "v19.0.0",
+        "v18.0.0"
+      ],
+      "tag": "v18.0.0",
+      "expect": {
+        "previous": "v17.3.1"
+      }
+    },
+    {
+      "name": "a tag off the pattern is not a release tag",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "nightly-42",
+        "v18.2.0",
+        "v18.2.1",
+        "nightly-43"
+      ],
+      "tag": "v18.2.1",
+      "expect": {
+        "previous": "v18.2.0"
+      }
+    },
+    {
+      "name": "a final release skips prereleases",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v18.2.1",
+        "v19.0.0-rc.1",
+        "v19.0.0"
+      ],
+      "tag": "v19.0.0",
+      "expect": {
+        "previous": "v18.2.1"
+      }
+    },
+    {
+      "name": "the first prerelease on a new line takes the highest earlier tag on any line",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.3.1",
+        "v18.2.1",
+        "v19.0.0-rc.1"
+      ],
+      "tag": "v19.0.0-rc.1",
+      "expect": {
+        "previous": "v18.2.1"
+      }
+    },
+    {
+      "name": "numbers sort as numbers",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.9.0",
+        "v17.10.0",
+        "v17.2.0"
+      ],
+      "tag": "v17.10.0",
+      "expect": {
+        "previous": "v17.9.0"
+      }
+    },
+    {
+      "name": "no earlier release tag at all means nothing is written",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "nightly-42",
+        "v17.3.1"
+      ],
+      "tag": "v17.3.1",
+      "expect": {
+        "previous": null
+      }
+    },
+    {
+      "name": "a prerelease is measured from the previous prerelease",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v18.2.1",
+        "v19.0.0-rc.1",
+        "v19.0.0-rc.2"
+      ],
+      "tag": "v19.0.0-rc.2",
+      "expect": {
+        "previous": "v19.0.0-rc.1"
+      }
+    },
+    {
+      "name": "a final release skips prereleases on its own line too",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v18.2.0",
+        "v18.3.0-rc.1",
+        "v18.3.0"
+      ],
+      "tag": "v18.3.0",
+      "expect": {
+        "previous": "v18.2.0"
+      }
+    },
+    {
+      "name": "a prerelease after a final on its line is measured from that final",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v18.2.0",
+        "v18.3.0-rc.1"
+      ],
+      "tag": "v18.3.0-rc.1",
+      "expect": {
+        "previous": "v18.2.0"
+      }
+    },
+    {
+      "name": "the previous tag stays inside the package",
+      "release_tags": "{package}@{version}, after deploy",
+      "tags": [
+        "Pkg.A@17.0.0",
+        "Pkg.B@17.1.0",
+        "Pkg.A@17.2.0"
+      ],
+      "tag": "Pkg.A@17.2.0",
+      "expect": {
+        "previous": "Pkg.A@17.0.0"
+      }
+    },
+    {
+      "name": "another package's tags never count, so nothing earlier writes nothing",
+      "release_tags": "{package}@{version}, after deploy",
+      "tags": [
+        "Pkg.B@17.5.0",
+        "Pkg.A@17.2.0"
+      ],
+      "tag": "Pkg.A@17.2.0",
+      "expect": {
+        "previous": null
+      }
+    },
+    {
+      "name": "the first release on a new major takes the package's highest earlier tag",
+      "release_tags": "{package}@{version}, after deploy",
+      "tags": [
+        "Pkg.A@17.3.1",
+        "Pkg.B@18.1.0",
+        "Pkg.A@18.0.0"
+      ],
+      "tag": "Pkg.A@18.0.0",
+      "expect": {
+        "previous": "Pkg.A@17.3.1"
+      }
+    },
+    {
+      "name": "a final release skips the package's prereleases only",
+      "release_tags": "{package}@{version}, after deploy",
+      "tags": [
+        "Pkg.A@18.2.0",
+        "Pkg.A@19.0.0-rc.1",
+        "Pkg.B@19.0.0-rc.5",
+        "Pkg.A@19.0.0"
+      ],
+      "tag": "Pkg.A@19.0.0",
+      "expect": {
+        "previous": "Pkg.A@18.2.0"
+      }
+    },
+    {
+      "name": "package names are case-sensitive",
+      "release_tags": "{package}@{version}, after deploy",
+      "tags": [
+        "pkg.a@17.0.0",
+        "Pkg.A@17.2.0"
+      ],
+      "tag": "Pkg.A@17.2.0",
+      "expect": {
+        "previous": null
+      }
+    },
+    {
+      "name": "the first final after an rc falls back to the rc",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.0.0-rc.1",
+        "v17.0.0"
+      ],
+      "tag": "v17.0.0",
+      "expect": {
+        "previous": "v17.0.0-rc.1"
+      }
+    },
+    {
+      "name": "a final elsewhere beats a prerelease on the line",
+      "release_tags": "v{version}, after deploy",
+      "tags": [
+        "v17.3.1",
+        "v18.0.0-rc.1",
+        "v18.0.0"
+      ],
+      "tag": "v18.0.0",
+      "expect": {
+        "previous": "v17.3.1"
+      }
+    }
+  ],
+  "release_races": [
+    {
+      "name": "two packages tagged on one commit: one comment, written once",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "same_commit_tags": [
+        "Pkg.B@17.2.0"
+      ],
+      "comments": [],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->"
+      }
+    },
+    {
+      "name": "two versions tagged on one commit: one comment, written once",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v17.3.1",
+      "same_commit_tags": [
+        "v18.2.1"
+      ],
+      "comments": [],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->"
+      }
+    },
+    {
+      "name": "packages and versions on one commit are all listed in order",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.B@17.2.0",
+      "same_commit_tags": [
+        "Pkg.A@17.2.0",
+        "Pkg.A@18.0.0"
+      ],
+      "comments": [],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0, Pkg.A 18.0.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.A 18.0.0 --><!-- released: Pkg.B 17.2.0 -->"
+      }
+    },
+    {
+      "name": "a comment that already has one of them gets only the missing ones, in one edit",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "same_commit_tags": [
+        "Pkg.B@17.2.0"
+      ],
+      "comments": [
+        "Released in Pkg.B 17.2.0.\n\n<!-- released: Pkg.B 17.2.0 -->"
+      ],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a read-back that finds another run's marker merges it and writes again",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "same_commit_tags": [],
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "comments_on_read_back": [
+        "Released in 17.3.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 19.0.0 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a read-back that finds nothing new changes nothing more",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "same_commit_tags": [],
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->"
+      ],
+      "comments_on_read_back": [
+        "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a rerun with every marker present writes nothing",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "same_commit_tags": [
+        "Pkg.B@17.2.0"
+      ],
+      "comments": [
+        "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->"
+      ],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": null
+      }
+    },
+    {
+      "name": "a rerun for a tag whose marker is present still fills in a missed one",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.A@17.2.0",
+      "same_commit_tags": [
+        "Pkg.B@17.2.0"
+      ],
+      "comments": [
+        "Released in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->"
+      ],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->",
+        "edits": 0
+      }
+    },
+    {
+      "name": "a same-commit tag whose own range doesn't fix the issue adds nothing",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "same_commit_tags": [
+        "v17.3.1"
+      ],
+      "same_commit_tags_not_fixing": [
+        "v17.3.1"
+      ],
+      "comments": [],
+      "comments_on_read_back": null,
+      "expect": {
+        "comment": "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      }
+    },
+    {
+      "name": "two runs both post: the oldest comment is extended; the other may then be deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "same_commit_tags": [],
+      "comments": [],
+      "comments_on_read_back": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    }
+  ],
+  "release_duplicates": [
+    {
+      "name": "an exact duplicate by another author is folded into the oldest, then may be deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "person"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "deleted": [
+          1
+        ],
+        "edits": 0
+      }
+    },
+    {
+      "name": "two exact duplicates are both folded, then both may be deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot",
+        "person"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "deleted": [
+          1,
+          2
+        ],
+        "edits": 0
+      }
+    },
+    {
+      "name": "a marked comment with extra text is folded but never deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\nThanks all, this one was a long time coming!\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "someone else"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "deleted": [],
+        "edits": 0
+      }
+    },
+    {
+      "name": "a newer comment without a marker isn't seen and is never deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v18.2.1",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1."
+      ],
+      "authors": [
+        "bot",
+        "someone else"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->",
+        "deleted": [],
+        "edits": 0
+      }
+    },
+    {
+      "name": "the oldest marked comment is kept, whoever wrote it",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "someone else",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "deleted": [
+          1
+        ],
+        "edits": 0
+      }
+    },
+    {
+      "name": "a rerun after the clean-up changes nothing and cleans up nothing",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->"
+      ],
+      "authors": [
+        "bot"
+      ],
+      "expect": {
+        "comment": null,
+        "deleted": []
+      }
+    },
+    {
+      "name": "package releases: an exact duplicate is folded, then may be deleted",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.B@17.2.0",
+      "comments": [
+        "Released in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->",
+        "Released in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->",
+        "deleted": [
+          1
+        ],
+        "edits": 0
+      }
+    },
+    {
+      "name": "a Releasing duplicate is exact too",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Releasing in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Releasing in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "a multi-release duplicate is exact when its line matches its markers",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 17.3.1 and 18.2.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "a line that doesn't match its markers is not exact: folded, not deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1 and 17.3.1.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": []
+      }
+    },
+    {
+      "name": "prose on the Released line is not exact: folded, not deleted",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1, thanks all!\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": []
+      }
+    },
+    {
+      "name": "a package name inside a prose line is not exact: folded, not deleted",
+      "release_tags": "{package}@{version}, after deploy",
+      "tag": "Pkg.B@17.2.0",
+      "comments": [
+        "Released in Pkg.A 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 -->",
+        "Released in Pkg.A 17.2.0 (the big one).\n\n<!-- released: Pkg.A 17.2.0 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in Pkg.A 17.2.0 and Pkg.B 17.2.0.\n\n<!-- released: Pkg.A 17.2.0 --><!-- released: Pkg.B 17.2.0 -->",
+        "edits": 0,
+        "deleted": []
+      }
+    },
+    {
+      "name": "trailing whitespace and CRLF line breaks don't make a duplicate inexact",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\r\n\r\n<!-- released: 18.2.1 -->\r\n"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "the oldest comment's extra text stays when a duplicate is folded in",
+      "release_tags": "v{version}, after deploy",
+      "tag": "v19.0.0",
+      "comments": [
+        "Released in 17.3.1.\n\nThanks all!\n\n<!-- released: 17.3.1 -->",
+        "Released in 18.2.1.\n\n<!-- released: 18.2.1 -->"
+      ],
+      "authors": [
+        "bot",
+        "bot"
+      ],
+      "expect": {
+        "comment": "Released in 17.3.1, 18.2.1 and 19.0.0.\n\nThanks all!\n\n<!-- released: 17.3.1 --><!-- released: 18.2.1 --><!-- released: 19.0.0 -->",
+        "edits": 0,
+        "deleted": [
+          1
+        ]
+      }
+    }
+  ],
+  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/d8f83e81287c9aa990cab1e07a39d8e6cd5d6183"
 }
