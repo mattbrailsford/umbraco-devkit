@@ -162,7 +162,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   a yes.
   depends-on: T3, T20
 
-- [ ] **T23** - story: WI6. New user-invocable skill `pr-ready`, replacing `feature-close`'s
+- [x] **T23** - story: WI6. New user-invocable skill `pr-ready`, replacing `feature-close`'s
   close-in-the-open-PR path and `change-build`'s and `major-upgrade`'s Archive steps. Run
   once, after the user has tested, on the current branch's open PR (draft or ready), for any
   build route. In order: find the plan for the branch (a plan folder, a change file, an

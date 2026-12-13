@@ -112,3 +112,9 @@
   (Umbraco.AI had shipped plans still unarchived months later), and running a close twice,
   or `/change-build <slug>` as a close, made no sense. The source issue closes through
   `Closes #N` on merge. T17 now runs after T25, and its bump is major (9.0.0), not minor.
+- **13-12-2026** pr-ready merges only when asked (--merge or the user's words); never offered otherwise; one yes names the merge; waits for checks; no CLAUDE.md setting (user, 13-12-2026)
+- **13-12-2026** Build flows still fill the draft PR description at build end; hand-offs should say test locally (demo site or pr-demo) then run /pr-ready. Those hand-off edits (feature-build, change-build, major-upgrade, quick-fix) are left for T25 (user, 13-12-2026)
+- **13-12-2026** pr-ready keeps a still-current description: pr-describe ends bodies with a described-at marker; with no non-plan commits since it, pr-ready runs pr-describe --lines-only, else a full rewrite; decided before any edit (feature-build, task T23, agent)
+- **13-12-2026** Part of never replaces Closes and an existing Part of line stays, per SPEC R9/R10; the PR that merges last carries Closes, other version lines get Part of and --archived-by (feature-build, task T23, agent)
+- **13-12-2026** git-workflow has no merge-method or post-merge cleanup section; pr-ready points to pr-review's merge step and states the cleanup offer in one line. T25 may add the section (feature-build, task T23, agent)
+- **13-12-2026** plan-drop is named in pr-ready without backticks so check-skill-refs passes; T24/T25 should point it at the real skill (feature-build, task T23, agent)

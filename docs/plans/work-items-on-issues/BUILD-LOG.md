@@ -34,3 +34,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **Whole-feature review fix round 2**: 3bb53ac refactor: issue-resolve asks-once keeps the re-ask FAIL; link wording shortened; all checks pass
 - **Merge of origin/main and feat/archive-in-feature-pr**: 0e58a0f, 7ae218b; feature-close archives in the open PR and leaves the source issue open until the merge; reviewer PASS round 2; all check scripts pass; new evals written, not run (budget); main's T5 extension became T22
 - **T22** `b3bb70f` eval written, not run (budget); 2 review rounds PASS; check scripts, 293 script tests and checks/run.mjs green; eval-coverage up to date
+- **T23** `f640cc8` eval written, not run (budget); 7 pr-ready evals; reviewed in 3 rounds, PASS; check scripts pass (check-skill-refs flags only plan-drop until T24; 293 script tests ok)
