@@ -55,7 +55,6 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 - [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
-- [`feature-close`](#feature-close): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open`
 - [`feature-design`](#feature-design): `feature-design-probe-not-spike` `feature-design-spike-conflict`
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
@@ -65,14 +64,14 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
 - [`plan-drop`](#plan-drop): `plan-drop-committed-plan`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
-- [`pr-ready`](#pr-ready): `pr-ready-asks-first` `pr-ready-change-file` `pr-ready-closes-source` `pr-ready-keeps-current-description` `pr-ready-merges-after-checks` `pr-ready-quick-fix-no-plan` `pr-ready-unfinished-plan`
+- [`pr-ready`](#pr-ready): `pr-ready-asks-first` `pr-ready-change-file` `pr-ready-closes-source` `pr-ready-keeps-current-description` `pr-ready-merges-after-checks` `pr-ready-quick-fix-no-plan` `pr-ready-source-left-open` `pr-ready-two-version-lines` `pr-ready-unfinished-plan`
 - [`project-init`](#project-init): `project-init-work-items-kept`
 - [`quick-fix`](#quick-fix): `quick-fix-files-followups`
 - [`spike-build`](#spike-build): `spike-build-end` `spike-build-start`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-design-spike-conflict` `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of` `pr-ready-closes-source` `pr-ready-keeps-current-description`
+- [`work-items`](#work-items): `feature-design-spike-conflict` `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of` `pr-ready-closes-source` `pr-ready-keeps-current-description` `pr-ready-source-left-open` `pr-ready-two-version-lines`
 
 ## Summary
 
@@ -87,7 +86,6 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
 | [`feature-build`](#feature-build) | workflow | Broke a rule | – | 16 | 0 | – | – |
-| [`feature-close`](#feature-close) | workflow | Not run | – | 6 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 15 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 4 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -105,7 +103,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`plan-drop`](#plan-drop) | workflow | Not run | – | 1 | 0 | – | – |
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 8 | 0 | – | – |
-| [`pr-ready`](#pr-ready) | workflow | Not run | – | 7 | 0 | – | – |
+| [`pr-ready`](#pr-ready) | workflow | Not run | – | 9 | 0 | – | – |
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -126,7 +124,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Not run | – | 13 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Not run | – | 11 | 0 | – | – |
 
 ## How to read this
 
@@ -274,17 +272,6 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-task-done-one-call` | 67 | 2026-11-30 |
 | `feature-build-uses-existing-worktree` | 100 | 2026-11-30 |
 | `feature-build-wrong-worktree` | 100 | 2026-11-30 |
-
-### `feature-close`
-
-| Eval | Score | Recorded |
-|---|---|---|
-| `feature-close-archived-source-closes` | – | – |
-| `feature-close-open-pr` | 100 | 2026-12-12 |
-| `feature-close-open-pr-source-stays-open` | – | – |
-| `feature-close-source-closes-on-yes` | – | – |
-| `feature-close-source-left-open` | – | – |
-| `feature-close-unfinished-plan` | 100 | 2026-12-12 |
 
 ### `feature-design`
 
@@ -493,6 +480,8 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | `pr-ready-keeps-current-description` | – | – |
 | `pr-ready-merges-after-checks` | – | – |
 | `pr-ready-quick-fix-no-plan` | – | – |
+| `pr-ready-source-left-open` | – | – |
+| `pr-ready-two-version-lines` | – | – |
 | `pr-ready-unfinished-plan` | – | – |
 
 ### `pr-review`
@@ -813,10 +802,6 @@ Stays quiet on: `security-skip-generic-aspnet`
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `feature-close-archived-source-closes` | – | – |
-| `feature-close-open-pr-source-stays-open` | – | – |
-| `feature-close-source-closes-on-yes` | – | – |
-| `feature-close-source-left-open` | – | – |
 | `feature-design-spike-conflict` | – | – |
 | `feature-explore-from-pitch-issue` | – | – |
 | `feature-explore-pitch-from-spikes` | – | – |
@@ -825,4 +810,6 @@ Stays quiet on: `security-skip-generic-aspnet`
 | `pr-describe-part-of` | – | – |
 | `pr-ready-closes-source` | – | – |
 | `pr-ready-keeps-current-description` | – | – |
+| `pr-ready-source-left-open` | – | – |
+| `pr-ready-two-version-lines` | – | – |
 | `work-items-file-followups` | 100 | 2026-12-11 |

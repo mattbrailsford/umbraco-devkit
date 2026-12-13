@@ -74,7 +74,8 @@ lives, and to name a new skill. `README.md` lists every skill; this table lists 
 | Spikes | `spike-<action>` | A team's spike, from its first branch to its outcome | `spike-build` |
 | Issues | `issue-<action>` | Tracker issues, from new to fixed | `issue-triage`, `issue-resolve` |
 | Changes | `change-<action>` | One change that isn't a feature, planned or ported | `change-build`, `change-backport` |
-| Pull requests | `pr-<action>` | Describing and reviewing PRs | `pr-describe`, `pr-review` |
+| Pull requests | `pr-<action>` | Describing, reviewing and finishing PRs | `pr-describe`, `pr-review`, `pr-ready` |
+| Plans | `plan-<action>` | A plan that ends without a PR to finish | `plan-drop` |
 | GitHub | `github-<action>` | The package's GitHub repo | `github-init` |
 | Older jobs | kept as they are | Jobs named before the subject-first rule | `quick-fix`, `investigate-bug`, `major-upgrade`, `umbraco-marketplace` |
 | Umbraco knowledge | `umbraco-<topic>` | How Umbraco does something | `umbraco-performance`, `umbraco-docs` |
@@ -228,7 +229,8 @@ refer to the consumer project, not this repo.
 
 `project-init` → `feature-explore` → `feature-design` → `feature-plan` → `feature-build`
 each own files in a per-feature folder (default `docs/plans/<feature-slug>/`) in the
-consumer project. `feature-close` archives the folder once the work is over. Rules to
+consumer project. `pr-ready` archives the folder in the feature's open PR once it's tested, and `plan-drop` archives
+a dropped one. Rules to
 preserve when editing these skills:
 
 - **Re-entrant.** Re-running a phase refines its file; it never restarts it.
@@ -240,26 +242,28 @@ preserve when editing these skills:
   - `feature-plan`: `STORIES.md`, `PLAN.md`.
   - `feature-build`: `BUILD-LOG.md`, `screenshots/`.
   - `pr-describe`: `PR-DESCRIPTION.md`, only when a plan folder exists.
-  - `feature-close`: moving a closed folder to `docs/archive/plans/<feature-slug>/`, in the
-    feature's open PR once it's tested (or after a merge, or when the plan is dropped), and its
-    source idea to `docs/archive/ideas/`
-    once nothing in it is left.
+  - `pr-ready`: moving a finished folder to `docs/archive/plans/<feature-slug>/` in a commit on
+    the feature's open PR, once it's tested (a description commit and follow-up links can
+    come after it), and its source idea to `docs/archive/ideas/` once nothing in it is left.
+  - `plan-drop`: the same move for a plan that was dropped or replaced, on a short-lived
+    branch with its own PR (or locally, if it was never committed).
 
   Ideas (`docs/ideas/`, consumer-defined) have no owner skill and no shape. `feature-explore`
   reads one as input; no skill ever edits an idea file.
 
   Outside the plan folders, `major-upgrade` owns `docs/upgrades/v<major>.md`, one file per
   CMS major upgrade, and its screenshots in `docs/upgrades/v<major>-screens/`, ticking its
-  own checklist and archiving both to `docs/archive/upgrades/` once shipped. `change-build`
-  owns `docs/changes/<slug>.md` and `docs/changes/<slug>-screens/` the same way, archiving
-  to `docs/archive/changes/`.
+  own checklist. `change-build` owns `docs/changes/<slug>.md` and
+  `docs/changes/<slug>-screens/` the same way. The move to `docs/archive/upgrades/` and
+  `docs/archive/changes/` belongs to `pr-ready` (step 4, in the PR) and `plan-drop` (when
+  there is no PR), not to those two skills.
 - **The only four cross-owner writes:**
   1. Every phase may append to `DECISION-LOG.md`.
   2. Every phase updates its own single row in `README.md` when it finishes, never
      another phase's row. `feature-build` has no row: `BUILD-LOG.md` is linked from the
      footer, next to `DECISION-LOG.md`.
   3. `feature-build` ticks `PLAN.md` checkboxes (`- [ ]` → `- [x]`), never editing task text.
-  4. `feature-close` adds one `> **Status:**` line to the top of `README.md`.
+  4. `pr-ready` and `plan-drop` add one `> **Status:**` line to the top of `README.md`.
 - **Links that survive a move.** Code never links to repo files or memory; a comment says
   its reason itself. `CLAUDE.md` files and memory never link into plans or the archive; they
   link to each other. Plans and ideas refer to each other by name (the folder or file name),
@@ -268,8 +272,8 @@ preserve when editing these skills:
   inventing the content.
 - **Git boundary.** `feature-explore`/`feature-design`/`feature-plan` never touch git.
   `feature-build` asks, then commits the plan folder to trunk and cuts the feature
-  branch/worktree. `feature-close` commits the move to the feature's open PR; with no
-  open PR, it uses a short-lived branch and opens a PR for the move.
+  branch/worktree. `pr-ready` commits the move to the feature's open PR and pushes it;
+  `plan-drop`, with no PR to finish, uses a short-lived branch and opens a PR for the move.
 
 ## Where devkit working data lives
 

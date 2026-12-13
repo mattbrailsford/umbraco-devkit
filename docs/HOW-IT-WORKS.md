@@ -45,7 +45,7 @@ Every other skill you run works around those flows and never builds a feature or
   issue still open, and drafts for likely duplicates.
   `work-items` tells the skills where ideas, pitches, follow-ups and spikes live, from the
   `## Work items` section of `CLAUDE.md`, read by a script. `change-build`, `feature-build`,
-  `major-upgrade`, `quick-fix`, `issue-resolve` and `feature-close` hand it their follow-ups
+  `major-upgrade`, `quick-fix`, `issue-resolve` and `pr-ready` hand it their follow-ups
   at the end, and it files them as issues in one yes. It adds a `Part of` line to a PR
   whose feature started from a pitch or idea issue; `feature-explore` can start from that
   issue instead of an idea file.
@@ -68,8 +68,6 @@ Every other skill you run works around those flows and never builds a feature or
   each touches, and hands chosen bumps to `quick-fix`.
 - **Finishes the PR.** `pr-ready` runs once you've tested a build, on any route: it archives the plan, change file or upgrade file in the open PR, sets `Closes` or `Part of` for the source issue, has `pr-describe` write the final description, and marks the PR ready. Ask it to merge (`--merge`, or "mark it ready and merge it") and the same yes also merges the PR once its checks pass; it never offers otherwise.
 - **Drops a plan.** `plan-drop` archives a plan, change file or upgrade file you've dropped or replaced, when there is no PR to finish. It asks why, records it, and opens a small PR for the move (or moves it locally if it was never committed). The source issue stays open unless you say otherwise.
-- **Tidies up after.** `feature-close` moves a closed plan out of the plans folder,
-  in the feature's own PR once you've tested it, or when the plan is dropped.
 - **Sets up and ships.** `project-init` prepares a project, `github-init` its first public
   repo, and `umbraco-marketplace` its Marketplace listing.
 - **Learns from a session.** `skill-report` turns a mistake a skill should have caught into
@@ -88,7 +86,7 @@ monorepo package), say so once in your project's `CLAUDE.md` and every step foll
 
 | File | Owned by |
 |---|---|
-| `README.md` | `feature-explore` creates it; every step before `feature-build` updates its own line; `feature-close` adds a status line |
+| `README.md` | `feature-explore` creates it; every step before `feature-build` updates its own line; `pr-ready` and `plan-drop` add a status line |
 | `BRIEF.md` | `feature-explore` |
 | `ARCHITECTURE.md`, `SPEC.md`, `mockups/`, `diagrams/` | `feature-design` |
 | `STORIES.md`, `PLAN.md` | `feature-plan` (`feature-build` only ticks `PLAN.md`'s task checkboxes) |
@@ -111,7 +109,7 @@ start fresh.
 Review comments left in `markdown-preview` follow the same ownership. A comment on a file the
 running step doesn't own is left for the step that does, and that step picks it up as input
 the next time it runs. Comments are kept in the worktree's `.umbraco-devkit/` folder, which git ignores, never in the plan.
-Before a step builds on a plan, or `feature-close` archives one, it checks for unresolved
+Before a step builds on a plan, or `pr-ready` or `plan-drop` archives one, it checks for unresolved
 comments: one left for an earlier step sends you back to that step, and ones waiting on you
 are raised in a single question.
 
@@ -131,21 +129,24 @@ way: a plan's folder name is its name, and other plans refer to it by that.
 
 ### When a plan closes
 
-Once you've tested a feature, run `feature-close` while its PR is still open. It archives the
+Once you've tested a feature, run `pr-ready` while its PR is still open. It archives the
 plan as the PR's last commit, so there's no second PR to review, and trunk only gets the move if
-the feature merges. It can mark a draft ready too, or you can click that on GitHub. If the PR
-has already merged, or the plan was dropped or replaced, it opens a small PR for the move
-instead. If review then shows the design has to change, the archive commit is undone and the
-plan is live again. A source issue the project closes with its feature stays open until the
-merge; run `feature-close` again then, and it closes the issue.
+the feature merges. It sets `Closes` or `Part of` for the source issue, has `pr-describe`
+write the final description, and marks a draft ready (add `--merge` to merge it too). GitHub
+closes the issue when the PR merges, so nothing runs after the merge. If review then shows the
+design has to change, the archive commit is undone and the plan is live again.
 
-`feature-close` moves the folder to `docs/archive/plans/<feature-slug>/`. `major-upgrade` does the same for its upgrade
-file, into `docs/archive/upgrades/`, and `change-build` for its change file, into
-`docs/archive/changes/`. This keeps the plans folder to live work, so an active
+If the plan is dropped or replaced and no PR is left to finish, run `plan-drop`. It asks why,
+records it, and opens a small PR for the move (or moves it locally if it was never
+committed). The source issue stays open unless you say otherwise.
+
+Both move the folder to `docs/archive/plans/<feature-slug>/`. `change-build` and `major-upgrade`
+files move the same way, through `pr-ready`: a change file into `docs/archive/changes/`, an
+upgrade file into `docs/archive/upgrades/`. This keeps the plans folder to live work, so an active
 plan is easy to find, and Claude doesn't mistake an old design for the current one.
 
-Before the move, it adds one status line to the folder's `README.md` (shipped, abandoned, or
-superseded), and copies any decision that outlives the feature into project memory or a
+Before the move, they add one status line to the folder's `README.md` (shipped, dropped, or
+replaced), and copy any decision that outlives the feature into project memory or a
 nested `CLAUDE.md`. If the plan started from an idea and nothing in it is left to do, the idea
 moves to `docs/archive/ideas/` too. Code never links to repo files or memory: a comment gives its reason
 itself. `CLAUDE.md` files and memory link to each other, never into a plan or the archive. So

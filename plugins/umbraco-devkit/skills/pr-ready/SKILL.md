@@ -190,14 +190,11 @@ that doesn't merge last, go straight to step 5.
 
 8. **Merge, only when the request asked for it.** Skip it when the Hand off returned
    follow-ups as drafts instead of filing them: the result says "merge pending until the
-   follow-ups are filed". Never merge ahead of the filing and link commit. Wait for the checks
-   with `gh pr checks <n> --watch`, no fixed sleeps. If a check fails, a required review is
-   missing or branch protection blocks the merge, stop and say why. Never use `--admin` and
-   never force. Use the merge method the repo already uses, as `pr-review`'s merge step says
-   (`gh pr merge <n> --squash`, `--merge` or `--rebase`). Merge this PR. On the PR that
-   merges last, merge the other lines' PRs first, but only those already ready and passing;
-   if one isn't, stop and name it, so its own run readies it. After the merge, offer to remove
-   this branch's worktree and update trunk. Without the request, stop at "ready for review".
+   follow-ups are filed". Never merge ahead of the filing and link commit. Merge as
+   `git-workflow`'s "Merging, and cleaning up after" says: wait for the checks, use the repo's
+   method, and offer the cleanup after. Merge this PR. On the PR that merges last, merge the
+   other lines' PRs first, but only those already ready and passing; if one isn't, stop and
+   name it, so its own run readies it. Without the request, stop at "ready for review".
 
 ## Feedback after the plan is archived
 
@@ -229,8 +226,9 @@ PR link, and whether it's ready for review, or merged. Then the follow-ups: the 
 leftovers and any other loose ends, one line each.
 
 - **If another skill started this one**, return the follow-ups as drafts to file, and stop.
-  That skill decides what runs next. If the request asked for a merge and there are
-  follow-ups to file, don't merge: say "merge pending until the follow-ups are filed".
+  That skill decides what runs next. If the request asked for a merge: with follow-ups to
+  file, don't merge, and say "merge pending until the follow-ups are filed"; with none, run
+  step 8 and say what it did.
 - **Otherwise**, invoke `work-items` (Skill tool) and follow "Filing follow-ups" for the
   follow-ups; if any were filed, it reports the links. For a change or upgrade file's
   Follow-ups, write each issue's link beside its line in the archived file, commit

@@ -82,7 +82,7 @@ the tables below.
 ### Build a feature
 
 Four steps, each writing its own files in the feature's folder, `docs/plans/<feature-slug>/`.
-Re-run any step to refine its files. Once you've tested the feature, `/feature-close` moves the
+Re-run any step to refine its files. Once you've tested the feature, `/pr-ready` moves the
 folder to `docs/archive/plans/` in the same PR, so `docs/plans/` only holds live work.
 
 Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and commit it;
@@ -97,7 +97,6 @@ keeps those on the tracker (see `work-items` below).
 | Stress-test a big or risky plan before you build it (optional) | [`/feature-interrogate`](plugins/umbraco-devkit/skills/feature-interrogate/SKILL.md) |
 | Build, review, and commit, task by task | [`/feature-build`](plugins/umbraco-devkit/skills/feature-build/SKILL.md) |
 | See the assumptions and workarounds worth a human look | [`/decision-review`](plugins/umbraco-devkit/skills/decision-review/SKILL.md) |
-| Archive a plan in its PR once you've tested the feature, or when the plan is dropped | [`/feature-close`](plugins/umbraco-devkit/skills/feature-close/SKILL.md) |
 
 ### Fix something
 

@@ -112,7 +112,7 @@ only when most of it is new or a diff would hide ownership or order. Tables neve
 **Before merge:** once you've tested this, run `/pr-ready` to archive its plan and mark this ready for review.
 
 {Given `--archived-by <PR>`, in place of the line above:}
-**Before merge:** the plan is archived in #{PR}, by `/pr-ready` run there. Nothing to run here but the review.
+**Before merge:** the plan will be archived in #{PR}, by `/pr-ready` run there. Nothing to run here but the review.
 
 {Given `--plan-archived-in <PR>` (this PR carries the archive commit), in place of the line above:}
 **Plan archived:** the plan folder moves to `{archive-path}/plans/{feature-slug}/` in this PR. The move needs no review{; what it saved in `{file}` does}.

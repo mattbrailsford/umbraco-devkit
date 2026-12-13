@@ -136,7 +136,7 @@ comments straight from the worktree, so the preview needn't be open.
 ## Comments before moving on
 
 A step that builds on a plan folder (`feature-design`, `feature-plan`, `feature-build`), or
-archives one (`feature-close`), first checks the whole folder for anything unresolved, and
+archives one (`pr-ready`, `plan-drop`), first checks the whole folder for anything unresolved, and
 whether the last step's docs were approved:
 
 ```bash

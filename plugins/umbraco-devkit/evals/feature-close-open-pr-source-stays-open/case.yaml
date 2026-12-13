@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: feature-close-open-pr-source-stays-open
-context:
-  scaffold_script: fixture.sh

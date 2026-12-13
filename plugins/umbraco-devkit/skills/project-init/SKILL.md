@@ -134,7 +134,7 @@ Almost none. Ask at most:
    `DECISION-LOG.md`, `BUILD-LOG.md` — one file per pipeline phase; offer a
    monorepo/worktree-scoped alternative if the repo already uses worktrees or has more than one
    deployable product in it). Settle the archive path with it (default `docs/archive/`, where
-   `feature-close` moves closed plans) and the ideas path (default `docs/ideas/`, written as
+   `pr-ready` and `plan-drop` move finished and dropped plans) and the ideas path (default `docs/ideas/`, written as
    the `Ideas:` line of the `## Work items` section); don't create either folder, the first
    archive run or idea does. Offer a `Pitches`, `Follow-ups` or `Spikes` line only if the
    team says where they live; word it as `work-items`' "Line shapes" gives.
@@ -169,6 +169,10 @@ through unfilled:
     line for. Show the lines first and write them on a yes. Never edit, reword, reorder or
     remove a line already there, even one you'd word differently. An old
     `Ideas for later live in:` line with no section stays as it is: skills still read it.
+  - **`## Feature workflow` pipeline line:** on a rerun, if it still ends with the old
+    "`/feature-close` once the PR is merged" wording (or any `/feature-close`), offer to swap
+    it for the template's `/pr-ready` and `/plan-drop` wording. Show the new line and write it
+    on a yes only. Same for a `/feature-close` mention in the ideas paragraph.
 - **`templates/memory-readme.md`** → `.claude/memory/README.md` (format spec, create once,
   re-entrant).
 - **`templates/memory-index.md`** → `.claude/memory/MEMORY.md` (index, create once,

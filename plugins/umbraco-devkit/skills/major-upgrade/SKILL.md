@@ -40,7 +40,10 @@ what changed since the release the file records. Skip to "Refresh" below. If the
 exist and the project already targets that major, say so and stop, unless the run is for
 another product's new major (below). If the file targets the
 major's final release and its PR is merged, or is open with every task ticked, its CI green
-and no newer CMS release to move to, the upgrade is done: skip to "Archive" instead.
+and no newer CMS release to move to, the upgrade is done. With the PR open, tell the user to run
+`/pr-ready <PR number>` instead. With the PR already merged and the file never archived, no
+skill archives it now (`pr-ready` and `plan-drop` stop on a merged PR): say so, and that the
+user moves it to `<archive-path>/upgrades/` by hand in a small PR.
 
 **Another Umbraco product's new major.** When a product the package uses (Deploy, Forms,
 Commerce) ships its release for the major, the target is still the CMS major. If the upgrade
@@ -564,25 +567,9 @@ a green build and unit tests aren't Finish.
 9. **Watch the PR's first CI run** to the end. It's the first restore and build from a clean
    machine, so an SDK, feed or lock file change shows here first. A failure becomes a task,
    built and reviewed as above. Hand back only once CI passes. If the target is the major's
-   final release, tell the user to run `/major-upgrade <major>` once they've tested it, to
-   archive the upgrade file in the same PR.
-
-## Archive
-
-Once the upgrade is done (built, tested, and targeting the final release), move the upgrade
-file out of `docs/upgrades/` so that folder holds only live upgrades. Do it on the PR's branch
-while the PR is open, or in a PR of its own if it has already merged. An upgrade to a beta or
-RC stays live: the next refresh needs the file. Follow `feature-close`'s Preflight from step
-2, then its "Close each plan" steps, with the upgrade file in place of a plan folder:
-
-- The status line goes at the top of the upgrade file itself, under its title.
-- Step 2 reads the file's "Decisions" section.
-- Open "Follow-ups": a Follow-ups line with no issue link is still open. File them through
-  `work-items`' Filing follow-ups (or list them when it files nothing), write the links into
-  the file, and commit them with the archive move.
-- Picked backports not ported yet: list them for the user, with their commits.
-- The file moves to `<archive-path>/upgrades/v<major>.md`, and its screenshots folder with
-  it.
+   final release, tell the user to test it locally (the demo site, or `pr-demo`), then run
+   `/pr-ready <PR number>` once they're happy: it archives the upgrade file in the same PR and
+   marks it ready.
 
 ## Rules
 
@@ -611,7 +598,7 @@ the ones picked. Then the PR link and its CI result.
   per change and target line. Now, without waiting for the merge, invoke `work-items` (Skill
   tool), follow "Filing follow-ups" for the Follow-ups, and if any were filed, write each issue's link beside its line in the
   upgrade file's Follow-ups, commit that and push it to the open PR (`git-workflow`), so it
-  merges with the upgrade and Archive can tell what is filed.
+  merges with the upgrade and `pr-ready` can tell what is filed.
 
 When the docs live outside this repo, the upgrade file's "Docs" section is their hand-off:
 show it, and say which docs copy was searched. If `CLAUDE.local.md` names a skill or command

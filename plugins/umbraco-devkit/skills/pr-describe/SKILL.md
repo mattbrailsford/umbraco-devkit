@@ -50,7 +50,8 @@ change. Skip the workflow below, including `decision-review` and the diff.
    - the issue line, as "Closes line" below says: `Closes <ref>` for `--closes <ref>`, or
      `Part of <ref>`, kept or added as "Part of line" says;
    - the `**Before merge:**` line, swapped for the `**Plan archived:**` line when the plan is
-     archived, or left out when the file stays live (see "Before merge line").
+     archived, kept but naming the archiving PR for `--archived-by <PR>`, or left out when the
+     file stays live (see "Before merge line").
    Keep the marker as it is. Links pinned to a commit still work after a move.
 3. Save and publish as step 5 does. Report back as step 6 does.
 

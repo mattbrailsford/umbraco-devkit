@@ -151,6 +151,7 @@ places with the same bug from step 7, one line each.
 
 - **If another skill started this one**, return those, as drafts to file, and the drafted
   tracker issue or comment, if there is one, and stop. That skill decides what runs next.
-- **Otherwise**, show the drafted tracker issue or comment and create it only on the user's
+- **Otherwise**, once the fix is in a PR, tell the user to test it locally (the demo site, or
+  `pr-demo`), then run `/pr-ready <PR number>` once they're happy. Show the drafted tracker issue or comment and create it only on the user's
   yes. Then invoke `work-items` (Skill tool), follow "Filing follow-ups" for the places step 7
   found with the same bug, and if any were filed, `work-items` reports the links.
