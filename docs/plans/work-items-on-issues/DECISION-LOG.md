@@ -118,3 +118,6 @@
 - **13-12-2026** Part of never replaces Closes and an existing Part of line stays, per SPEC R9/R10; the PR that merges last carries Closes, other version lines get Part of and --archived-by (feature-build, task T23, agent)
 - **13-12-2026** git-workflow has no merge-method or post-merge cleanup section; pr-ready points to pr-review's merge step and states the cleanup offer in one line. T25 may add the section (feature-build, task T23, agent)
 - **13-12-2026** plan-drop is named in pr-ready without backticks so check-skill-refs passes; T24/T25 should point it at the real skill (feature-build, task T23, agent)
+- **13-12-2026** A dropped beta or RC upgrade file is archived by plan-drop, unlike pr-ready which keeps a live one for the next refresh, since no refresh is coming (feature-build, task T24, agent)
+- **13-12-2026** plan-drop archives a change or upgrade file that exists only on a closed branch by cutting the drop branch and checking the file out of the closed branch, so the PR adds it to trunk already archived (feature-build, task T24, agent)
+- **13-12-2026** plan-links check findings on the plan-drop eval fixture and grader are kept: the eval must name the plan folder it moves (feature-build, task T24, agent)

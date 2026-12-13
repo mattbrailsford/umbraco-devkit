@@ -186,7 +186,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   passes.
   depends-on: T12, T22
 
-- [ ] **T24** - story: WI6. New user-invocable skill `plan-drop`: a plan dropped or
+- [x] **T24** - story: WI6. New user-invocable skill `plan-drop`: a plan dropped or
   replaced, with no PR to finish (never built, or its PR closed unmerged). It keeps
   `feature-close`'s dropped and replaced paths: ask why, status line (`Dropped` or
   `Replaced by <name>`), save lasting decisions, archive on a short-lived branch with a PR
