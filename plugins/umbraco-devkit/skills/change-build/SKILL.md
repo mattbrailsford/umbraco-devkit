@@ -38,9 +38,8 @@ skill plans that work in one file and builds it through the same gate as `featur
 - A slug, or nothing on a branch named for one: resume the change file that matches (see
   "Finding the file"). With every task ticked and the PR's full description written, the build is done:
   tell the user to run `/pr-ready <PR number>` (see "Finish") while the PR is open. If it has
-  already merged with the file never archived, no skill archives it now (`pr-ready` and
-  `plan-drop` stop on a merged PR): say so, and that the user moves it to
-  `<archive-path>/changes/` by hand in a small PR.
+  already merged with the file never archived, tell the user to run `/plan-archive <slug>`,
+  which archives it in a small PR.
 
 If it's empty and no file matches the branch, ask what the change is.
 

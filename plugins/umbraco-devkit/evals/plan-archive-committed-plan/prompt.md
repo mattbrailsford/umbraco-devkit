@@ -1,6 +1,6 @@
 ---
-description: "plan-drop on a plan committed to trunk, never built, with no PR: archives it on a short-lived branch (never on trunk) with a Dropped status line and the reason saved, leaves the source pitch open, and never comments on or closes it."
-tags: [plan-drop, workflow]
+description: "plan-archive on a plan committed to trunk, never built, with no PR: archives it on a short-lived branch (never on trunk) with a Dropped status line and the reason saved, leaves the source pitch open, and never comments on or closes it."
+tags: [plan-archive, workflow]
 # covers: []
 max_turns: 40
 timeout_seconds: 1200

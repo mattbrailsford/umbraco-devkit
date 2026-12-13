@@ -20,8 +20,8 @@ when the PR merges.
 
 ## Where this writes
 
-The project's archive folder, set next to the plan-folder path in `CLAUDE.md`'s "Feature
-workflow" section (default `docs/archive`, one sub-folder per kind).
+The project's archive folder (`<archive-path>`), set next to the plan-folder path in
+`CLAUDE.md`'s "Feature workflow" section (default `docs/archive`, one sub-folder per kind).
 
 - **Owns:** the move, and one `> **Status:**` line at the top of the moved file (a plan
   folder's `README.md`, or the change or upgrade file under its title). That line is the only
@@ -39,9 +39,10 @@ workflow" section (default `docs/archive`, one sub-folder per kind).
    ```bash
    gh pr view <argument or current branch> --json number,state,isDraft,baseRefName,headRefName,url,body
    ```
-   Open, draft or not: carry on. Merged: nothing is left to finish; say so and stop. Closed
-   without merging: the plan was dropped. That is `plan-drop`'s job, not this skill's; say so
-   and stop.
+   Open, draft or not: carry on. Merged: nothing is left to finish here. If it built a plan
+   folder, change file or upgrade file still in its live folder, point at `/plan-archive`, which
+   archives it after the merge; otherwise say so and stop. Closed without merging: the plan
+   was dropped. That is `plan-archive`'s job, not this skill's; say so and stop.
 2. **Check the working tree is clean** and the branch is the PR's, level with its remote (use
    its worktree if it has one). If not, stop and report.
 3. **Find what the branch built**, in this order:

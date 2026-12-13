@@ -75,7 +75,7 @@ lives, and to name a new skill. `README.md` lists every skill; this table lists 
 | Issues | `issue-<action>` | Tracker issues, from new to fixed | `issue-triage`, `issue-resolve` |
 | Changes | `change-<action>` | One change that isn't a feature, planned or ported | `change-build`, `change-backport` |
 | Pull requests | `pr-<action>` | Describing, reviewing and finishing PRs | `pr-describe`, `pr-review`, `pr-ready` |
-| Plans | `plan-<action>` | A plan that ends without a PR to finish | `plan-drop` |
+| Plans | `plan-<action>` | A plan with no open PR to carry its archive | `plan-archive` |
 | GitHub | `github-<action>` | The package's GitHub repo | `github-init` |
 | Older jobs | kept as they are | Jobs named before the subject-first rule | `quick-fix`, `investigate-bug`, `major-upgrade`, `umbraco-marketplace` |
 | Umbraco knowledge | `umbraco-<topic>` | How Umbraco does something | `umbraco-performance`, `umbraco-docs` |
@@ -229,8 +229,8 @@ refer to the consumer project, not this repo.
 
 `project-init` → `feature-explore` → `feature-design` → `feature-plan` → `feature-build`
 each own files in a per-feature folder (default `docs/plans/<feature-slug>/`) in the
-consumer project. `pr-ready` archives the folder in the feature's open PR once it's tested, and `plan-drop` archives
-a dropped one. Rules to
+consumer project. `pr-ready` archives the folder in the feature's open PR once it's tested, and `plan-archive` archives
+one that was dropped, replaced or shipped unarchived. Rules to
 preserve when editing these skills:
 
 - **Re-entrant.** Re-running a phase refines its file; it never restarts it.
@@ -245,8 +245,9 @@ preserve when editing these skills:
   - `pr-ready`: moving a finished folder to `docs/archive/plans/<feature-slug>/` in a commit on
     the feature's open PR, once it's tested (a description commit and follow-up links can
     come after it), and its source idea to `docs/archive/ideas/` once nothing in it is left.
-  - `plan-drop`: the same move for a plan that was dropped or replaced, on a short-lived
-    branch with its own PR (or locally, if it was never committed).
+  - `plan-archive`: the same move for a plan that was dropped, replaced, or shipped with its
+    PR merged and never archived, on a short-lived branch with its own PR (or locally, if it
+    was never committed).
 
   Ideas (`docs/ideas/`, consumer-defined) have no owner skill and no shape. `feature-explore`
   reads one as input; no skill ever edits an idea file.
@@ -255,7 +256,7 @@ preserve when editing these skills:
   CMS major upgrade, and its screenshots in `docs/upgrades/v<major>-screens/`, ticking its
   own checklist. `change-build` owns `docs/changes/<slug>.md` and
   `docs/changes/<slug>-screens/` the same way. The move to `docs/archive/upgrades/` and
-  `docs/archive/changes/` belongs to `pr-ready` (step 4, in the PR) and `plan-drop` (when
+  `docs/archive/changes/` belongs to `pr-ready` (step 4, in the PR) and `plan-archive` (when
   there is no PR), not to those two skills.
 - **The only four cross-owner writes:**
   1. Every phase may append to `DECISION-LOG.md`.
@@ -263,7 +264,7 @@ preserve when editing these skills:
      another phase's row. `feature-build` has no row: `BUILD-LOG.md` is linked from the
      footer, next to `DECISION-LOG.md`.
   3. `feature-build` ticks `PLAN.md` checkboxes (`- [ ]` → `- [x]`), never editing task text.
-  4. `pr-ready` and `plan-drop` add one `> **Status:**` line to the top of `README.md`.
+  4. `pr-ready` and `plan-archive` add one `> **Status:**` line to the top of `README.md`.
 - **Links that survive a move.** Code never links to repo files or memory; a comment says
   its reason itself. `CLAUDE.md` files and memory never link into plans or the archive; they
   link to each other. Plans and ideas refer to each other by name (the folder or file name),
@@ -273,7 +274,7 @@ preserve when editing these skills:
 - **Git boundary.** `feature-explore`/`feature-design`/`feature-plan` never touch git.
   `feature-build` asks, then commits the plan folder to trunk and cuts the feature
   branch/worktree. `pr-ready` commits the move to the feature's open PR and pushes it;
-  `plan-drop`, with no PR to finish, uses a short-lived branch and opens a PR for the move.
+  `plan-archive`, with no open PR to carry the move, uses a short-lived branch and opens a PR for the move.
 
 ## Where devkit working data lives
 

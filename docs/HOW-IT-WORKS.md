@@ -67,7 +67,7 @@ Every other skill you run works around those flows and never builds a feature or
   `dependency-review` sorts Dependabot PRs, security alerts, and out-of-date packages by what
   each touches, and hands chosen bumps to `quick-fix`.
 - **Finishes the PR.** `pr-ready` runs once you've tested a build, on any route: it archives the plan, change file or upgrade file in the open PR, sets `Closes` or `Part of` for the source issue, has `pr-describe` write the final description, and marks the PR ready. Ask it to merge (`--merge`, or "mark it ready and merge it") and the same yes also merges the PR once its checks pass; it never offers otherwise.
-- **Drops a plan.** `plan-drop` archives a plan, change file or upgrade file you've dropped or replaced, when there is no PR to finish. It asks why, records it, and opens a small PR for the move (or moves it locally if it was never committed). The source issue stays open unless you say otherwise.
+- **Archives a plan with no open PR.** `plan-archive` archives a plan, change file or upgrade file that was dropped, replaced, or shipped without being archived. A merged PR gives a `Shipped` line with no question; otherwise it asks why. It opens a small PR for the move (or moves it locally if it was never committed). A dropped plan's source issue stays open unless you say otherwise; a shipped one's can be closed as completed.
 - **Sets up and ships.** `project-init` prepares a project, `github-init` its first public
   repo, and `umbraco-marketplace` its Marketplace listing.
 - **Learns from a session.** `skill-report` turns a mistake a skill should have caught into
@@ -86,7 +86,7 @@ monorepo package), say so once in your project's `CLAUDE.md` and every step foll
 
 | File | Owned by |
 |---|---|
-| `README.md` | `feature-explore` creates it; every step before `feature-build` updates its own line; `pr-ready` and `plan-drop` add a status line |
+| `README.md` | `feature-explore` creates it; every step before `feature-build` updates its own line; `pr-ready` and `plan-archive` add a status line |
 | `BRIEF.md` | `feature-explore` |
 | `ARCHITECTURE.md`, `SPEC.md`, `mockups/`, `diagrams/` | `feature-design` |
 | `STORIES.md`, `PLAN.md` | `feature-plan` (`feature-build` only ticks `PLAN.md`'s task checkboxes) |
@@ -109,7 +109,7 @@ start fresh.
 Review comments left in `markdown-preview` follow the same ownership. A comment on a file the
 running step doesn't own is left for the step that does, and that step picks it up as input
 the next time it runs. Comments are kept in the worktree's `.umbraco-devkit/` folder, which git ignores, never in the plan.
-Before a step builds on a plan, or `pr-ready` or `plan-drop` archives one, it checks for unresolved
+Before a step builds on a plan, or `pr-ready` or `plan-archive` archives one, it checks for unresolved
 comments: one left for an earlier step sends you back to that step, and ones waiting on you
 are raised in a single question.
 
@@ -136,9 +136,11 @@ write the final description, and marks a draft ready (add `--merge` to merge it 
 closes the issue when the PR merges, so nothing runs after the merge. If review then shows the
 design has to change, the archive commit is undone and the plan is live again.
 
-If the plan is dropped or replaced and no PR is left to finish, run `plan-drop`. It asks why,
-records it, and opens a small PR for the move (or moves it locally if it was never
-committed). The source issue stays open unless you say otherwise.
+If the plan is dropped or replaced and no PR is left to finish, or its PR merged without
+`pr-ready` having run, run `plan-archive`. A merged PR gives a `Shipped` line; otherwise it asks
+why, records it, and opens a small PR for the move (or moves it locally if it was never
+committed). A dropped plan's source issue stays open unless you say otherwise; a shipped one's
+can be closed as completed.
 
 Both move the folder to `docs/archive/plans/<feature-slug>/`. `change-build` and `major-upgrade`
 files move the same way, through `pr-ready`: a change file into `docs/archive/changes/`, an

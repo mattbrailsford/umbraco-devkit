@@ -41,9 +41,8 @@ exist and the project already targets that major, say so and stop, unless the ru
 another product's new major (below). If the file targets the
 major's final release and its PR is merged, or is open with every task ticked, its CI green
 and no newer CMS release to move to, the upgrade is done. With the PR open, tell the user to run
-`/pr-ready <PR number>` instead. With the PR already merged and the file never archived, no
-skill archives it now (`pr-ready` and `plan-drop` stop on a merged PR): say so, and that the
-user moves it to `<archive-path>/upgrades/` by hand in a small PR.
+`/pr-ready <PR number>` instead. With the PR already merged and the file never archived, tell the user to run
+`/plan-archive docs/upgrades/v<major>.md`, which archives it in a small PR.
 
 **Another Umbraco product's new major.** When a product the package uses (Deploy, Forms,
 Commerce) ships its release for the major, the target is still the CMS major. If the upgrade
@@ -288,7 +287,7 @@ or incomplete. Never treat "not in the docs" as "not a breaking change".
     - or something held back for this moment: a `.github/dependabot.yml` ignore entry with
       `update-types`, a manifest comment ("bump to 3.0 when..."), a "leave" from an earlier
       `dependency-review`, or a Follow-up in the previous upgrade file
-      (`<archive-path>/upgrades/`). Existing npm `overrides` count too: recheck whether each
+      (the project's archive folder, `upgrades/` inside it). Existing npm `overrides` count too: recheck whether each
       is still needed.
 
     Dev-only updates and shipped patches and minors can move any time; leave them to
