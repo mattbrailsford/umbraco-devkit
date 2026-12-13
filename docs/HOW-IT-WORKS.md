@@ -38,14 +38,19 @@ Every other skill you run works around those flows and never builds a feature or
   community PRs with `pr-review`, and keeps labels in step without asking; a yes at the
   second stop merges every line of a fix, and a no sends it back.
   `issue-labels` keeps each issue's state label in step: it says which skill sets which
-  label, and its GitHub Action closes an issue the moment its fix merges, unless the PR is
-  held back.
+  label, and its `issue-sync` GitHub Action closes an issue the moment its fix merges, unless
+  the PR is held back. When a release tag is pushed, the Action also writes one Released
+  comment on each issue the release fixed, plus a release label if the project sets one. Its
+  "After a release" step is the by-hand version: a dry run of that, a question about each fixed
+  issue still open, and drafts for likely duplicates.
   `work-items` tells the skills where ideas, pitches, follow-ups and spikes live, from the
-  `## Work items` section of `CLAUDE.md`, read by a script. It also files a build's follow-ups
-  as issues in one yes and adds `Part of` to a PR whose feature started from a pitch or idea
-  issue.
+  `## Work items` section of `CLAUDE.md`, read by a script. `change-build`, `feature-build`,
+  `major-upgrade`, `quick-fix`, `issue-resolve` and `feature-close` hand it their follow-ups
+  at the end, and it files them as issues in one yes. It adds a `Part of` line to a PR
+  whose feature started from a pitch or idea issue; `feature-explore` can start from that
+  issue instead of an idea file.
 - **Starts and ends a spike.** `spike-build` starts a team's spike: a `spike/` branch, worktree and draft PR with the
-  Spikes label and a `Part of` line, before any throwaway code. It skips the gate: no plan,
+  Spikes label and a `Part of` line for its idea (when it has one), before any throwaway code. It skips the gate: no plan,
   no reviewer. Ending it writes one `## Outcome` on the PR and asks before marking it ready.
   Checking a design assumption is not a spike; `feature-design` does that with its
   own probe.

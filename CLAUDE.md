@@ -70,6 +70,7 @@ lives, and to name a new skill. `README.md` lists every skill; this table lists 
 |---|---|---|---|
 | Project | `project-<action>` | Setting up a consumer project | `project-init` |
 | Feature pipeline | `feature-<step>` | One plan folder, from explore to build | `feature-explore`, `feature-build` |
+| Spikes | `spike-<action>` | A team's spike, from its first branch to its outcome | `spike-build` |
 | Issues | `issue-<action>` | Tracker issues, from new to fixed | `issue-triage`, `issue-resolve` |
 | Changes | `change-<action>` | One change that isn't a feature, planned or ported | `change-build`, `change-backport` |
 | Pull requests | `pr-<action>` | Describing and reviewing PRs | `pr-describe`, `pr-review` |
@@ -100,7 +101,7 @@ Naming a new skill or agent:
 ## No build, lint, or test step
 
 Everything is Markdown plus two hand-written JSON manifests, apart from the few scripts some
-skills ship (stdlib Python) and the plugin's hooks and pre-review checks (Node), all tested by
+skills ship (stdlib Python or Node) and the plugin's hooks and pre-review checks (Node), all tested by
 `scripts/tests/`, on Linux, macOS and Windows in CI.
 There is no .NET code here. Don't run `dotnet build` or apply C# conventions to this repo. Checks that do exist:
 
