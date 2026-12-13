@@ -85,10 +85,11 @@ Append the answers to `CLAUDE.md`:
 - Hold label: none   <!-- or the label that keeps a merged PR back from shipping, e.g. flag/held -->
 - Release tags: none   <!-- or the tag pattern and when it's made, e.g. v{version}, after deploy -->
 - Release labels: none   <!-- optional; or the label pattern, e.g. release/{version} -->
+- Release search: none   <!-- optional; or where else to look for issues a release fixed -->
 ```
 
 `Hold label` and `Release tags` aren't asked in the interview; `issue-labels` asks for them
-the first time a merged fix needs one. `Release labels` is optional and never asked.
+the first time a merged fix needs one. `Release labels` and `Release search` are optional and never asked.
 
 ## The dedup pre-pass (only when more than one issue is in scope)
 

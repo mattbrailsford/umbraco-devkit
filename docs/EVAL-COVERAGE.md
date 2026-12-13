@@ -26,7 +26,6 @@ Fewer than 50% of the skill's sections have an eval, so most of its rules are un
 - [`diagrams`](#diagrams): 19 of 24 sections have no eval.
 - [`umbraco-extensibility`](#umbraco-extensibility): 17 of 23 sections have no eval.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): 8 of 11 sections have no eval.
-- [`issue-labels`](#issue-labels): 6 of 7 sections have no eval.
 - [`umbraco-performance`](#umbraco-performance): 6 of 10 sections have no eval.
 - [`bdd-specs`](#bdd-specs): 5 of 6 sections have no eval.
 - [`ef-core-data`](#ef-core-data): 5 of 7 sections have no eval.
@@ -61,6 +60,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
+- [`issue-labels`](#issue-labels): `issue-labels-after-release`
 - [`issue-resolve`](#issue-resolve): `issue-resolve-files-followups`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
@@ -70,7 +70,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-explore-from-pitch-issue` `pr-describe-part-of`
+- [`work-items`](#work-items): `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-explore-from-pitch-issue` `issue-labels-after-release` `pr-describe-part-of`
 
 ## Summary
 
@@ -94,7 +94,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`github-init`](#github-init) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`investigate-bug`](#investigate-bug) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`issue-backlog`](#issue-backlog) | workflow | Broke a rule | – | 10 | 1 | – | – |
-| [`issue-labels`](#issue-labels) | knowledge | Proven | +61 | 1 | 1 | 1/7 | 0 |
+| [`issue-labels`](#issue-labels) | workflow | Not run | – | 2 | 1 | – | – |
 | [`issue-resolve`](#issue-resolve) | workflow | Not run | – | 4 | 0 | – | – |
 | [`issue-triage`](#issue-triage) | workflow | Keeps its rules | – | 6 | 0 | – | – |
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 22 | 5 | – | – |
@@ -122,7 +122,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Not run | – | 5 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Not run | – | 6 | 0 | – | – |
 
 ## How to read this
 
@@ -360,15 +360,10 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 ### `issue-labels`
 
-| Section | Eval | With | Without | Gain | Skill loaded | Recorded |
-|---|---|---|---|---|---|---|
-| Scope | **no eval** | | | | | |
-| State labels | **no eval** | | | | | |
-| Label lifecycle | `issue-labels-merged-fix` | 100 | 39 | 61 | 3/3 | 2026-12-01 |
-| The script | **no eval** | | | | | |
-| The Action | **no eval** | | | | | |
-| Config lines | **no eval** | | | | | |
-| Rules | **no eval** | | | | | |
+| Eval | Score | Recorded |
+|---|---|---|
+| `issue-labels-after-release` | – | – |
+| `issue-labels-merged-fix` | 100 | 2026-12-01 |
 
 ### `issue-resolve`
 
@@ -793,5 +788,6 @@ Stays quiet on: `security-skip-generic-aspnet`
 | `feature-close-source-closes-on-yes` | – | – |
 | `feature-close-source-left-open` | – | – |
 | `feature-explore-from-pitch-issue` | – | – |
+| `issue-labels-after-release` | – | – |
 | `pr-describe-part-of` | – | – |
 | `work-items-file-followups` | 100 | 2026-12-11 |

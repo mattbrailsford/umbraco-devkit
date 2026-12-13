@@ -5,8 +5,10 @@ description: >-
   event, from triage until the fix merges, and the line where the work's state passes to the
   team's release and tracking tools. Ships a script that checks or fixes an issue's state
   label against the PRs that fix it, and a GitHub Action that does the same the moment a PR
-  merges. Use whenever a skill sets, checks or counts a state label, when a fix starts or
-  merges, or to set up the Action.
+  merges or a release tag is pushed. Use whenever a skill sets, checks or counts a state
+  label, when a fix starts or merges, to set up the Action, or after a release ("tell the
+  issues about 18.2.0", what to do once a version ships). Not for tracking a pitch's stage:
+  that belongs to the team's tracking tool.
 user-invocable: false
 ---
 
@@ -23,8 +25,8 @@ skill and the contract ever differ, the contract wins and this skill needs updat
 ## Scope
 
 - IN: the state label names and meanings, the lifecycle table, the `issue-labels.mjs`
-  script, the `issue-sync` Action, and the `Hold label`, `Release tags` and `Release labels` lines in
-  `CLAUDE.md`'s `## Issue tracker`.
+  script, the `issue-sync` Action, the by-hand step after a release, and the `Hold label`,
+  `Release tags`, `Release labels` and `Release search` lines in `CLAUDE.md`'s `## Issue tracker`.
 - OUT: picking an issue's first state (`issue-triage`'s Picking the state), proving a cause
   (`investigate-bug`), type labels and tracker comments (`issue-triage`), and every label a
   team's planning or tracking tool owns.
@@ -78,7 +80,7 @@ closed, and shipping belongs to the release process and the tracking tool.
 | A PR that fixes it is found | `state/in-progress` | `issue-triage` |
 | Ready to ship | closed as completed, no state label | the `issue-sync` Action; without it, the skill that merges, or the next check |
 | Merged but held | stays `state/in-progress` until the hold comes off | the same |
-| Released | no label change; a comment naming the version | the `issue-sync` Action; without it, the release process |
+| Released | no state label change; a comment naming the version, and a release label if `Release labels` is set (the contract's "Released comment" and "Release labels") | the `issue-sync` Action; without it, `sync-release` by hand (After a release) |
 
 `state/in-progress` means someone holds the issue now, whether designing or building, so the
 team can trust it, and the assignee says who. Waiting on a reviewer still counts as held.
@@ -137,23 +139,45 @@ It uses `pull_request_target` so it runs for PRs from forks too, and never check
 code. When the plugin's copy of the script is newer than the project's, offer to update the
 project's copy.
 
+## After a release
+
+Run by hand, when a version has shipped. The Released comment (including its
+duplicate comments and races), release labels and packages are the contract's ("Released
+comment", "Release labels") and `sync-release`'s, so don't redo them here. Step 3 is
+different: it is about duplicate issues, which are yours to judge.
+
+1. Always run `sync-release <tag> --dry-run` and show it. If it would write nothing, the
+   Action already did it. Otherwise ask once, then run it without `--dry-run`.
+2. The dry run's "still open, skipped" lines name the fixed issues that are still open. Ask
+   about each one: close it? Close it only on a yes.
+3. Find open issues that look like duplicates of a fixed one. Draft a "Released in
+   <version>." comment for each (or "Releasing in", as `Release tags` says). Show the drafts
+   and post one only on a yes.
+4. If `Release search` names a place, look there too for issues the release fixed. If it is
+   `none` or missing, search nothing outside GitHub.
+
+Every write is asked first: a close, a comment, anything that touches the `Release search`
+place.
+
 ## Config lines
 
 Lines in `## Issue tracker`. `Hold label` and `Release tags` are asked for the first time a
-merged fix needs them, then added; `Release labels` is optional and added only if the team
-wants release labels:
+merged fix needs them, then added; `Release labels` and `Release search` are optional and
+added only if the team wants them:
 
 ```markdown
 - Hold label: none   <!-- or the label that keeps a merged PR back, e.g. flag/held -->
 - Release tags: none   <!-- or the tag pattern and when it's made, e.g. v{version}, after deploy; {package}@{version} for a repo with packages -->
 - Release labels: none   <!-- optional; or the label pattern, e.g. release/{version}, release/{package}/{version} -->
+- Release search: none   <!-- optional; or where else to look for issues the release fixed, e.g. another tracker or board -->
 ```
 
 `Release tags` says whether a tag means "about to ship" or "shipped", so the release comment
 says "releasing" or "released". Some teams tag to trigger the deploy, others after it.
 `Release labels` is optional: leave it out and no label is written. How packages, the release
 range, duplicates and label patterns work is the contract's "Released comment" and "Release
-labels"; the script follows it.
+labels"; the script follows it. `Release search` is only for the by-hand step above; the
+script and the contract never read it.
 
 ## Rules
 
