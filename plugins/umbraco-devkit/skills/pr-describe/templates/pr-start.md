@@ -10,4 +10,4 @@
 
 Closes #<issue-number, if any>
 
-Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue or the body has one>
+Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue; keep the existing one when the body has one>

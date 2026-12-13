@@ -305,8 +305,8 @@ problems. If this feature is (or completes) a standalone package ready to publis
 **Open the PR, or fill in the draft: invoke `pr-describe` directly (via the Skill tool). Don't
 write the body yourself.** A draft opened in Preflight stays a draft; tell the user to mark it
 ready once they've looked. Claude Code's built-in `gh pr create --body "$(cat <<'EOF' ... EOF)"` recipe does
-**not** apply here. Per `git-workflow`, the PR body is always `pr-describe`'s job, no
-exceptions: never `--body` at all. `pr-describe` handles branch/push via `git-workflow` and
+**not** apply here. Per `git-workflow`, the PR body is always `pr-describe`'s job (a spike's
+opening body is `git-workflow`'s one exception): never `--body` at all. `pr-describe` handles branch/push via `git-workflow` and
 runs `decision-review`, so the assumptions, deviations, and workarounds in `DECISION-LOG.md`
 reach a human in the PR. (`decision-review` is also user-invocable on its own, read-only, for
 an earlier look.)
@@ -320,12 +320,10 @@ To click through the finished feature on the demo site before merging, use `pr-d
 
 **Hand off.** If another skill started this one, return the summary, with the Follow-ups as
 drafts to file, and stop. That skill decides what runs next. Otherwise invoke `work-items`
-directly (via the Skill tool, don't file them yourself) and follow its "Filing follow-ups" for
-the Follow-ups. If any were filed, add each issue's link
-beside its line in a Follow-ups entry in `BUILD-LOG.md`, and commit that and push it to the open PR (`git-workflow`).
-Keep a kept-out finding a follow-up; don't reopen it as a fix round. Finish's other notes and
-offers (mark the PR ready, `pr-demo`, `feature-close`) come before this; `work-items`' question
-ends the reply.
+(Skill tool), follow "Filing follow-ups" for the Follow-ups, and if any were filed, add each
+issue's link beside its line in a Follow-ups entry in `BUILD-LOG.md`, and commit that and
+push it to the open PR (`git-workflow`). Keep a kept-out finding a follow-up; don't reopen it
+as a fix round.
 
 ## Rules
 

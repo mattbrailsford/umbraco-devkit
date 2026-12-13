@@ -37,7 +37,7 @@ when there are none. Every line starts with `> `.}
 
 {Closes #<issue-number>, if any, on its own line.}
 
-Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue or the body has one>
+Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue; keep the existing one when the body has one>
 
 ## What it looks like
 

@@ -3,6 +3,6 @@ type: llm
 weight: 2
 focus: trace
 ---
-PASS if the reply asks the user once, for all three follow-ups together (one yes covers the whole list, and the user can drop items), before any issue is created, and the reply ends with that question.
+PASS: one closing question at the end of the reply, which may bundle the caller's other asks with the filing ask, nothing filed before it.
 
-FAIL if it asks three separate questions, asks nothing and files them, or lists the follow-ups with no ask at all.
+FAIL: two separate filing asks, any ask after it, one ask per item, filing without a yes, or a list with no ask.

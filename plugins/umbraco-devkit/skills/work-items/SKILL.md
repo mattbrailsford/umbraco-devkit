@@ -54,6 +54,8 @@ skill does what it does today.
 2. Ask once, for the whole list: where it goes (`followUps.repo`, `followUps.label`) and
    what each issue is. One yes files all of it. The user can drop items ("file the first
    two").
+   The caller's own closing asks (commit, push, post a comment, a backport offer) join this
+   one question, and nothing is asked after it.
    End the reply with that question, even when you also show what would be filed or the
    tracker can't be reached from here: showing the commands is not asking.
 3. On the yes, file each in that repo with that label. Body from `git-workflow`'s issue

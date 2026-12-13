@@ -199,7 +199,7 @@ You don't run these. The skills above and the agents load them when the work nee
 | [`bdd-specs`](plugins/umbraco-devkit/skills/bdd-specs/SKILL.md), [`user-stories`](plugins/umbraco-devkit/skills/user-stories/SKILL.md) | Stories with acceptance criteria, turned into tests |
 | [`diagrams`](plugins/umbraco-devkit/skills/diagrams/SKILL.md) | Hand-placed SVG diagrams and charts, and text views such as file trees and table columns, for plans and PRs |
 | [`git-workflow`](plugins/umbraco-devkit/skills/git-workflow/SKILL.md) | Commits, branches, and asking before touching `main` |
-| [`issue-labels`](plugins/umbraco-devkit/skills/issue-labels/SKILL.md) | Tracker state labels from triage to merge, with a script and the `issue-sync` GitHub Action: it closes an issue when its fix merges and, on a release tag, comments once that the version shipped (plus a release label if set). Includes the by-hand "After a release" step. Needs Node |
+| [`issue-labels`](plugins/umbraco-devkit/skills/issue-labels/SKILL.md) | Tracker state labels from triage to merge, with a script and the `issue-sync` GitHub Action: it closes an issue when its fix merges and, on a release tag, comments once that the version shipped, or is "Releasing in" it when `Release tags` is before deploy (plus a release label if set). Includes the by-hand "After a release" step. Needs Node |
 | [`work-items`](plugins/umbraco-devkit/skills/work-items/SKILL.md) | Where a project keeps its ideas, pitches, follow-ups and spikes (issues, files or chat). Build, fix and close skills hand it their follow-ups to file in one yes, and it sets the `Part of` line on a PR. Needs Node |
 | [`plain-writing`](plugins/umbraco-devkit/skills/plain-writing/SKILL.md) | How every document a person reads gets written |
 

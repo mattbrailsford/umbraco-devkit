@@ -92,3 +92,5 @@
 - **13-12-2026** Labels are added with the REST add-labels call, one per call, which also makes a label the repo lacks; a repo with packages that differ only by case writes no label for either (feature-build, contract 1.6 follow-up, agent)
 - **13-12-2026** issue-labels' After a release section points to sync-release and contract 1.6 and restates none of its rules; Release search is devkit-only and never read by the script (feature-build, task 16, agent)
 - **13-12-2026** The new eval is tagged workflow as STORIES requires, so the coverage report now treats issue-labels as a workflow skill and ignores the covers line (feature-build, task 16, agent)
+- **13-12-2026** pr-plain.md got no Part of slot, because a plain PR has no BRIEF to name a source (feature-build, whole-feature review fix, agent)
+- **13-12-2026** SPEC R19 ("never labels") is superseded by contract 1.6 release labels (whole-feature review, user)

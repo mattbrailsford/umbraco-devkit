@@ -14,7 +14,9 @@
 # release label. It never changes a state label, closes or reopens an issue. It skips open
 # issues and ones already told, reads `Release tags` from CLAUDE.md, and does nothing when that
 # is none or absent. A pushed tag and a workflow_call (a release workflow calling this one
-# with its `tag`) both reach it, as does a manual run.
+# with its `tag`) both reach it, as does a manual run. GitHub creates no push event when more
+# than three tags are pushed at once, and a tag pushed with GITHUB_TOKEN starts no workflow. For
+# those tags, run this workflow by workflow_dispatch or workflow_call with the tag.
 #
 # pull_request_target so it also runs for PRs from forks. It never checks out or runs the
 # PR's code: the checkout below is this repo's default branch.
@@ -37,6 +39,11 @@ on:
         description: The release tag to tell the fixed issues about
         required: true
         type: string
+    # A caller passes this through (`secrets: inherit` or by name) only when the issues live in
+    # another repo than the code; without it the built-in token is used.
+    secrets:
+      ISSUES_TOKEN:
+        required: false
 
 permissions:
   contents: read
@@ -78,7 +85,9 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         # refs/tags/ so a branch with the same name can't be picked; works for annotated tags too.
         run: |
-          sha=$(gh api "repos/${{ github.repository }}/commits/refs/tags/$TAG" --jq .sha)
+          # The tag is URL-encoded so a name with `#` or `%` still resolves.
+          tag=$(jq -rn --arg t "$TAG" '$t | @uri')
+          sha=$(gh api "repos/${{ github.repository }}/commits/refs/tags/$tag" --jq .sha)
           test -n "$sha"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
   release:

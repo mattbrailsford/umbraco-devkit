@@ -123,7 +123,10 @@ tracker`; `--repo` and `--hold` override them. Exit 0 answered, 1 couldn't, 2 ba
 A merge on github.com doesn't pass through a session, so a session can only catch it later.
 The `issue-sync` Action handles it when it happens: on every merged PR, and when a label
 comes off a merged PR (the hold), it runs `sync-pr`. On a pushed tag (or a manual run or a
-call from another workflow, with a `tag`), it runs `sync-release`.
+call from another workflow, with a `tag`), it runs `sync-release`. GitHub creates no push
+event when more than three tags are pushed at once, and a tag pushed with `GITHUB_TOKEN`
+starts no workflow. For those tags, run the workflow by `workflow_dispatch` or
+`workflow_call` with the tag.
 
 Offer it once per project, when `## Issue tracker` is GitHub Issues and
 `.github/workflows/issue-sync.yml` doesn't exist:

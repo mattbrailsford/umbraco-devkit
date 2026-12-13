@@ -147,9 +147,8 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
    folding it into this fix's PR unless `issue-triage`'s Splitting an issue allows a split,
    and then name the reason. Recommend dropping one only when it isn't worth doing at all.
    On the user's answer, hand the folded ones back to the lane that made the fix, on the
-   same branch, and draft each split one with `git-workflow`'s issue template; when the Follow-ups setting is `issues`,
-   Hand off invokes `work-items` for the split ones (Skill tool), so don't write issue
-   commands yourself. Never leave a follow-up only in a PR description or the chat; it's lost when the
+   same branch, and draft each split one with `git-workflow`'s issue template. Hand off invokes
+   `work-items` for the split ones, so don't write issue commands yourself. Never leave a follow-up only in a PR description or the chat; it's lost when the
    chat ends. Name each filed one in the "Fix landed" notes' **Left out** field.
 6. **Other version lines.** If `CLAUDE.md` lists more than one supported version line and
    the bug exists on another line still in an active phase, offer `change-backport` with
@@ -177,7 +176,5 @@ resolution and wait for confirmation before posting it.
 - **If another skill started this one** (such as `issue-backlog`'s fix stage), return the
   split follow-ups as drafts to file, once the resolution is posted or declined, or once the
   lane hands off without a fix, and stop. That skill decides what runs next.
-- **Otherwise**, when the project's Follow-ups setting is `issues`, invoke `work-items`
-  directly (via the Skill tool, don't file them yourself) for the split follow-ups and follow
-  its "Filing follow-ups". The post-comment ask, any `change-backport` offer and the filing
-  ask share one closing question, and `work-items`' question ends the reply.
+- **Otherwise**, invoke `work-items` (Skill tool), follow "Filing follow-ups" for the split
+  follow-ups, and if any were filed, name each issue's link beside its line in the reply.

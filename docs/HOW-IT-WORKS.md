@@ -40,7 +40,7 @@ Every other skill you run works around those flows and never builds a feature or
   `issue-labels` keeps each issue's state label in step: it says which skill sets which
   label, and its `issue-sync` GitHub Action closes an issue the moment its fix merges, unless
   the PR is held back. When a release tag is pushed, the Action also writes one Released
-  comment on each issue the release fixed, plus a release label if the project sets one. Its
+  comment on each closed issue the release fixed, plus a release label if the project sets one. Its
   "After a release" step is the by-hand version: a dry run of that, a question about each fixed
   issue still open, and drafts for likely duplicates.
   `work-items` tells the skills where ideas, pitches, follow-ups and spikes live, from the

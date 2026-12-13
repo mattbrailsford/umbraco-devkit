@@ -26,7 +26,7 @@ plan folder moves from `docs/plans/<feature-slug>/` to `docs/archive/plans/<feat
 - **Writes outside it:** `.claude/memory/` entries and nested `CLAUDE.md` files for what the
   plan decided, link fixes in lasting files (step 3), moving a used-up source idea file to
   `docs/archive/ideas/` (step 5), and, when `work-items` says to close it, a comment and a
-  close on a source issue (step 5). It never edits an idea file.
+  close on a source issue (drafted in step 5, posted at Hand off). It never edits an idea file.
 - **Never** edits any other file in the plan folder. They record what happened at the time;
   rewriting them after the fact loses that.
 
@@ -65,8 +65,8 @@ the same steps (see each one's "Archive" section).
 ## Close each plan
 
 Show the user what each step will change and wait for a yes before step 4. Put every ask in
-that one question: the idea-left question and the source-issue close (step 5), and, if you
-know it by then, the push (step 6). Don't add a stop for any of them.
+that one question: the idea-left question and the source-issue close (step 5). Don't add a
+stop for either.
 
 1. **Write the status line.** Add it at the top of the plan folder's `README.md`, under the
    title:
@@ -150,8 +150,6 @@ other loose ends, one line each.
 - **If another skill started this one**, return the source-issue drafts and the follow-ups as
   drafts to file, and stop. That skill decides what runs next.
 - **Otherwise**, post the source-issue drafts (`gh issue comment`, then
-  `gh issue close --reason completed`). Then, when the project's Follow-ups setting is `issues`, invoke `work-items`
-  directly (via the Skill tool, don't file them yourself) and follow its "Filing follow-ups".
-  Link back to the plan by name, never by path: the folder has moved. The push ask and the
-  filing ask share one closing question, and `work-items`' question ends the reply. With no
-  setting, or another one, list them in the reply, one line each.
+  `gh issue close --reason completed`). Then invoke `work-items` (Skill tool), follow "Filing follow-ups" for the
+  follow-ups, and if any were filed, list each issue's link beside its line in the reply.
+  With no setting, or another one, list them in the reply, one line each.
