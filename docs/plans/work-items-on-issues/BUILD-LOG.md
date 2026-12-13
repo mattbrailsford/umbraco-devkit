@@ -32,3 +32,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **T17 (no evals yet)**: 7c85b6f 8.15.0 bump, README/HOW-IT-WORKS/CLAUDE.md updated; reviewer PASS; all check scripts and check-contract pass; evals written elsewhere, not run (budget); T17 not ticked
 - **Whole-feature review fix round 1**: 89c5e65 refactor: A1-A4, B1-B3, C, D1-D2 and suggestions fixed; all check scripts and pre-review checks pass; awaiting re-review
 - **Whole-feature review fix round 2**: 3bb53ac refactor: issue-resolve asks-once keeps the re-ask FAIL; link wording shortened; all checks pass
+- **Merge of origin/main and feat/archive-in-feature-pr**: 0e58a0f, 7ae218b; feature-close archives in the open PR and leaves the source issue open until the merge; reviewer PASS round 2; all check scripts pass; new evals written, not run (budget); main's T5 extension became T22
