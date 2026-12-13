@@ -36,3 +36,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **T22** `b3bb70f` eval written, not run (budget); 2 review rounds PASS; check scripts, 293 script tests and checks/run.mjs green; eval-coverage up to date
 - **T23** `f640cc8` eval written, not run (budget); 7 pr-ready evals; reviewed in 3 rounds, PASS; check scripts pass (check-skill-refs flags only plan-drop until T24; 293 script tests ok)
 - **T24** `c64270c` eval written, not run (budget); 4 review rounds, PASS on round 4; check scripts pass (check-version/skill-scripts unchanged); smoke is checks plus review
+- **T25** `d47e0a9` eval written, not run (budget); check-skill-refs, wiring, frontmatter, callers, evals, version, skill-scripts (293 tests) and eval-coverage --check pass; review-skill-links read; reviewer PASS after 2 rounds; no demo site

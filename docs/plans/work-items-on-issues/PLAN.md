@@ -197,7 +197,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   passes.
   depends-on: T23
 
-- [ ] **T25** - story: WI6. Delete `feature-close` and its evals that the new skills
+- [x] **T25** - story: WI6. Delete `feature-close` and its evals that the new skills
   replaced. Rewire every mention: `feature-build`'s Finish and hand-off, `change-build`
   and `major-upgrade` (their Archive sections go; hand-offs name `/pr-ready`),
   `issue-resolve`, `git-workflow`, `decision-review`, `pr-describe`, `work-items`,
