@@ -188,8 +188,10 @@ commits, in the hand-off.
 
 7. **Mark it ready.** If the user said yes and the PR is a draft: `gh pr ready <n>`.
 
-8. **Merge, only when the request asked for it.** Skip it while follow-ups are still unfiled
-   (drafts not yet filed): say "merge pending until the follow-ups are filed". Never merge
+8. **Merge, only when the request asked for it.** Skip it while follow-ups are still waiting
+   to be filed (drafts handed back, or filing not yet done): say "merge pending until the
+   follow-ups are filed". Follow-ups only listed in the reply because the project has no
+   Follow-ups setting don't block it. Never merge
    ahead of the filing and link commit. Merge as
    `git-workflow`'s "Merging, and cleaning up after" says: wait for the checks, use the repo's
    method, and offer the cleanup after. Merge this PR. On the PR that merges last, merge the
