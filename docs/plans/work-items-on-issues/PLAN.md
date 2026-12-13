@@ -114,7 +114,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   can only be fully proved once T18 exists, so it runs again in T18.
   depends-on: T3
 
-- [ ] **T22** - story: WI3 (AC7-AC10). `feature-explore`: spike PRs whose `Part of` names
+- [x] **T22** - story: WI3 (AC7-AC10). `feature-explore`: spike PRs whose `Part of` names
   the source issue are found and their `## Outcome` read as answers (R30), listed as
   `Spike: <owner/name>#N` lines in `BRIEF.md`; a pitch also follows its `From` line to its
   idea's spikes (R31). `feature-design`: reads the Outcomes the brief lists before deciding,
