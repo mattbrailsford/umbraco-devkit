@@ -153,5 +153,4 @@ places with the same bug from step 7, one line each.
   tracker issue or comment, if there is one, and stop. That skill decides what runs next.
 - **Otherwise**, show the drafted tracker issue or comment and create it only on the user's
   yes. Then invoke `work-items` (Skill tool), follow "Filing follow-ups" for the places step 7
-  found with the same bug, and if any were filed, name each issue's link beside its line in
-  the reply.
+  found with the same bug, and if any were filed, `work-items` reports the links.

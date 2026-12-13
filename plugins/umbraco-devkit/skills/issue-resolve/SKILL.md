@@ -177,4 +177,4 @@ resolution and wait for confirmation before posting it.
   split follow-ups as drafts to file, once the resolution is posted or declined, or once the
   lane hands off without a fix, and stop. That skill decides what runs next.
 - **Otherwise**, invoke `work-items` (Skill tool), follow "Filing follow-ups" for the split
-  follow-ups, and if any were filed, name each issue's link beside its line in the reply.
+  follow-ups, and if any were filed, `work-items` reports the links.

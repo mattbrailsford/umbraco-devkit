@@ -151,5 +151,5 @@ other loose ends, one line each.
   drafts to file, and stop. That skill decides what runs next.
 - **Otherwise**, post the source-issue drafts (`gh issue comment`, then
   `gh issue close --reason completed`). Then invoke `work-items` (Skill tool), follow "Filing follow-ups" for the
-  follow-ups, and if any were filed, list each issue's link beside its line in the reply.
+  follow-ups, and if any were filed, `work-items` reports the links.
   With no setting, or another one, list them in the reply, one line each.
