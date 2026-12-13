@@ -1,6 +1,6 @@
 # Plan: Work items on GitHub issues
 
-21 tasks in 9 groups, in the source idea's order: the setting and starting first, then
+22 tasks in 9 groups, in the source idea's order: the setting and starting first, then
 linking and follow-ups, then spikes, then closing and releases. Every skill task proves its behavior with an eval case tagged
 `workflow`, run with `--ablation none`; every script task with tests in `scripts/tests/`.
 
@@ -14,6 +14,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   and who may write it. Cases first. **Ask the user before changing the gist.** Then copy
   the new `cases.json` to `scripts/tests/fixtures/work-state-cases.json` and repin both
   links in `issue-labels`.
+  The contract is now at 1.5 (12-12-2026, adds the pitch's `From` line), so pin that.
   Acceptance: `scripts/check-contract.sh` reports the pinned revision is the latest;
   `scripts/check-skill-scripts.sh` still passes.
   depends-on: none
@@ -112,6 +113,16 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   passes with the plugin and sends a builder probe without starting `spike-build`. The eval
   can only be fully proved once T18 exists, so it runs again in T18.
   depends-on: T3
+
+- [ ] **T22** - story: WI3 (AC7-AC10). `feature-explore`: spike PRs whose `Part of` names
+  the source issue are found and their `## Outcome` read as answers (R30), listed as
+  `Spike: <owner/name>#N` lines in `BRIEF.md`; a pitch also follows its `From` line to its
+  idea's spikes (R31). `feature-design`: reads the Outcomes the brief lists before deciding,
+  asks when two disagree (R32), and treats spike code as a reference only. Add the `Spike:`
+  line to the BRIEF template. Evals: an idea issue with a closed spike PR that has an
+  Outcome (fold in a pitch whose `From` line names an idea with spikes, if needed).
+  Acceptance: the eval passes with the plugin; it isn't asked what the spike answered.
+  depends-on: T5, T20
 
 - [x] **T18** - story: WI9 (AC1-AC5). Write `skills/spike-build/SKILL.md`, user-invocable,
   Start step: a `spike/<slug>` branch and its worktree per `git-workflow`, one empty commit,

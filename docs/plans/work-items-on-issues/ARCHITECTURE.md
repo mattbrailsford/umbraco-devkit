@@ -93,7 +93,8 @@ skills/
     scripts/work-items.mjs      new: read the section (Spikes too), find Part of lines; Node
   spike-build/SKILL.md          new: start a spike, end it with an Outcome, never merge
   git-workflow/SKILL.md         spike/ among the branch types
-  feature-explore/SKILL.md      issue-form mapping, Source pitch: line, issue as an idea
+  feature-explore/SKILL.md      issue-form mapping, Source pitch: line, issue as an idea, Spike: lines
+  feature-design/SKILL.md       reads the Outcome of each spike the brief lists
   pr-describe/
     SKILL.md                    adds Part of from BRIEF.md's source line, keeps one already there
     templates/pr-start.md       Part of line beside Closes
