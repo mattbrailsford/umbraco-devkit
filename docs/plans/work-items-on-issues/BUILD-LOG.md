@@ -31,3 +31,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **T16** `b650654` eval written, not run (budget); reviewer PASS round 2; check-frontmatter, check-skill-refs, check-skill-wiring, check-evals, eval-coverage --check pass; fixture and fake gh proven by hand against sync-release (dry run, then one comment on #30, #31 skipped)
 - **T17 (no evals yet)**: 7c85b6f 8.15.0 bump, README/HOW-IT-WORKS/CLAUDE.md updated; reviewer PASS; all check scripts and check-contract pass; evals written elsewhere, not run (budget); T17 not ticked
 - **Whole-feature review fix round 1**: 89c5e65 refactor: A1-A4, B1-B3, C, D1-D2 and suggestions fixed; all check scripts and pre-review checks pass; awaiting re-review
+- **Whole-feature review fix round 2**: 3bb53ac refactor: issue-resolve asks-once keeps the re-ask FAIL; link wording shortened; all checks pass
