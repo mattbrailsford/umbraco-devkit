@@ -162,6 +162,54 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   a yes.
   depends-on: T3, T20
 
+- [ ] **T23** - story: WI6. New user-invocable skill `pr-ready`, replacing `feature-close`'s
+  close-in-the-open-PR path and `change-build`'s and `major-upgrade`'s Archive steps. Run
+  once, after the user has tested, on the current branch's open PR (draft or ready), for any
+  build route. In order: find the plan for the branch (a plan folder, a change file, an
+  upgrade file, or none, as from `quick-fix`); stop on an unticked task; check unresolved
+  review comments; for a plan: status line, save lasting decisions to project memory, fix
+  links into it, move it to the archive (a beta/RC upgrade stays live), archive a source idea
+  file whose work is all done, file the status line's leftovers through `work-items`;
+  decide `Closes #N` (the source issue is finished) or `Part of #N` (work is left); commit;
+  invoke `pr-describe`, which writes the final body after the archive so links point there;
+  push and mark the PR ready. One yes covers the archive commit, the push, the
+  Closes/Part of choice and marking ready. No closing comment on the issue: GitHub closes it
+  on merge, and `issue-sync`'s Released comment says when it shipped. A feature shipped to
+  two version lines archives in the PR that merges last; the other line's PR gets only its
+  Closes/Part of line. Keep #227's "if review changes the design, undo the archive commit"
+  and "Feedback after the plan is archived" rules. `pr-describe`: a `Closes #N` slot when it
+  is told the issue is finished, and the "Before merge" line names `/pr-ready`. Nothing runs
+  after the merge, so drop the second-run path from the merge. Evals: move or rewrite the
+  feature-close evals that test this path, and add a `quick-fix` PR with no plan (only
+  Closes and ready) and a change-file PR.
+  Acceptance: the evals are written and reviewed (not run, budget); every CLAUDE.md check
+  passes.
+  depends-on: T12, T22
+
+- [ ] **T24** - story: WI6. New user-invocable skill `plan-drop`: a plan dropped or
+  replaced, with no PR to finish (never built, or its PR closed unmerged). It keeps
+  `feature-close`'s dropped and replaced paths: ask why, status line (`Dropped` or
+  `Replaced by <name>`), save lasting decisions, archive on a short-lived branch with a PR
+  as today (or locally when the plan was never committed), and the source issue stays open
+  unless the user says otherwise. For feature plans, change files and upgrade files. Eval:
+  a dropped plan that was committed to trunk.
+  Acceptance: the eval is written and reviewed (not run, budget); every CLAUDE.md check
+  passes.
+  depends-on: T23
+
+- [ ] **T25** - story: WI6. Delete `feature-close` and its evals that the new skills
+  replaced. Rewire every mention: `feature-build`'s Finish and hand-off, `change-build`
+  and `major-upgrade` (their Archive sections go; hand-offs name `/pr-ready`),
+  `issue-resolve`, `git-workflow`, `decision-review`, `pr-describe`, `work-items`,
+  `project-init` (its CLAUDE.md template's pipeline line names `/pr-ready` and `/plan-drop`,
+  and on a rerun it offers to swap an old "`/feature-close` once the PR is merged" line).
+  Update the repo's `CLAUDE.md` (file owners, cross-owner write 4, families), README and
+  HOW-IT-WORKS. Major bump to 9.0.0, since `/feature-close` goes away; the release notes
+  say what replaces it. Run `check-skill-refs.sh` and `review-skill-links`.
+  Acceptance: `git grep feature-close` finds nothing outside `docs/plans/`, `docs/archive/`
+  and the allowlist; every CLAUDE.md check passes.
+  depends-on: T23, T24
+
 ## After a release
 
 - [x] **T13** - story: WI7 (AC1, AC2, AC4, AC5). `issue-labels.mjs sync-release <tag>

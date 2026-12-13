@@ -107,3 +107,8 @@
 - **13-12-2026** Supersedes the 13-12-2026 entry saying no devkit skill reads a pitch's `From` line: `feature-explore` now reads it (R31), so `work-items` has a "From lines" section with the contract 1.5 format and `feature-explore` points to it. No script reads it yet, so the `from_lines` cases are still not run (feature-build, task T22 fix round, agent)
 - **13-12-2026** (feature-build, task T22, agent) feature-close Preflight: a message that already approves the close of an already-archived plan's source issue counts as the yes, so it isn't asked again (small extra from the merge review).
 - **13-12-2026** (feature-build, task T22, agent) Added a From lines section to work-items and two extra eval cases (pitch From, design spike conflict) beyond the plan's single explore eval, per review.
+- **13-12-2026, feature-build (user).** `pr-ready` and `plan-drop` replace `feature-close`
+  in this PR (T23-T25). A close step after the merge cost an extra PR and got skipped
+  (Umbraco.AI had shipped plans still unarchived months later), and running a close twice,
+  or `/change-build <slug>` as a close, made no sense. The source issue closes through
+  `Closes #N` on merge. T17 now runs after T25, and its bump is major (9.0.0), not minor.
