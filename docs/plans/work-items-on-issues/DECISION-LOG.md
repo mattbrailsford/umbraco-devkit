@@ -129,3 +129,5 @@
 - **13-12-2026, feature-build (user).** `plan-drop` becomes `plan-archive` (T26) and also
   archives a shipped plan that `pr-ready` missed, so a merged PR's plan still has a skill.
   Umbraco.AI had three such plans. The normal path stays `pr-ready`, before the merge.
+- **13-12-2026** plan-drop is allowlisted in skill-ref-allowlist.txt as the old name in the plan's rename history (feature-build, task T26, agent)
+- **13-12-2026** Reviewer suggestions left unapplied after PASS: pr-ready should skip beta/RC upgrade files in its /plan-archive pointer; project-init template CLAUDE.md line 51 names plan-archive only for dropped plans; pr-ready description has no pointer to plan-archive (feature-build, task T26, agent)

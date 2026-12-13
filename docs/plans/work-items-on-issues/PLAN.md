@@ -210,7 +210,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   and the allowlist; every CLAUDE.md check passes.
   depends-on: T23, T24
 
-- [ ] **T26** - story: WI6. Rename `plan-drop` to `plan-archive` (not shipped yet, so no
+- [x] **T26** - story: WI6. Rename `plan-drop` to `plan-archive` (not shipped yet, so no
   extra bump beyond 9.0.0). It takes any plan with no open PR to carry the archive: dropped,
   replaced, or shipped but never archived (its PR merged and `pr-ready` wasn't run). It
   checks for a merged PR on the plan's branch to tell which: a merged one gives a `Shipped`
