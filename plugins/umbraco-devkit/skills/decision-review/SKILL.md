@@ -32,7 +32,8 @@ ranked list.
 
 1. Resolve the plan folder: the path given in the argument; else match the current
    branch/worktree name against a plan folder the way `feature-build` does (see the project's
-   `CLAUDE.md`); else stop and ask.
+   `CLAUDE.md`), then against the archive, since a plan can be archived while its PR is open;
+   else stop and ask.
 2. Confirm `BUILD-LOG.md` has at least one entry. If it's empty or missing, nothing has been
    built yet — say so and stop rather than reviewing an empty diff.
 

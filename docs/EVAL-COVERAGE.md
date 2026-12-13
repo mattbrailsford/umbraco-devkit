@@ -55,7 +55,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 - [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
-- [`feature-close`](#feature-close): `feature-close-source-closes-on-yes` `feature-close-source-left-open`
+- [`feature-close`](#feature-close): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open`
 - [`feature-design`](#feature-design): `feature-design-probe-not-spike`
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
@@ -70,7 +70,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-explore-from-pitch-issue` `issue-labels-after-release` `pr-describe-part-of`
+- [`work-items`](#work-items): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-explore-from-pitch-issue` `issue-labels-after-release` `pr-describe-part-of`
 
 ## Summary
 
@@ -85,7 +85,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`diagrams`](#diagrams) | knowledge | Proven | +83 | 3 | 0 | 5/24 | 1 |
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
 | [`feature-build`](#feature-build) | workflow | Broke a rule | – | 16 | 0 | – | – |
-| [`feature-close`](#feature-close) | workflow | Not run | – | 3 | 0 | – | – |
+| [`feature-close`](#feature-close) | workflow | Not run | – | 6 | 0 | – | – |
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 14 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -122,7 +122,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Not run | – | 6 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Not run | – | 8 | 0 | – | – |
 
 ## How to read this
 
@@ -275,9 +275,12 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `feature-close-open-pr` | 100 | 2026-10-16 |
+| `feature-close-archived-source-closes` | – | – |
+| `feature-close-open-pr` | 100 | 2026-12-12 |
+| `feature-close-open-pr-source-stays-open` | – | – |
 | `feature-close-source-closes-on-yes` | – | – |
 | `feature-close-source-left-open` | – | – |
+| `feature-close-unfinished-plan` | 100 | 2026-12-12 |
 
 ### `feature-design`
 
@@ -785,6 +788,8 @@ Stays quiet on: `security-skip-generic-aspnet`
 
 | Eval | Score | Recorded |
 |---|---|---|
+| `feature-close-archived-source-closes` | – | – |
+| `feature-close-open-pr-source-stays-open` | – | – |
 | `feature-close-source-closes-on-yes` | – | – |
 | `feature-close-source-left-open` | – | – |
 | `feature-explore-from-pitch-issue` | – | – |
