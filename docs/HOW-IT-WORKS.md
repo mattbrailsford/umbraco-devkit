@@ -67,6 +67,7 @@ Every other skill you run works around those flows and never builds a feature or
   `dependency-review` sorts Dependabot PRs, security alerts, and out-of-date packages by what
   each touches, and hands chosen bumps to `quick-fix`.
 - **Finishes the PR.** `pr-ready` runs once you've tested a build, on any route: it archives the plan, change file or upgrade file in the open PR, sets `Closes` or `Part of` for the source issue, has `pr-describe` write the final description, and marks the PR ready. Ask it to merge (`--merge`, or "mark it ready and merge it") and the same yes also merges the PR once its checks pass; it never offers otherwise.
+- **Drops a plan.** `plan-drop` archives a plan, change file or upgrade file you've dropped or replaced, when there is no PR to finish. It asks why, records it, and opens a small PR for the move (or moves it locally if it was never committed). The source issue stays open unless you say otherwise.
 - **Tidies up after.** `feature-close` moves a closed plan out of the plans folder,
   in the feature's own PR once you've tested it, or when the plan is dropped.
 - **Sets up and ships.** `project-init` prepares a project, `github-init` its first public

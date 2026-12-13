@@ -40,7 +40,7 @@ workflow" section (default `docs/archive`, one sub-folder per kind).
    gh pr view <argument or current branch> --json number,state,isDraft,baseRefName,headRefName,url,body
    ```
    Open, draft or not: carry on. Merged: nothing is left to finish; say so and stop. Closed
-   without merging: the plan was dropped. That is plan-drop's job, not this skill's; say so
+   without merging: the plan was dropped. That is `plan-drop`'s job, not this skill's; say so
    and stop.
 2. **Check the working tree is clean** and the branch is the PR's, level with its remote (use
    its worktree if it has one). If not, stop and report.

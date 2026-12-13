@@ -63,6 +63,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`issue-labels`](#issue-labels): `issue-labels-after-release`
 - [`issue-resolve`](#issue-resolve): `issue-resolve-files-followups`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
+- [`plan-drop`](#plan-drop): `plan-drop-committed-plan`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`pr-ready`](#pr-ready): `pr-ready-asks-first` `pr-ready-change-file` `pr-ready-closes-source` `pr-ready-keeps-current-description` `pr-ready-merges-after-checks` `pr-ready-quick-fix-no-plan` `pr-ready-unfinished-plan`
 - [`project-init`](#project-init): `project-init-work-items-kept`
@@ -101,6 +102,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 22 | 5 | – | – |
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`plain-writing`](#plain-writing) | knowledge | Proven | +75 | 9 | 0 | 6/10 | 1 |
+| [`plan-drop`](#plan-drop) | workflow | Not run | – | 1 | 0 | – | – |
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 8 | 0 | – | – |
 | [`pr-ready`](#pr-ready) | workflow | Not run | – | 7 | 0 | – | – |
@@ -453,6 +455,12 @@ Stays quiet on: `major-upgrade-skip-product-patch`
 | Before handing it over | **no eval** | | | | | |
 
 Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-message`
+
+### `plan-drop`
+
+| Eval | Score | Recorded |
+|---|---|---|
+| `plan-drop-committed-plan` | – | – |
 
 ### `pr-demo`
 
