@@ -130,7 +130,7 @@ way: a plan's folder name is its name, and other plans refer to it by that.
 ### When a plan closes
 
 Once you've tested a feature, run `pr-ready` while its PR is still open. It archives the
-plan as the PR's last commit, so there's no second PR to review, and trunk only gets the move if
+plan in the PR itself, so there's no second PR to review, and trunk only gets the move if
 the feature merges. It sets `Closes` or `Part of` for the source issue, has `pr-describe`
 write the final description, and marks a draft ready (add `--merge` to merge it too). GitHub
 closes the issue when the PR merges, so nothing runs after the merge. If review then shows the

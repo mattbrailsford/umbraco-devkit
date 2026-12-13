@@ -15,7 +15,7 @@ argument-hint: "[--merge] [PR number | feature slug | plan, change or upgrade fi
 # pr-ready
 
 The last step before a merge. Nothing runs after the merge, so everything the merge needs is
-done here, in the PR: the plan moves to the archive as its last commit, the description is
+done here, in the PR: the plan moves to the archive in a commit on its branch, the description is
 written with links that point at the archive, and the source issue closes through `Closes #N`
 when the PR merges.
 
@@ -85,26 +85,32 @@ The project's archive folder (`<archive-path>`), set next to the plan-folder pat
 
 ## Ask once
 
-Before changing anything, show what the run will do and ask for one yes. "Make the PR ready"
-starts this skill; it isn't the yes. Only an answer to this question, or an earlier message
-that already approves what the question covers, is. The one question covers:
+Before changing anything, stop with **one yes/no question**. "Make the PR ready" starts this
+skill; it isn't the yes. Only an answer to this question, or an earlier message that already
+approves what it covers, is.
 
-- what this run does to this PR, stated exactly: archive and push (the plan lands in this
-  PR's last commit), or, on a PR that doesn't merge last, only its `Part of` line and "ready"; on a beta or RC upgrade PR, no archive, `Part of`
-  and "ready" (see "Finish the PR");
-- whether they've finished testing, since feedback is easier while the plan is live;
-- `Closes #N` or `Part of #N` for the source issue, and for an idea issue, whether anything in
-  it is still left (Finish step 5);
-- a source idea file: whether anything in it is left;
-- with more than one version line: which PR merges last (Preflight step 8);
-- the follow-ups to file (see Hand off), as `work-items`' "Filing follow-ups" asks;
-- marking the PR ready, if it's a draft. They can say no to this part and click the button on
-  GitHub;
+State what the run will do as plain statements, then ask once, "Go ahead?". Don't turn the
+parts into separate questions; one yes covers all of them. State:
+
+- the move: archive and push on this PR's branch. On a PR that doesn't merge last, only its
+  `Part of` line and "ready"; on a beta or RC upgrade PR, no archive, `Part of` and "ready"
+  (see "Finish the PR");
+- the issue line, picked for the user: `Closes #N`, or `Part of #N` when something is left
+  in the issue (Finish step 5);
+- a source idea file, if the plan has one (`Source idea:` names a file, not an issue): used up,
+  so it moves to `<archive-path>/ideas/`, or work left, so it stays;
+- the follow-ups it will file (see Hand off), as `work-items`' "Filing follow-ups" asks;
+- marking the PR ready, if it's a draft (they can say no and click the button on GitHub);
+- with more than one version line, which PR it takes to merge last (Preflight step 8);
 - only when the request asks for it (`--merge`, or words such as "mark it ready and merge
   it"): the merge of this PR, once the checks pass; on the PR that merges last, also the other
   lines' PRs first, if they're already ready. Without such a request, never offer to merge.
 
-A PR with no file to archive has no archive, status or idea part: its question is the `Closes`
+Take testing as done when the request says so ("I've tried it out"); ask about it only when
+it doesn't, inside the same question. If one part can't be decided (which PR merges last, whether the issue has work
+left), name the choice inside the same question with your pick, so a plain yes accepts it.
+
+A PR with no file to archive has no archive, status or idea part: it states the `Closes`
 line, marking ready, and the merge if asked for.
 
 ## Finish the PR
@@ -158,8 +164,8 @@ list the file's picked backports not ported yet, with their commits, in the hand
    - Upgrade file: `<archive-path>/upgrades/v<major>.md`, and its screenshots folder with it.
    - A change or upgrade file's Follow-ups line with no issue link is still open. Draft it for
      the Hand off; file nothing here.
-   - A source **idea file** (`Source idea:` names a file, not an issue): when the user said
-     nothing is left, `git mv <ideas-path>/<idea-name>.md <archive-path>/ideas/`. Never edit it.
+   - A source **idea file** (`Source idea:` names a file, not an issue): when the yes accepted
+     that nothing is left, `git mv <ideas-path>/<idea-name>.md <archive-path>/ideas/`. Never edit it.
 
    Then one commit on the PR's branch, `docs: archive <slug> plan`, and a plain push. No
    other PR.
