@@ -41,7 +41,7 @@ The project's archive folder (`<archive-path>`), set next to the plan-folder pat
    gh pr view <argument or current branch> --json number,state,isDraft,baseRefName,headRefName,url,body
    ```
    Open, draft or not: carry on. Merged: nothing is left to finish here. If it built a plan
-   folder, change file or upgrade file (not a beta or RC upgrade file, which stays live) still
+   folder, change file or upgrade file (a beta or RC upgrade file stays live, as "Finish the PR" says) still
    in its live folder, point at `/plan-archive`, which
    archives it after the merge; otherwise say so and stop. Closed without merging: the plan
    was dropped. That is `plan-archive`'s job, not this skill's; say so and stop.
@@ -90,7 +90,8 @@ starts this skill; it isn't the yes. Only an answer to this question, or an earl
 that already approves what the question covers, is. The one question covers:
 
 - what this run does to this PR, stated exactly: archive and push (the plan lands in this
-  PR's last commit), or, on a PR that doesn't merge last, only its `Part of` line and "ready";
+  PR's last commit), or, on a PR that doesn't merge last, only its `Part of` line and "ready"; on a beta or RC upgrade PR, no archive, `Part of`
+  and "ready" (see "Finish the PR");
 - whether they've finished testing, since feedback is easier while the plan is live;
 - `Closes #N` or `Part of #N` for the source issue, and for an idea issue, whether anything in
   it is still left (Finish step 5);
@@ -108,10 +109,14 @@ line, marking ready, and the merge if asked for.
 
 ## Finish the PR
 
-Skip the steps that don't fit the route. With no file to archive, on a version line's PR
-that doesn't merge last, or for an upgrade to a beta or RC (it stays live, nothing moves), go
-straight to step 5. For that upgrade, list its picked backports not ported yet, with their
-commits, in the hand-off.
+Skip the steps that don't fit the route. With no file to archive, or on a version line's PR
+that doesn't merge last, go straight to step 5.
+
+**A beta or RC upgrade PR** takes this skill too, but nothing moves: its upgrade file stays
+live for the next refresh. Its issue line is always `Part of <ref>`, since only the
+final-release PR closes the issue: an existing `Closes` line in the body becomes `Part of`,
+and `pr-describe` gets no `--closes`. Go straight to step 5, then do 6 and 7 as usual, and
+list the file's picked backports not ported yet, with their commits, in the hand-off.
 
 1. **Write the status line.** Plan folder: at the top of its `README.md`, under the title
    (create the README with a title, the line and a plain list of the files if there is none).
@@ -165,6 +170,8 @@ commits, in the hand-off.
      team closes it.
    - Any other issue this PR finishes (a bug a change file or a fix is for): `Closes <ref>`.
    - An issue the PR already closes: its `Closes` line stays. Add no line.
+   - A beta or RC upgrade PR: `Part of <ref>`, whatever the two bullets above say (see the
+     beta or RC paragraph above).
    - With two version lines, only the PR that merges last (the archiving one) can carry
      `Closes`; a PR that doesn't merge last carries `Part of <ref>`.
 
@@ -231,7 +238,7 @@ leftovers and any other loose ends, one line each.
   That skill decides what runs next.
 - **Otherwise**, invoke `work-items` (Skill tool) and follow "Filing follow-ups" for the
   follow-ups; if any were filed, it reports the links. For a change or upgrade file's
-  Follow-ups, write each issue's link beside its line in the archived file, commit
+  Follow-ups, write each issue's link beside its line in the file (the archived one, or the live upgrade file of a beta or RC), commit
   `docs: link filed follow-ups for <slug>` and push. With no setting, list them in the
   reply, one line each. Then run step 8 if asked. Unless it merged, tell the user the PR is
   theirs to merge, and don't offer to merge.

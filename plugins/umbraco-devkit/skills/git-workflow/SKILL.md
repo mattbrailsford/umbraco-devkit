@@ -2,10 +2,11 @@
 name: git-workflow
 description: >-
   Conventional Commits, trunk vs. branch by change size, how a package's versions relate
-  to the CMS majors it supports, and replying to or resolving feedback on an open PR. Use
-  when committing, branching, switching branches with work still in progress, deciding how
-  to structure either, or responding to review comments (human or automatic) in an Umbraco
-  project. Not for release pipelines.
+  to the CMS majors it supports, and replying to or resolving feedback on an open PR,
+  and merging a PR and cleaning up after (merge method, waiting for checks, removing the
+  worktree and branch). Use when committing, branching, switching branches with work still
+  in progress, deciding how to structure either, responding to review comments (human or
+  automatic), or merging a PR in an Umbraco project. Not for release pipelines.
 
 ---
 

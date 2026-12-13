@@ -565,10 +565,12 @@ a green build and unit tests aren't Finish.
    side, with the click path, and says how each difference was sorted.
 9. **Watch the PR's first CI run** to the end. It's the first restore and build from a clean
    machine, so an SDK, feed or lock file change shows here first. A failure becomes a task,
-   built and reviewed as above. Hand back only once CI passes. If the target is the major's
-   final release, tell the user to test it locally (the demo site, or `pr-demo`), then run
-   `/pr-ready <PR number>` once they're happy: it archives the upgrade file in the same PR and
-   marks it ready.
+   built and reviewed as above. Hand back only once CI passes. Then tell the user to test it
+   locally (the demo site, or `pr-demo`) and run `/pr-ready <PR number>` once they're happy.
+   That is the one `/pr-ready` per route, for a beta or RC upgrade as well as the final
+   release. For the final release it archives the upgrade file in the same PR; for a beta or RC
+   it marks the PR ready and sets its issue line but archives nothing, and the file stays live
+   for the next refresh.
 
 ## Rules
 
