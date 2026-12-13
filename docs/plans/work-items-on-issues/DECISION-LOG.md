@@ -126,3 +126,6 @@
 - **13-12-2026** feature-close evals: 4 deleted (3 covered by pr-ready-asks-first, pr-ready-unfinished-plan, pr-ready-closes-source; 2 tested the comment-then-close and post-merge run that no longer exist), feature-close-source-left-open moved to pr-ready-source-left-open; new pr-ready-two-version-lines written, not run (feature-build, task T25, agent)
 - **13-12-2026** CLAUDE.md cross-owner write 4 (Status line) and archive moves now belong to pr-ready and plan-drop; families table gained a Plans row (feature-build, task T25, user)
 - **13-12-2026** docs/eval-scores.json still holds feature-close-open-pr and feature-close-unfinished-plan entries; T17 records scores and clears them (feature-build, task T25, agent)
+- **13-12-2026, feature-build (user).** `plan-drop` becomes `plan-archive` (T26) and also
+  archives a shipped plan that `pr-ready` missed, so a merged PR's plan still has a skill.
+  Umbraco.AI had three such plans. The normal path stays `pr-ready`, before the merge.

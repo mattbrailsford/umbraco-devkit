@@ -210,6 +210,23 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
   and the allowlist; every CLAUDE.md check passes.
   depends-on: T23, T24
 
+- [ ] **T26** - story: WI6. Rename `plan-drop` to `plan-archive` (not shipped yet, so no
+  extra bump beyond 9.0.0). It takes any plan with no open PR to carry the archive: dropped,
+  replaced, or shipped but never archived (its PR merged and `pr-ready` wasn't run). It
+  checks for a merged PR on the plan's branch to tell which: a merged one gives a `Shipped`
+  status line and needs no "why" question; otherwise it asks, as today. The source issue:
+  for a shipped plan, if GitHub didn't close it, the same yes may close it as completed
+  (or leave it open when work is left); for a dropped one, unchanged. For feature plans,
+  change files and upgrade files (a shipped beta or RC upgrade stays live, as in
+  `pr-ready`). `pr-ready` and the hand-offs in `change-build` and `major-upgrade` point a
+  merged, never-archived plan at `/plan-archive` instead of an archive by hand. Rename
+  every mention, the eval folder and tags. Define `<archive-path>` where `change-build` and
+  `major-upgrade` use it, or point at where it's defined. Eval: a feature plan whose PR
+  merged, never archived.
+  Acceptance: `git grep plan-drop` finds nothing outside `docs/plans/`; the eval is written
+  and reviewed (not run, budget); every CLAUDE.md check passes.
+  depends-on: T25
+
 ## After a release
 
 - [x] **T13** - story: WI7 (AC1, AC2, AC4, AC5). `issue-labels.mjs sync-release <tag>
