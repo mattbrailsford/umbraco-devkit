@@ -6,7 +6,7 @@ description: >-
   otherwise a summary, why, how to verify, and risks. With `--start`, the short body of the
   draft PR a build opens when it starts. Use whenever a PR is opened or updated.
 user-invocable: true
-argument-hint: "[--start] [PR number | plan folder | task file | leave blank for the current branch]"
+argument-hint: "[--start] [--lines-only] [--closes <issue>] [--plan-archived-in <PR>] [--archived-by <PR>] [PR number | plan folder | task file | leave blank for the current branch]"
 ---
 
 # Describe a pull request
@@ -40,6 +40,20 @@ no decision to review. In its place:
    nothing.
 4. Report the PR URL.
 
+## Lines only
+
+With `--lines-only`, the body is still current: only the issue line and the `Before merge` line
+change. Skip the workflow below, including `decision-review` and the diff.
+
+1. Read the live body (`gh pr view <n> --json body`). The user may have edited it.
+2. Change only these, and nothing else in it:
+   - the issue line, as "Closes line" below says: `Closes <ref>` for `--closes <ref>`, or
+     `Part of <ref>`, kept or added as "Part of line" says;
+   - the `**Before merge:**` line, swapped for the `**Plan archived:**` line when the plan is
+     archived, or left out when the file stays live (see "Before merge line").
+   Keep the marker as it is. Links pinned to a commit still work after a move.
+3. Save and publish as step 5 does. Report back as step 6 does.
+
 ## Workflow
 
 1. **Check for a plan folder.** Does `docs/plans/<feature-slug>/` exist for the current branch
@@ -47,9 +61,8 @@ no decision to review. In its place:
    `quick-fix` or trunk-based commit won't have one, and that's expected, not an error. A
    change file (`docs/changes/<slug>.md`, from `change-build`), given as the argument or
    matching the branch, is not a plan folder: use the plain summary style. Not there? Look in
-   the archive (`docs/archive/plans/`, or the path `CLAUDE.md` sets): `feature-close` archives
-   a plan while its PR is still open. Use it from there, and read `docs/plans/<feature-slug>/`
-   below as that folder.
+   the archive (the folder `CLAUDE.md` sets, with a `plans` sub-folder): a plan is archived
+   while its PR is still open. Use it from there, and read the plan folder below as that one.
 
 2. **Gather context.**
    - Resolve `<base>` first, using `git-workflow`'s "Resolving the base branch" (branch
@@ -148,12 +161,18 @@ no decision to review. In its place:
    - **No plan folder** — use `templates/pr-plain.md`: Summary, Why, How to verify, Risk /
      rollback. A diagram-heavy outline on a five-line fix is noise, not help.
    - **Before merge line.** A PR with a plan folder, change file or upgrade file ends with the
-     template's `**Before merge:**` line, naming the command that archives it:
-     `/feature-close <slug>`, `/change-build <slug>` or `/major-upgrade <major>`. Leave it out
-     for an upgrade to a beta or RC, whose file stays live. Once the file is in the archive,
-     keep the body's `**Plan archived:**` line in its place.
+     template's `**Before merge:**` line, which sends the reader to `pr-ready` by naming `/pr-ready`. Leave it out when the file
+     stays live on purpose, as an upgrade to a beta or RC does. Given `--plan-archived-in
+     <PR>` (this PR carries the archive commit), write the template's `**Plan archived:**`
+     line in its place. Given `--archived-by <PR>`, keep the `Before merge` line but name that
+     PR as the one that archives the plan; say nothing about where.
    - Either way, write it following `plain-writing`: one person explaining a change to
      another, plain language, no jargon that isn't already in the codebase.
+
+   **Closes line.** Given `--closes <issue>`, the issue is finished: the template's `Closes`
+   line names it, as `#N` in this repo or `owner/name#N` in another. Without the argument, keep
+   the `Closes` line the body already has, or the one the branch's issue calls for, as before.
+   `Part of` lines follow `work-items`' "Part of lines".
 
    **Part of line.** When `BRIEF.md` (plan folder style) has a `Source pitch:` or
    `Source idea:` line naming an issue, put the template's `Part of` line beside `Closes`,
@@ -170,6 +189,9 @@ no decision to review. In its place:
    - No PR yet (either case): open it with `gh pr create --body-file <the saved draft>`,
      following `git-workflow`'s "Pull requests" section, instead of `gh pr edit`. Always
      `--body-file`, never `--body`.
+   - End a body you wrote in full with the marker `<!-- described-at: <sha> -->`, where `<sha>`
+     is the pushed `HEAD` the body was written against. It says which code the body describes,
+     so a later `--lines-only` run knows whether the body is still current.
    - Confirm the update succeeded. A draft PR stays a draft: the user marks it ready.
 
 6. **Report back**, briefly: the PR URL, the saved description's path (if any), and a short

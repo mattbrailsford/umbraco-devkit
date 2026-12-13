@@ -24,7 +24,8 @@ These decide what belongs in this repo. Check a new rule, skill, or section agai
   ahead without asking. A label change is reversible and promises nothing, so a run the user
   started (such as `issue-backlog`) applies the ones its own work makes. Batch the risky
   asks into as few stops as the work allows, and let one yes cover a whole row: a fix's
-  approach and its comment, or every version line of a fix and its merge.
+  approach and its comment, or every version line of a fix and its merge. `pr-ready`'s one yes
+  also covers its merge, but only when the request asked for the merge.
 - **Front-load human input where it's cheap.** A mockup, a design decision, a drafted PR
   description: show it once, early, before code or commits depend on it, rather than asking
   in small pieces as the work proceeds.

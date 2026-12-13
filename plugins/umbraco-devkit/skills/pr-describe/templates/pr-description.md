@@ -35,7 +35,7 @@ when there are none. Every line starts with `> `.}
 
 {Exactly one sentence: the problem this PR solves and what becomes possible once it ships.}
 
-{Closes #<issue-number>, if any, on its own line.}
+{Closes #<issue-number>, if any, on its own line: the issue the PR finishes, as `--closes` says.}
 
 Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue; keep the existing one when the body has one>
 
@@ -108,4 +108,13 @@ only when most of it is new or a diff would hide ownership or order. Tables neve
 
 </details>
 
-**Before merge:** once you've tested this, run `{command}` to archive its plan in this PR.
+{Plan not archived yet:}
+**Before merge:** once you've tested this, run `/pr-ready` to archive its plan and mark this ready for review.
+
+{Given `--archived-by <PR>`, in place of the line above:}
+**Before merge:** the plan is archived in #{PR}, by `/pr-ready` run there. Nothing to run here but the review.
+
+{Given `--plan-archived-in <PR>` (this PR carries the archive commit), in place of the line above:}
+**Plan archived:** the plan folder moves to `{archive-path}/plans/{feature-slug}/` in this PR. The move needs no review{; what it saved in `{file}` does}.
+
+<!-- described-at: {sha of the pushed HEAD this body was written against} -->

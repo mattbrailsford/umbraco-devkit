@@ -128,6 +128,7 @@ keeps those on the tracker (see `work-items` below).
 | I want to... | Run |
 |---|---|
 | Write the PR description: choices to check first, then screenshots and diagrams | [`/pr-describe`](plugins/umbraco-devkit/skills/pr-describe/SKILL.md) |
+| Finish a tested PR: archive its plan, set `Closes` or `Part of`, rewrite the description, mark it ready (add `--merge` to merge it too) | [`/pr-ready`](plugins/umbraco-devkit/skills/pr-ready/SKILL.md) |
 | Review a PR from outside the core team, fix small problems, link the issue it fixes, and merge it | [`/pr-review`](plugins/umbraco-devkit/skills/pr-review/SKILL.md) |
 | Try a PR yourself on the demo site, with a click-through list | [`/pr-demo`](plugins/umbraco-devkit/skills/pr-demo/SKILL.md) |
 | Review dependencies: Dependabot PRs, security alerts, and what's out of date | [`/dependency-review`](plugins/umbraco-devkit/skills/dependency-review/SKILL.md) |

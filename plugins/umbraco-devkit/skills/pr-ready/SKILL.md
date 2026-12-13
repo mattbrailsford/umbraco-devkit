@@ -1,0 +1,239 @@
+---
+name: pr-ready
+description: >-
+  Finishes a build's open pull request once you've tested it: archives its plan folder,
+  change file or upgrade file in the PR, saves what the plan decided, decides `Closes #N` or
+  `Part of #N` for the source issue, rewrites the PR description and marks the PR ready for
+  review. One yes covers all of it, and the merge too when you ask for it (`--merge`). Works for any build route, including a `quick-fix` PR
+  with no plan, where it only sets `Closes` and marks the PR ready. Use when you've tested a
+  PR's work and want it ready to merge.
+user-invocable: true
+argument-hint: "[--merge] [PR number | feature slug | plan, change or upgrade file, optional]"
+---
+
+# pr-ready
+
+The last step before a merge. Nothing runs after the merge, so everything the merge needs is
+done here, in the PR: the plan moves to the archive as its last commit, the description is
+written with links that point at the archive, and the source issue closes through `Closes #N`
+when the PR merges.
+
+## Where this writes
+
+The project's archive folder, set next to the plan-folder path in `CLAUDE.md`'s "Feature
+workflow" section (default `docs/archive`, one sub-folder per kind).
+
+- **Owns:** the move, and one `> **Status:**` line at the top of the moved file (a plan
+  folder's `README.md`, or the change or upgrade file under its title). That line is the only
+  edit this skill makes to it.
+- **Writes outside it:** `.claude/memory/` entries and nested `CLAUDE.md` files for what the
+  plan decided, link fixes in lasting files, moving a used-up source idea file to
+  `<archive-path>/ideas/`, and the change or upgrade file's Follow-ups links.
+- **Never writes the PR body.** `pr-describe` does, after the archive commit. This skill only
+  marks the PR ready.
+- **Never** edits any other file in a plan folder. They record what happened at the time.
+
+## Preflight
+
+1. **Find the PR.**
+   ```bash
+   gh pr view <argument or current branch> --json number,state,isDraft,baseRefName,headRefName,url,body
+   ```
+   Open, draft or not: carry on. Merged: nothing is left to finish; say so and stop. Closed
+   without merging: the plan was dropped. That is plan-drop's job, not this skill's; say so
+   and stop.
+2. **Check the working tree is clean** and the branch is the PR's, level with its remote (use
+   its worktree if it has one). If not, stop and report.
+3. **Find what the branch built**, in this order:
+   - a plan folder, `<plans-path>/<feature-slug>/` (the branch is named after the slug);
+   - a change file, `docs/changes/<slug>.md`;
+   - an upgrade file, `docs/upgrades/v<major>.md`;
+   - none: a `quick-fix`, or any PR with no file to archive.
+
+   Already in the archive and not in its live folder: the move was done earlier in this PR.
+   Skip the status line, the memory and link steps and the move; only redo the issue line
+   and the description.
+4. **Stop on unfinished work.** A plan's `PLAN.md`, or a change or upgrade file's task list,
+   with an unticked task (`- [ ]`): the work isn't built. Name the tasks left and send the user
+   to `feature-build`, `change-build` or `major-upgrade`, whichever built it.
+5. **Check for unresolved review comments** in the plan folder or file, following
+   `markdown-preview`'s "Comments before moving on". Archiving takes it out of the working
+   set, so list any still open and ask before going on.
+6. **Find the source issue.**
+   - Plan folder: `BRIEF.md`'s `Source pitch:` or `Source idea:` line. Run `work-items`' `read`
+     for `whenFeatureCloses`.
+   - Change or upgrade file: the issue its `Source:` line names, if any.
+   - No file: the issue the PR body already closes, or the one the user names.
+7. **Is the description still current?** Decide this now, before any edit here: this skill's
+   own commits would hide it. Read the live body's `<!-- described-at: <sha> -->` marker (last
+   line, written by `pr-describe`). If
+   `git diff <sha>..HEAD --stat -- . ':!<plans-path>' ':!<archive-path>'` prints nothing, the
+   body is **current**. If it prints files, there is no marker, or `pr-describe` didn't write
+   the body, it is **stale**. Keep the answer for Finish step 6. A rerun after this skill's own archive commit reads as
+   stale and gets a full rewrite, which is harmless.
+8. **More than one version line?** A feature that ships to `v17/dev` and `v18/dev` has one PR
+   per line. A run handles only its own PR and never touches another's branch or body. Look
+   for the other lines' open PRs (`gh pr list --head <branch>`, or the user names them), and
+   ask in the one question which PR merges last.
+   - **This PR merges last, or is the only one:** it archives, and carries the issue line
+     from Finish step 5.
+   - **It doesn't:** no archive and no move. It gets `Part of <ref>` and "ready", and its
+     `Before merge` line names the PR that archives. The user runs this skill on that PR.
+
+## Ask once
+
+Before changing anything, show what the run will do and ask for one yes. "Make the PR ready"
+starts this skill; it isn't the yes. Only an answer to this question, or an earlier message
+that already approves what the question covers, is. The one question covers:
+
+- what this run does to this PR, stated exactly: archive and push (the plan lands in this
+  PR's last commit), or, on a PR that doesn't merge last, only its `Part of` line and "ready";
+- whether they've finished testing, since feedback is easier while the plan is live;
+- `Closes #N` or `Part of #N` for the source issue, and for an idea issue, whether anything in
+  it is still left (Finish step 5);
+- a source idea file: whether anything in it is left;
+- with more than one version line: which PR merges last (Preflight step 8);
+- the follow-ups to file (see Hand off), as `work-items`' "Filing follow-ups" asks;
+- marking the PR ready, if it's a draft. They can say no to this part and click the button on
+  GitHub;
+- only when the request asks for it (`--merge`, or words such as "mark it ready and merge
+  it"): the merge of this PR, once the checks pass; on the PR that merges last, also the other
+  lines' PRs first, if they're already ready. Without such a request, never offer to merge.
+
+A PR with no file to archive has no archive, status or idea part: its question is the `Closes`
+line, marking ready, and the merge if asked for.
+
+## Finish the PR
+
+Skip the steps that don't fit the route. With no file to archive, or on a version line's PR
+that doesn't merge last, go straight to step 5.
+
+1. **Write the status line.** Plan folder: at the top of its `README.md`, under the title
+   (create the README with a title, the line and a plain list of the files if there is none).
+   Change or upgrade file: under its title.
+
+   ```md
+   > **Status:** Shipped in #<PR> into `<trunk>`. <one line: anything left undone>
+   ```
+
+   It has no date: the PR hasn't merged yet, and the PR has the date. "Anything left undone",
+   and any loose end found on the way, is also a follow-up for the Hand off. Never copy the
+   line into other files.
+
+2. **Save what outlives the plan.** Read `DECISION-LOG.md`, `ARCHITECTURE.md` and `SPEC.md`
+   (a change or upgrade file: its Decisions section). For each decision future work needs,
+   pick its lasting home:
+   - A rule for one directory or module: that directory's `CLAUDE.md`.
+   - A project-wide decision: `.claude/memory/`, type `decision`, in the format of
+     `.claude/memory/README.md`.
+   - A longer "how this works": the project's reference docs, if it keeps any. If not, keep
+     only the rule and its reason, in one of the two homes above.
+
+   Skip what a lasting file already says. Most of a plan is how the work got done, and that
+   stays in the archive.
+
+3. **Fix links into the plan.**
+   ```bash
+   git grep -n "<plans-path>/<feature-slug>" -- ':!<plans-path>' ':!<archive-path>'
+   ```
+   Each hit breaks `CLAUDE.md`'s "Plans and the archive" rule. In code, replace the link with
+   the reason itself, in a line or two. In a `CLAUDE.md`, memory or reference docs, point it at
+   the home from step 2. If nothing in step 2 fits, step 2 missed something: go back. A change
+   or upgrade file is linked by name, so the same search applies to its path. An old path link
+   in another plan is history: leave it.
+
+4. **Move it.**
+   - Plan folder: `git mv <plans-path>/<feature-slug> <archive-path>/plans/<feature-slug>`.
+   - Change file: `<archive-path>/changes/<slug>.md`, and its `<slug>-screens/` folder with it.
+   - Upgrade file: `<archive-path>/upgrades/v<major>.md`, and its screenshots folder with it.
+     An upgrade to a beta or RC stays live, since the next refresh needs the file: write no
+     status line and move nothing. List its picked backports not ported yet, with their commits,
+     in the hand-off.
+   - A change or upgrade file's Follow-ups line with no issue link is still open. Draft it for
+     the Hand off; file nothing here.
+   - A source **idea file** (`Source idea:` names a file, not an issue): when the user said
+     nothing is left, `git mv <ideas-path>/<idea-name>.md <archive-path>/ideas/`. Never edit it.
+
+   Then one commit on the PR's branch, `docs: archive <slug> plan`, and a plain push. No
+   other PR.
+
+5. **Decide the issue line.** For the source issue found in Preflight:
+   - A pitch or idea issue from a plan: `whenFeatureCloses` decides. `close`, and nothing left
+     in it: `Closes <ref>`. `leave`, no setting, or work left in it: `Part of <ref>`, since the
+     team closes it.
+   - Any other issue this PR finishes (a bug a change file or a fix is for): `Closes <ref>`.
+   - An issue the PR already closes: its `Closes` line stays. Add no line.
+   - With two version lines, only the PR that merges last (the archiving one) can carry
+     `Closes`; a PR that doesn't merge last carries `Part of <ref>`.
+
+   Post no comment and close nothing here: GitHub closes the issue when the PR merges, and
+   `issue-sync`'s Released comment says which release shipped it.
+
+6. **Update the description.** Don't edit the body yourself: invoke `pr-describe` (Skill tool)
+   for the PR, passing `--closes <ref>` when the issue line is `Closes`, and
+   `--plan-archived-in <this PR>` when this run archived the plan, or `--archived-by <PR>`
+   (the PR that archives) on a PR that doesn't merge last. The body names an archive location
+   only once the archive commit exists on the PR that carries it. Then, from Preflight
+   step 7:
+   - **Current:** also pass `--lines-only`. `pr-describe` changes the issue line and the
+     `Before merge` line and nothing else. Links in the body are pinned to commits, so the
+     move doesn't break them.
+   - **Stale** (review fixes from testing, no marker): no `--lines-only`. It rewrites the
+     whole body after the move, so its links point at the archive.
+
+   A PR with no file to archive follows the same test. If `pr-describe` changed the saved
+   `PR-DESCRIPTION.md` in the archive, commit that as a second commit,
+   `docs: update <slug> PR description`, and push. Never amend the first commit: the body's
+   links are pinned to it.
+
+7. **Mark it ready.** If the user said yes and the PR is a draft: `gh pr ready <n>`.
+
+8. **Merge, only when the request asked for it.** Skip it when the Hand off returned
+   follow-ups as drafts instead of filing them: the result says "merge pending until the
+   follow-ups are filed". Never merge ahead of the filing and link commit. Wait for the checks
+   with `gh pr checks <n> --watch`, no fixed sleeps. If a check fails, a required review is
+   missing or branch protection blocks the merge, stop and say why. Never use `--admin` and
+   never force. Use the merge method the repo already uses, as `pr-review`'s merge step says
+   (`gh pr merge <n> --squash`, `--merge` or `--rebase`). Merge this PR. On the PR that
+   merges last, merge the other lines' PRs first, but only those already ready and passing;
+   if one isn't, stop and name it, so its own run readies it. After the merge, offer to remove
+   this branch's worktree and update trunk. Without the request, stop at "ready for review".
+
+## Feedback after the plan is archived
+
+The PR can still change after this.
+
+- **A fix to the code:** make it on the branch. The plan stays archived; a decision worth
+  keeping is added to its `DECISION-LOG.md` there, by the skill making the fix.
+- **The design has to change:** the plan has to be live again. With the user's yes,
+  `git revert` the archive commit (and the description commit after it), push, put the PR back
+  to draft (`gh pr ready <n> --undo`), and run `pr-describe` again so the body has its
+  `**Before merge:**` line back. Hand off to `feature-design`, and run this skill again when the
+  rework is tested.
+
+## Rules
+
+- Archive in the open PR's own branch, never on trunk or in another PR.
+- Never archive a plan that still has unticked tasks.
+- A feature on two version lines is archived in the PR that merges last, once, and only that
+  PR can carry `Closes`. A run never edits another PR's branch or body.
+- Merge only when the request asked for it, after the one yes. Never comment on or close
+  the issue.
+- Never write the PR body: `pr-describe` does.
+
+## Hand off
+
+Report what was archived and where, what was saved to memory or a `CLAUDE.md`, the links
+repointed, any idea file archived, the issue line (`Closes` or `Part of`, with the issue), the
+PR link, and whether it's ready for review, or merged. Then the follow-ups: the status line's
+leftovers and any other loose ends, one line each.
+
+- **If another skill started this one**, return the follow-ups as drafts to file, and stop.
+  That skill decides what runs next. If the request asked for a merge and there are
+  follow-ups to file, don't merge: say "merge pending until the follow-ups are filed".
+- **Otherwise**, invoke `work-items` (Skill tool) and follow "Filing follow-ups" for the
+  follow-ups; if any were filed, it reports the links. For a change or upgrade file's
+  Follow-ups, write each issue's link beside its line in the archived file, commit
+  `docs: link filed follow-ups for <slug>` and push. With no setting, list them in the
+  reply, one line each. Then run step 8 if asked. Unless it merged, tell the user the PR is
+  theirs to merge, and don't offer to merge.
