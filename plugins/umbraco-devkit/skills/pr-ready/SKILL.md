@@ -4,9 +4,10 @@ description: >-
   Finishes a build's open pull request once you've tested it: archives its plan folder,
   change file or upgrade file in the PR, saves what the plan decided, decides `Closes #N` or
   `Part of #N` for the source issue, rewrites the PR description and marks the PR ready for
-  review. One yes covers all of it, and the merge too when you ask for it (`--merge`). Works for any build route, including a `quick-fix` PR
-  with no plan, where it only sets `Closes` and marks the PR ready. Use when you've tested a
-  PR's work and want it ready to merge.
+  review. One yes covers all of it, and the merge too when you ask for it (`--merge`). Works
+  for any build route, including a `quick-fix` PR with no plan, where it only sets `Closes`
+  and marks the PR ready. Use when you've tested a PR's work and want it ready to merge. For a
+  plan whose PR already merged or was closed, use `plan-archive`.
 user-invocable: true
 argument-hint: "[--merge] [PR number | feature slug | plan, change or upgrade file, optional]"
 ---
@@ -40,7 +41,8 @@ The project's archive folder (`<archive-path>`), set next to the plan-folder pat
    gh pr view <argument or current branch> --json number,state,isDraft,baseRefName,headRefName,url,body
    ```
    Open, draft or not: carry on. Merged: nothing is left to finish here. If it built a plan
-   folder, change file or upgrade file still in its live folder, point at `/plan-archive`, which
+   folder, change file or upgrade file (not a beta or RC upgrade file, which stays live) still
+   in its live folder, point at `/plan-archive`, which
    archives it after the merge; otherwise say so and stop. Closed without merging: the plan
    was dropped. That is `plan-archive`'s job, not this skill's; say so and stop.
 2. **Check the working tree is clean** and the branch is the PR's, level with its remote (use
@@ -106,8 +108,10 @@ line, marking ready, and the merge if asked for.
 
 ## Finish the PR
 
-Skip the steps that don't fit the route. With no file to archive, or on a version line's PR
-that doesn't merge last, go straight to step 5.
+Skip the steps that don't fit the route. With no file to archive, on a version line's PR
+that doesn't merge last, or for an upgrade to a beta or RC (it stays live, nothing moves), go
+straight to step 5. For that upgrade, list its picked backports not ported yet, with their
+commits, in the hand-off.
 
 1. **Write the status line.** Plan folder: at the top of its `README.md`, under the title
    (create the README with a title, the line and a plain list of the files if there is none).
@@ -147,9 +151,6 @@ that doesn't merge last, go straight to step 5.
    - Plan folder: `git mv <plans-path>/<feature-slug> <archive-path>/plans/<feature-slug>`.
    - Change file: `<archive-path>/changes/<slug>.md`, and its `<slug>-screens/` folder with it.
    - Upgrade file: `<archive-path>/upgrades/v<major>.md`, and its screenshots folder with it.
-     An upgrade to a beta or RC stays live, since the next refresh needs the file: write no
-     status line and move nothing. List its picked backports not ported yet, with their commits,
-     in the hand-off.
    - A change or upgrade file's Follow-ups line with no issue link is still open. Draft it for
      the Hand off; file nothing here.
    - A source **idea file** (`Source idea:` names a file, not an issue): when the user said
@@ -171,13 +172,11 @@ that doesn't merge last, go straight to step 5.
    `issue-sync`'s Released comment says which release shipped it.
 
 6. **Update the description.** Don't edit the body yourself: invoke `pr-describe` (Skill tool)
-   for the PR, passing `--closes <ref>` when the issue line is `Closes`, and
-   `--plan-archived-in <this PR>` when this run archived the plan, or `--archived-by <PR>`
+   for the PR, passing `--closes <ref>` when the issue line is `Closes`, or `--archived-by <PR>`
    (the PR that archives) on a PR that doesn't merge last. The body names an archive location
    only once the archive commit exists on the PR that carries it. Then, from Preflight
    step 7:
-   - **Current:** also pass `--lines-only`. `pr-describe` changes the issue line and the
-     `Before merge` line and nothing else. Links in the body are pinned to commits, so the
+   - **Current:** also pass `--lines-only`. Links in the body are pinned to commits, so the
      move doesn't break them.
    - **Stale** (review fixes from testing, no marker): no `--lines-only`. It rewrites the
      whole body after the move, so its links point at the archive.
@@ -189,9 +188,9 @@ that doesn't merge last, go straight to step 5.
 
 7. **Mark it ready.** If the user said yes and the PR is a draft: `gh pr ready <n>`.
 
-8. **Merge, only when the request asked for it.** Skip it when the Hand off returned
-   follow-ups as drafts instead of filing them: the result says "merge pending until the
-   follow-ups are filed". Never merge ahead of the filing and link commit. Merge as
+8. **Merge, only when the request asked for it.** Skip it while follow-ups are still unfiled
+   (drafts not yet filed): say "merge pending until the follow-ups are filed". Never merge
+   ahead of the filing and link commit. Merge as
    `git-workflow`'s "Merging, and cleaning up after" says: wait for the checks, use the repo's
    method, and offer the cleanup after. Merge this PR. On the PR that merges last, merge the
    other lines' PRs first, but only those already ready and passing; if one isn't, stop and
@@ -227,9 +226,7 @@ PR link, and whether it's ready for review, or merged. Then the follow-ups: the 
 leftovers and any other loose ends, one line each.
 
 - **If another skill started this one**, return the follow-ups as drafts to file, and stop.
-  That skill decides what runs next. If the request asked for a merge: with follow-ups to
-  file, don't merge, and say "merge pending until the follow-ups are filed"; with none, run
-  step 8 and say what it did.
+  That skill decides what runs next.
 - **Otherwise**, invoke `work-items` (Skill tool) and follow "Filing follow-ups" for the
   follow-ups; if any were filed, it reports the links. For a change or upgrade file's
   Follow-ups, write each issue's link beside its line in the archived file, commit

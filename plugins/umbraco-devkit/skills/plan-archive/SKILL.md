@@ -26,9 +26,7 @@ work stays `pr-ready`, before the merge.
 
 The project's archive folder (`<archive-path>`, as `pr-ready`'s "Where this writes" defines it).
 
-- **Owns:** the move, and one `> **Status:**` line at the top of the moved file (a plan
-  folder's `README.md`, or the change or upgrade file under its title). That line is the only
-  edit this skill makes to it.
+- **Owns:** the same as `pr-ready`'s "Owns" bullet.
 - **Writes outside it:** the same lasting files as `pr-ready` (memory entries, nested
   `CLAUDE.md` files, link fixes, a used-up source idea file moved to the archive).
 - **Never** edits any other file in a plan folder, and never an idea file.

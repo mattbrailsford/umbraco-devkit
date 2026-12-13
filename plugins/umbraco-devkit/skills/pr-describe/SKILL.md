@@ -6,7 +6,7 @@ description: >-
   otherwise a summary, why, how to verify, and risks. With `--start`, the short body of the
   draft PR a build opens when it starts. Use whenever a PR is opened or updated.
 user-invocable: true
-argument-hint: "[--start] [--lines-only] [--closes <issue>] [--plan-archived-in <PR>] [--archived-by <PR>] [PR number | plan folder | task file | leave blank for the current branch]"
+argument-hint: "[--start] [PR number | plan folder | task file | leave blank for the current branch]"
 ---
 
 # Describe a pull request
@@ -40,6 +40,14 @@ no decision to review. In its place:
    nothing.
 4. Report the PR URL.
 
+## Inputs another skill passes
+
+`pr-ready` passes these; they aren't for typing by hand.
+
+- `--closes <issue>`: the issue the PR finishes (see "Closes line").
+- `--archived-by <PR>`: the PR that archives the plan (see "Before merge line").
+- `--lines-only`: see "Lines only".
+
 ## Lines only
 
 With `--lines-only`, the body is still current: only the issue line and the `Before merge` line
@@ -50,7 +58,7 @@ change. Skip the workflow below, including `decision-review` and the diff.
    - the issue line, as "Closes line" below says: `Closes <ref>` for `--closes <ref>`, or
      `Part of <ref>`, kept or added as "Part of line" says;
    - the `**Before merge:**` line, swapped for the `**Plan archived:**` line when the plan is
-     archived, kept but naming the archiving PR for `--archived-by <PR>`, or left out when the
+     in the archive at `HEAD`, kept but naming the archiving PR for `--archived-by <PR>`, or left out when the
      file stays live (see "Before merge line").
    Keep the marker as it is. Links pinned to a commit still work after a move.
 3. Save and publish as step 5 does. Report back as step 6 does.
@@ -163,9 +171,8 @@ change. Skip the workflow below, including `decision-review` and the diff.
      rollback. A diagram-heavy outline on a five-line fix is noise, not help.
    - **Before merge line.** A PR with a plan folder, change file or upgrade file ends with the
      template's `**Before merge:**` line, which sends the reader to `pr-ready` by naming `/pr-ready`. Leave it out when the file
-     stays live on purpose, as an upgrade to a beta or RC does. Given `--plan-archived-in
-     <PR>` (this PR carries the archive commit), write the template's `**Plan archived:**`
-     line in its place. Given `--archived-by <PR>`, keep the `Before merge` line but name that
+     stays live on purpose, as an upgrade to a beta or RC does. When the file is in the
+     archive at `HEAD`, write the template's `**Plan archived:**` line in its place. Given `--archived-by <PR>`, keep the `Before merge` line but name that
      PR as the one that archives the plan; say nothing about where.
    - Either way, write it following `plain-writing`: one person explaining a change to
      another, plain language, no jargon that isn't already in the codebase.

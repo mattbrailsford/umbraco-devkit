@@ -125,7 +125,7 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
 
 2. If the tracker is GitHub Issues in the same repo as the code, `git-workflow`'s `Closes
    #123` convention (in the commit/PR body) closes it on merge, but only when the PR targets
-   the default branch. On a PR route, `pr-ready` writes it when the user marks the PR ready; confirm the reference made it in by then. Either way, still draft the "Fix landed"
+   the default branch. On a PR route, `pr-ready` confirms it when the user marks the PR ready; `pr-describe` writes it when asked, and it is often there from the build. Either way, still draft the "Fix landed"
    comment from `issue-triage`'s Tracker comments section, so the reporter hears what
    changed, not just a close. Once the PR merges, `issue-labels`' Label lifecycle says what
    the issue gets: closed as fixed with its state label removed unless the PR carries the

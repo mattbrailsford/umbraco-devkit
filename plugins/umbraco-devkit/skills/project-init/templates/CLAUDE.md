@@ -48,7 +48,7 @@ Closed plans are archived under: `[archive path, default docs/archive/]`
 
 Pipeline: `/feature-explore` → `/feature-design` → `/feature-plan` → `/feature-build`, then
 `/pr-ready` once the feature is tested, while its PR is still open (it archives the plan in
-that PR and marks it ready), or `/plan-archive` when the plan is dropped. Each phase owns its
+that PR and marks it ready), or `/plan-archive` when the plan is dropped, replaced, or shipped without `/pr-ready`. Each phase owns its
 own file in the feature's plan folder (`BRIEF.md`, `ARCHITECTURE.md` + `SPEC.md`,
 `STORIES.md` + `PLAN.md`, `BUILD-LOG.md`) — see the devkit's README for the file-ownership
 table.
