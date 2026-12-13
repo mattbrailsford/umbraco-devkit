@@ -80,6 +80,11 @@ go straight to "Project starters".
 2. Read `BRIEF.md` in the resolved folder. If it still has open questions or is missing,
    surface that and offer to bounce back to `feature-explore` — designing against an undefined
    problem is wasted work.
+   Read the Outcome of each `Spike:` line before deciding. When two Outcomes recommend
+   different things for the same choice, show both side by side and ask which to follow
+   before deciding, never pick quietly (by date or otherwise), and log the answer in
+   `DECISION-LOG.md`. Spike code is a reference only: never merge, cherry-pick or copy it in
+   unreviewed. The feature builds it again through the gate.
 3. Read the project's `CLAUDE.md` for existing architectural conventions (folder structure,
    namespace rules, extension patterns already in use) — a new feature should extend the
    grain of the codebase, not fight it.
@@ -413,6 +418,8 @@ several fix rounds. In real builds, one CMS picker let an empty required value s
 Choose button did nothing in a modal, and a question about the format a CMS editor saves
 blocked a build for 15 hours. Prove these while the design is still cheap to change.
 A team's spike (a draft PR, `spike-build`) is a different thing, and not started from here.
+If `BRIEF.md` has `Spike:` lines, don't spike or probe again what one of their Outcomes already
+proved.
 
 1. **Pick them.** List each decision that rests on outside behaviour the docs and source
    don't state plainly for this use, and that would change the design if it's wrong. The

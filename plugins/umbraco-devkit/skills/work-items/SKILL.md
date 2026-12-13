@@ -76,3 +76,15 @@ carries `Part of <ref>` alone on its line: `#N` in the same repo, `owner/name#N`
 - A body that already has a `Part of` line, from anyone, is left as it is. Never add a second.
 - `Part of` never replaces `Closes`. A PR can carry both.
 - A source idea file gets no line.
+
+## From lines
+
+A pitch can carry a `From` line that names the idea it came from, then any spikes. Read it,
+never write it.
+
+- The line is `From <ref>, <ref>, ...` alone on its line: `#N` is the same repo as the pitch,
+  `owner/name#N` another. Any case, spaces after the commas optional, trailing spaces fine.
+- The first reference is the idea. Each one after it is a spike PR. `From #12` names an idea
+  and no spike.
+- Other text on the line, or `from` inside a sentence, means no references. `Part of` is not
+  `From`.

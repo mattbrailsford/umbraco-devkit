@@ -64,7 +64,8 @@ the same steps (see each one's "Archive" section).
      exists, the live folder doesn't): nothing to move. Only a source issue that `work-items`
      closes is left: do step 5's issue part, read `BRIEF.md` from the archive, ask the one
      question (the source issue's close, and whether an idea issue has anything left) before
-     posting, post at Hand off, and stop. No move, no commit.
+     posting, post at Hand off, and stop. No move, no commit. A message that already approves
+     the close counts as that yes: don't ask again.
    - **Closed without merging, or no PR at all:** ask whether it was abandoned (and why, in
      one line) or superseded (and by which plan). Archive on a new branch off trunk.
 

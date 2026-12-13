@@ -104,3 +104,4 @@
   brief may list many. When their Outcomes disagree, `feature-design` asks (R32) rather than
   picking one. Contract 1.5 now says a pitch's `From` line may name more than one spike.
 - **13-12-2026** Main's T5 extension (spike Outcomes, R30-R32) became T22, since T5 was already built (merge, agent)
+- **13-12-2026** Supersedes the 13-12-2026 entry saying no devkit skill reads a pitch's `From` line: `feature-explore` now reads it (R31), so `work-items` has a "From lines" section with the contract 1.5 format and `feature-explore` points to it. No script reads it yet, so the `from_lines` cases are still not run (feature-build, task T22 fix round, agent)

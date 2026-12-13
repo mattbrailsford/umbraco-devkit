@@ -56,8 +56,8 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
 - [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
 - [`feature-close`](#feature-close): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open`
-- [`feature-design`](#feature-design): `feature-design-probe-not-spike`
-- [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue`
+- [`feature-design`](#feature-design): `feature-design-probe-not-spike` `feature-design-spike-conflict`
+- [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
 - [`issue-labels`](#issue-labels): `issue-labels-after-release`
@@ -70,7 +70,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-explore-from-pitch-issue` `issue-labels-after-release` `pr-describe-part-of`
+- [`work-items`](#work-items): `feature-close-archived-source-closes` `feature-close-open-pr-source-stays-open` `feature-close-source-closes-on-yes` `feature-close-source-left-open` `feature-design-spike-conflict` `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of`
 
 ## Summary
 
@@ -86,8 +86,8 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`ef-core-data`](#ef-core-data) | knowledge | Proven | +33 | 4 | 0 | 2/7 | 1 |
 | [`feature-build`](#feature-build) | workflow | Broke a rule | – | 16 | 0 | – | – |
 | [`feature-close`](#feature-close) | workflow | Not run | – | 6 | 0 | – | – |
-| [`feature-design`](#feature-design) | workflow | Broke a rule | – | 14 | 5 | – | – |
-| [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 2 | 0 | – | – |
+| [`feature-design`](#feature-design) | workflow | Broke a rule | – | 15 | 5 | – | – |
+| [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 4 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`feature-plan`](#feature-plan) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`git-workflow`](#git-workflow) | workflow | Broke a rule | – | 4 | 0 | – | – |
@@ -122,7 +122,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Not run | – | 8 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Not run | – | 11 | 0 | – | – |
 
 ## How to read this
 
@@ -298,6 +298,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-design-nfr-targets` | 83 | 2026-10-26 |
 | `feature-design-open-comments` | 100 | 2026-10-26 |
 | `feature-design-probe-not-spike` | – | – |
+| `feature-design-spike-conflict` | – | – |
 | `feature-design-stops-without-brief` | 100 | 2026-10-16 |
 | `feature-design-tries-cms-components` | 44 | 2026-11-11 |
 
@@ -306,6 +307,8 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | Eval | Score | Recorded |
 |---|---|---|
 | `feature-explore-from-pitch-issue` | – | – |
+| `feature-explore-pitch-from-spikes` | – | – |
+| `feature-explore-spike-outcomes` | – | – |
 | `feature-explore-writes-brief` | 97 | 2026-10-27 |
 
 ### `feature-interrogate`
@@ -792,7 +795,10 @@ Stays quiet on: `security-skip-generic-aspnet`
 | `feature-close-open-pr-source-stays-open` | – | – |
 | `feature-close-source-closes-on-yes` | – | – |
 | `feature-close-source-left-open` | – | – |
+| `feature-design-spike-conflict` | – | – |
 | `feature-explore-from-pitch-issue` | – | – |
+| `feature-explore-pitch-from-spikes` | – | – |
+| `feature-explore-spike-outcomes` | – | – |
 | `issue-labels-after-release` | – | – |
 | `pr-describe-part-of` | – | – |
 | `work-items-file-followups` | 100 | 2026-12-11 |
