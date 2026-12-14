@@ -110,7 +110,7 @@ covers, is. One question covers:
    off trunk, named per `git-workflow` (for example `docs/archive-<slug>`). For a file only on a
    closed branch, then `git checkout <branch> -- <file>` (its screenshots folder too). A branch that exists only on the remote needs `origin/<branch>` there. Nothing else is touched, and the PR adds
    the file to trunk already archived.
-2. **Write the status line**, in the place `pr-ready` step 1 gives:
+2. **Write the status line**, in the place `pr-ready`'s "Finish the PR" step 1 gives:
 
    ```md
    > **Status:** Shipped in #<PR> into `<trunk>` on <DD-MM-YYYY>. <one line: anything left undone>
