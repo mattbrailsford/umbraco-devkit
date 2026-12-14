@@ -44,3 +44,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **Fix** `9fe4941` pr-ready asks one yes/no question with its picks stated, grader drops "last commit"; reviewer PASS (2 rounds); checks green; eval run in the next batch
 - **Fix** `7793081` pr-ready waits on `gh pr checks <n> --watch` before merging (numbered step 8); reviewer PASS (2 rounds); checks green; eval run in the next batch; asked-once grader looks mismatched (no focus: trace, needs gh.log), left unchanged
 - **Fix** `217a019` pr-ready runs `ready-merge.mjs` (ready, then `gh pr checks --watch`, then merge; stops on a failing check), 10 script tests; asked-once grader reads the trace; reviewer PASS (3 rounds); checks green
+- **Fix** `0248084` skills give the exact `${CLAUDE_PLUGIN_ROOT}` work-items command, pr-ready decides the issue line from its output; reviewer PASS (1 round); checks green; eval grader fixes and scores in `d27a93b`
