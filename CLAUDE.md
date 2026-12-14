@@ -187,6 +187,15 @@ Workflow skills (`feature-*`, `quick-fix`, `issue-*`, ...) have no plain-Claude 
 so their cases check the skill keeps its own rules instead. They're tagged `workflow`; run
 them with `--ablation none`.
 
+**Shared behavior gets one full eval, on the skill that owns it.** When several skills hand
+the same job to one skill (filing follow-ups through `work-items`, clearing labels through
+`issue-labels`), the full case belongs to that skill. Each skill that hands off gets at most
+one cheap case checking it hands off at the right point, not a copy of the owner's case.
+
+The eval sandbox blocks plain `git` on macOS. A case that needs git gives the run a
+`./.tools/git` stand-in, the same way `./.tools/gh` stands in for GitHub, and its prompt
+says to use it.
+
 ## This repo is not an Umbraco project
 
 Skills like `umbraco-extensibility`, `ef-core-data`, and `project-init` describe conventions
@@ -368,6 +377,17 @@ isn't `main`, or changes you didn't make, mean another session is mid-work there
 edit in a separate worktree off `main` instead of this checkout, so switching branches or
 committing here can't disturb it (`git worktree add .claude/worktrees/<slug> -b <branch> main`).
 Remove the worktree once its PR merges.
+
+## Fixed steps are scripts
+
+A step with no judgment in it (the same commands, in a fixed order) is a script the skill
+ships, not prose. Models skip or reorder steps written as prose, and a script can't. The
+skill keeps the judgment: what to ask, which option to pick, when to stop.
+
+- Give the exact command, with a `${CLAUDE_PLUGIN_ROOT}/skills/...` path, never a
+  machine-specific one.
+- Node or stdlib Python, with no dependencies, tested in `scripts/tests/`.
+- Examples: `feature-build`'s `task-done.mjs`, `pr-ready`'s `ready-merge.mjs`.
 
 ## Skill boundary discipline
 
