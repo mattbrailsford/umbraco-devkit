@@ -42,3 +42,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **Final review round 2** `440a849` refactor: pr-ready merge held only for follow-ups waiting to be filed; checks green
 - **Fixes** beta/RC upgrade PRs go through /pr-ready (no archive move), git-workflow description names merging and post-merge cleanup; checks green
 - **Fix** `9fe4941` pr-ready asks one yes/no question with its picks stated, grader drops "last commit"; reviewer PASS (2 rounds); checks green; eval run in the next batch
+- **Fix** `7793081` pr-ready waits on `gh pr checks <n> --watch` before merging (numbered step 8); reviewer PASS (2 rounds); checks green; eval run in the next batch; asked-once grader looks mismatched (no focus: trace, needs gh.log), left unchanged
