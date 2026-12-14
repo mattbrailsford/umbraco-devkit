@@ -110,9 +110,10 @@ doesn't answer is still asked.
    permission check, an unscoped query, an unlocalized label). Then grep for sibling code with
    the same cause: other endpoints on the same controller or base type, other components using
    the same pattern. Also check whether an earlier fix for the same cause already added a
-   helper this fix should reuse. List what you find in the hand-off; don't silently widen the
-   fix. If the right answer is one shared fix across several places, that's no longer a quick
-   fix, so ask the user which way to go, as in step 3.
+   helper this fix should reuse. The outcome is always stated in the reply: every place with
+   the same cause (file and line), or "none found". Don't silently widen the fix. If the
+   right answer is one shared fix across several places, that's no longer a quick fix, so ask
+   the user which way to go, as in step 3.
 8. **Verify.** Run the project's build/test if fast. If slow or absent, run the narrowest
    check that proves the fix (the single related test, or a targeted build of just the
    changed project). Run the lint/format check from `CLAUDE.md` on the changed files. Then:
@@ -146,12 +147,18 @@ doesn't answer is still asked.
 One sentence: what changed, what you verified (tests, the repro failing before and passing
 after, or "not verified end to end" and why, review verdict), awaiting commit confirmation
 (or confirming the commit if the user pre-authorized it). If step 3 changed the fix the user
-asked for, say why. If the user chose a stopgap, name the debt it leaves. Then list any
-places with the same bug from step 7, one line each.
+asked for, say why. If the user chose a stopgap, name the debt it leaves. Then list the
+places with the same bug from step 7, one line each, or say none were found.
 
 - **If another skill started this one**, return those, as drafts to file, and the drafted
   tracker issue or comment, if there is one, and stop. That skill decides what runs next.
-- **Otherwise**, once the fix is in a PR, tell the user to test it locally (the demo site, or
-  `pr-demo`), then run `/pr-ready <PR number>` once they're happy. Show the drafted tracker issue or comment and create it only on the user's
-  yes. Then invoke `work-items` (Skill tool), follow "Filing follow-ups" for the places step 7
-  found with the same bug, and if any were filed, `work-items` reports the links.
+- **Otherwise**, if a PR already exists, first tell the user to test it locally (the demo
+  site, or `pr-demo`), then run `/pr-ready <PR number>` once they're happy. Then invoke
+  `work-items` (Skill tool) before writing the closing question, to learn where follow-ups
+  go. End the reply with one question, and nothing after it. It asks to commit (and to push
+  and open a PR, only if the argument pre-authorized that), to create the drafted tracker
+  issue or comment if there is one, and, only when `work-items` says follow-ups go to issues
+  and step 7 found a place, to file those places through its "Filing follow-ups" (its ask is
+  folded into this one). Otherwise the question says nothing about follow-ups or the setting.
+  Nothing is committed, created or filed before a yes. On a yes, do each as asked, then file
+  the follow-ups by `work-items`' steps 3 to 5.
