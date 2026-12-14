@@ -201,15 +201,25 @@ list the file's picked backports not ported yet, with their commits, in the hand
 
 7. **Mark it ready.** If the user said yes and the PR is a draft: `gh pr ready <n>`.
 
-8. **Merge, only when the request asked for it.** Skip it while follow-ups are still waiting
-   to be filed (drafts handed back, or filing not yet done): say "merge pending until the
-   follow-ups are filed". Follow-ups only listed in the reply because the project has no
-   Follow-ups setting don't block it. Never merge
-   ahead of the filing and link commit. Merge as
-   `git-workflow`'s "Merging, and cleaning up after" says: wait for the checks, use the repo's
-   method, and offer the cleanup after. Merge this PR. On the PR that merges last, merge the
-   other lines' PRs first, but only those already ready and passing; if one isn't, stop and
-   name it, so its own run readies it. Without the request, stop at "ready for review".
+8. **Merge, only when the request asked for it.** Without the request, stop at "ready for
+   review". Skip it while follow-ups are still waiting to be filed (drafts handed back, or
+   filing not yet done): say "merge pending until the follow-ups are filed". Follow-ups only
+   listed in the reply because the project has no Follow-ups setting don't block it. Never
+   merge ahead of the filing and link commit. Otherwise, in this order, for this PR:
+   1. **Ready:** step 7 has marked it ready.
+   2. **Watch the checks, every time:**
+      ```bash
+      gh pr checks <n> --watch
+      ```
+      The merge never comes before this, and nothing else stands in for it.
+   3. **Failed, or blocked by the repo's rules:** stop as `git-workflow`'s "Merging, and
+      cleaning up after" says, report why, and don't merge.
+   4. **Passed:** merge with the method that section picks.
+   5. **Cleanup:** offer it as that section says, and ask first.
+
+   On the PR that merges last, run 2 to 4 for the other lines' PRs first, but only those
+   already ready; if one isn't, or its checks fail, stop and name it, so its own run readies
+   it.
 
 ## Feedback after the plan is archived
 
