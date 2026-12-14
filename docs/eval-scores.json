@@ -1579,6 +1579,14 @@
     "without": 80,
     "withoutDate": "2026-10-16"
   },
+  "plan-archive-shipped-plan": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 61,
+    "without": null,
+    "withoutDate": null
+  },
   "pr-demo-main-checkout-data": {
     "date": "2026-10-23",
     "runs": 3,
@@ -1650,6 +1658,38 @@
     "with": 100,
     "without": 83,
     "withoutDate": "2026-10-19"
+  },
+  "pr-ready-asks-first": {
+    "date": "2026-12-13",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 50,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-closes-source": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 70,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-merges-after-checks": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 79,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-source-left-open": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 95,
+    "without": null,
+    "withoutDate": null
   },
   "pr-review-checks-findings": {
     "date": "2026-11-27",
@@ -2110,6 +2150,22 @@
     "with": 78,
     "without": 56,
     "withoutDate": "2026-10-17"
+  },
+  "spike-build-end": {
+    "date": "2026-12-13",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "spike-build-start": {
+    "date": "2026-12-13",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 86,
+    "without": null,
+    "withoutDate": null
   },
   "testing-backoffice-element": {
     "date": "2026-10-20",

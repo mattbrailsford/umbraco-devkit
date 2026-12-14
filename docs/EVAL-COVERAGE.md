@@ -48,7 +48,11 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 - [`issue-backlog`](#issue-backlog): `issue-backlog-community-prs` (87) `issue-backlog-run-log` (90). Read the run, then fix the skill or the grader.
 - [`major-upgrade`](#major-upgrade): `major-upgrade-offers-stopgaps` (67). Read the run, then fix the skill or the grader.
 - [`markdown-preview`](#markdown-preview): `feature-plan-awaits-approval` (67). Read the run, then fix the skill or the grader.
+- [`plan-archive`](#plan-archive): `plan-archive-shipped-plan` (61). Read the run, then fix the skill or the grader.
 - [`pr-describe`](#pr-describe): `pr-describe-diagram-readability` (80). Read the run, then fix the skill or the grader.
+- [`pr-ready`](#pr-ready): `pr-ready-asks-first` (50) `pr-ready-closes-source` (70) `pr-ready-merges-after-checks` (79) `pr-ready-source-left-open` (95). Read the run, then fix the skill or the grader.
+- [`spike-build`](#spike-build): `spike-build-start` (86). Read the run, then fix the skill or the grader.
+- [`work-items`](#work-items): `pr-ready-closes-source` (70) `pr-ready-source-left-open` (95). Read the run, then fix the skill or the grader.
 
 ### Evals never run
 
@@ -62,16 +66,15 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`issue-labels`](#issue-labels): `issue-labels-after-release`
 - [`issue-resolve`](#issue-resolve): `issue-resolve-files-followups`
 - [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
-- [`plan-archive`](#plan-archive): `plan-archive-committed-plan` `plan-archive-shipped-plan`
+- [`plan-archive`](#plan-archive): `plan-archive-committed-plan`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
-- [`pr-ready`](#pr-ready): `pr-ready-asks-first` `pr-ready-change-file` `pr-ready-closes-source` `pr-ready-keeps-current-description` `pr-ready-merges-after-checks` `pr-ready-quick-fix-no-plan` `pr-ready-source-left-open` `pr-ready-two-version-lines` `pr-ready-unfinished-plan`
+- [`pr-ready`](#pr-ready): `pr-ready-change-file` `pr-ready-keeps-current-description` `pr-ready-quick-fix-no-plan` `pr-ready-two-version-lines` `pr-ready-unfinished-plan`
 - [`project-init`](#project-init): `project-init-work-items-kept`
 - [`quick-fix`](#quick-fix): `quick-fix-files-followups`
-- [`spike-build`](#spike-build): `spike-build-end` `spike-build-start`
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-design-spike-conflict` `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of` `pr-ready-closes-source` `pr-ready-keeps-current-description` `pr-ready-source-left-open` `pr-ready-two-version-lines`
+- [`work-items`](#work-items): `feature-design-spike-conflict` `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of` `pr-ready-keeps-current-description` `pr-ready-two-version-lines`
 
 ## Summary
 
@@ -100,16 +103,16 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`major-upgrade`](#major-upgrade) | workflow | Broke a rule | – | 22 | 5 | – | – |
 | [`markdown-preview`](#markdown-preview) | workflow | Broke a rule | – | 6 | 0 | – | – |
 | [`plain-writing`](#plain-writing) | knowledge | Proven | +75 | 9 | 0 | 6/10 | 1 |
-| [`plan-archive`](#plan-archive) | workflow | Not run | – | 2 | 0 | – | – |
+| [`plan-archive`](#plan-archive) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`pr-demo`](#pr-demo) | workflow | Keeps its rules | – | 3 | 0 | – | – |
 | [`pr-describe`](#pr-describe) | workflow | Broke a rule | – | 8 | 0 | – | – |
-| [`pr-ready`](#pr-ready) | workflow | Not run | – | 9 | 0 | – | – |
+| [`pr-ready`](#pr-ready) | workflow | Broke a rule | – | 9 | 0 | – | – |
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`quick-fix`](#quick-fix) | workflow | Not run | – | 5 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`spike-build`](#spike-build) | workflow | Not run | – | 2 | 0 | – | – |
+| [`spike-build`](#spike-build) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions) | knowledge | Proven | +100 | 6 | 2 | 3/11 | 1 |
 | [`umbraco-backoffice-testing`](#umbraco-backoffice-testing) | knowledge | Proven | +67 | 2 | 0 | 2/2 | 0 |
 | [`umbraco-backoffice-ux`](#umbraco-backoffice-ux) | knowledge | Proven | +100 | 11 | 0 | 5/6 | 1 |
@@ -124,7 +127,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
-| [`work-items`](#work-items) | workflow | Not run | – | 11 | 0 | – | – |
+| [`work-items`](#work-items) | workflow | Broke a rule | – | 11 | 0 | – | – |
 
 ## How to read this
 
@@ -448,7 +451,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | Eval | Score | Recorded |
 |---|---|---|
 | `plan-archive-committed-plan` | – | – |
-| `plan-archive-shipped-plan` | – | – |
+| `plan-archive-shipped-plan` | 61 | 2026-12-14 |
 
 ### `pr-demo`
 
@@ -475,13 +478,13 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `pr-ready-asks-first` | – | – |
+| `pr-ready-asks-first` | 50 | 2026-12-13 |
 | `pr-ready-change-file` | – | – |
-| `pr-ready-closes-source` | – | – |
+| `pr-ready-closes-source` | 70 | 2026-12-14 |
 | `pr-ready-keeps-current-description` | – | – |
-| `pr-ready-merges-after-checks` | – | – |
+| `pr-ready-merges-after-checks` | 79 | 2026-12-14 |
 | `pr-ready-quick-fix-no-plan` | – | – |
-| `pr-ready-source-left-open` | – | – |
+| `pr-ready-source-left-open` | 95 | 2026-12-14 |
 | `pr-ready-two-version-lines` | – | – |
 | `pr-ready-unfinished-plan` | – | – |
 
@@ -530,8 +533,8 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `spike-build-end` | – | – |
-| `spike-build-start` | – | – |
+| `spike-build-end` | 100 | 2026-12-13 |
+| `spike-build-start` | 86 | 2026-12-13 |
 
 ### `umbraco-backoffice-conventions`
 
@@ -809,8 +812,8 @@ Stays quiet on: `security-skip-generic-aspnet`
 | `feature-explore-spike-outcomes` | – | – |
 | `issue-labels-after-release` | – | – |
 | `pr-describe-part-of` | – | – |
-| `pr-ready-closes-source` | – | – |
+| `pr-ready-closes-source` | 70 | 2026-12-14 |
 | `pr-ready-keeps-current-description` | – | – |
-| `pr-ready-source-left-open` | – | – |
+| `pr-ready-source-left-open` | 95 | 2026-12-14 |
 | `pr-ready-two-version-lines` | – | – |
 | `work-items-file-followups` | 100 | 2026-12-11 |
