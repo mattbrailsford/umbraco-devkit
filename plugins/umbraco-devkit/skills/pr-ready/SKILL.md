@@ -63,8 +63,15 @@ The project's archive folder (`<archive-path>`), set next to the plan-folder pat
    `markdown-preview`'s "Comments before moving on". Archiving takes it out of the working
    set, so list any still open and ask before going on.
 6. **Find the source issue.**
-   - Plan folder: `BRIEF.md`'s `Source pitch:` or `Source idea:` line. Run `work-items`' `read`
-     for `whenFeatureCloses`.
+   - Plan folder: `BRIEF.md`'s `Source pitch:` or `Source idea:` line. Run this
+     from the project root:
+
+     ```bash
+     node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read
+     ```
+
+     The decision comes from the `whenFeatureCloses` value in its JSON, never from reading
+     `CLAUDE.md`.
    - Change or upgrade file: the issue its `Source:` line names, if any.
    - No file: the issue the PR body already closes, or the one the user names.
 7. **Is the description still current?** Decide this now, before any edit here: this skill's
@@ -171,7 +178,7 @@ list the file's picked backports not ported yet, with their commits, in the hand
    other PR.
 
 5. **Decide the issue line.** For the source issue found in Preflight:
-   - A pitch or idea issue from a plan: `whenFeatureCloses` decides. `close`, and nothing left
+   - A pitch or idea issue from a plan: `whenFeatureCloses` from step 6's `read` output decides. `close`, and nothing left
      in it: `Closes <ref>`. `leave`, no setting, or work left in it: `Part of <ref>`, since the
      team closes it.
    - Any other issue this PR finishes (a bug a change file or a fix is for): `Closes <ref>`.

@@ -20,7 +20,7 @@ label. The team's own tool decides the stage of a work item; this skill is the c
 Run the script. Never read the `## Work items` section by eye.
 
 ```bash
-node <this skill's folder>/scripts/work-items.mjs read
+node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read
 ```
 
 It prints JSON: `ideas`, `pitches`, `followUps`, `spikes` and `whenFeatureCloses`. Each kind
@@ -71,7 +71,7 @@ Nothing is filed without the setting and a yes.
 When `BRIEF.md` has a `Source pitch:` or `Source idea:` line naming an issue, the PR body
 carries `Part of <ref>` alone on its line: `#N` in the same repo, `owner/name#N` in another.
 
-- Check the body first: `node <this skill's folder>/scripts/work-items.mjs part-of <body file | ->`
+- Check the body first: `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" part-of <body file | ->`
   prints the references already on `Part of` lines, as `owner/name#N`.
 - A body that already has a `Part of` line, from anyone, is left as it is. Never add a second.
 - `Part of` never replaces `Closes`. A PR can carry both.

@@ -184,8 +184,9 @@ change. Skip the workflow below, including `decision-review` and the diff.
 
    **Part of line.** When `BRIEF.md` (plan folder style) has a `Source pitch:` or
    `Source idea:` line naming an issue, put the template's `Part of` line beside `Closes`,
-   following `work-items`' "Part of lines": its rules and its `work-items.mjs part-of` check on
-   the existing body. A body you replace with `gh pr edit` keeps the `Part of` line it already has, in
+   following `work-items`' "Part of lines": its rules and its check on
+   the existing body, run as `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" part-of <body file | ->`.
+   A body you replace with `gh pr edit` keeps the `Part of` line it already has, in
    either style.
 
 5. **Save and publish.**
