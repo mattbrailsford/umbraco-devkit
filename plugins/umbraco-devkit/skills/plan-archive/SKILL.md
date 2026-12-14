@@ -96,13 +96,13 @@ covers, is. One question covers:
 - the source issue:
   - **dropped:** it stays open, since a dropped plan hasn't done what the issue asked. The
     user can say now to close it. If they do, it's closed as not planned, with a one-line
-    comment of the reason, at the Hand off.
+    comment of the reason, at the Hand off (state label removed first).
   - **shipped:** nothing to do if GitHub already closed it. If it is still open, decide as
     `pr-ready` step 5 does (the `whenFeatureCloses`
     value in the JSON from `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read`, run from the project root, never from reading
     `CLAUDE.md`; and whether work is left in it).
     The same yes may close it as completed, with a one-line comment naming the PR, at the
-    Hand off; with work left, it stays open.
+    Hand off (state label removed first); with work left, it stays open.
 
 ## Archive it
 
@@ -144,10 +144,19 @@ was saved, the links repointed, any idea file archived, the PR link (or "archive
 nothing to commit"), and what happened to the source issue (left open, already closed by
 GitHub, or closed as completed or not planned). Then any loose ends, one line each.
 
-- **If another skill started this one**, return the loose ends and the issue comment and close
-  as drafts, and stop. That skill decides what runs next.
-- **Otherwise**, post the issue comment and close only if the user said yes to it
-  (`gh issue comment`, then `gh issue close --reason completed` for a shipped plan, or
-  `--reason "not planned"` for a dropped one). Then invoke `work-items`
+- **If another skill started this one**, return the loose ends and the issue's label removal, comment and close
+  as drafts (in that order), and stop. That skill decides what runs next.
+- **Otherwise**, close the issue only if the user said yes to it. A closed issue carries no
+  state label (`issue-labels`' State labels), so in this order: remove the issue's own state
+  label (one of the `State labels` names; skip if it has none), post the comment, then close
+  (`--reason completed` for a shipped plan, `--reason "not planned"` for a dropped one):
+
+  ```bash
+  gh issue edit <n> --remove-label "<state label>"
+  gh issue comment <n> --body "<one line>"
+  gh issue close <n> --reason completed   # or: --reason "not planned"
+  ```
+
+  Then invoke `work-items`
   (Skill tool) and follow "Filing follow-ups" for the loose ends; with no setting, list them
   in the reply, one line each. Tell the user the PR is theirs to merge.

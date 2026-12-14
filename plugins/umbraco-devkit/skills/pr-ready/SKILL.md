@@ -111,7 +111,9 @@ parts into separate questions; one yes covers all of them. State:
 - with more than one version line, which PR it takes to merge last (Preflight step 8);
 - only when the request asks for it (`--merge`, or words such as "mark it ready and merge
   it"): the merge of this PR, once the checks pass; on the PR that merges last, also the other
-  lines' PRs first, if they're already ready. Without such a request, never offer to merge.
+  lines' PRs first, if they're already ready. With no `issue-sync` Action, the merge is also
+  followed by clearing the merged issues' state labels (and closing any still open one
+  that `Closes` names). Without such a request, never offer to merge.
 
 Take testing as done when the request says so ("I've tried it out"); ask about it only when
 it doesn't, inside the same question. If one part can't be decided (which PR merges last, whether the issue has work
@@ -188,7 +190,8 @@ list the file's picked backports not ported yet, with their commits, in the hand
    - With two version lines, only the PR that merges last (the archiving one) can carry
      `Closes`; a PR that doesn't merge last carries `Part of <ref>`.
 
-   Post no comment and close nothing here: GitHub closes the issue when the PR merges, and
+   Post no comment and close nothing here (step 8's `sync-pr` after the merge is the one
+   exception): GitHub closes the issue when the PR merges, and
    `issue-sync`'s Released comment says which release shipped it.
 
 6. **Update the description.** Don't edit the body yourself: invoke `pr-describe` (Skill tool)
@@ -229,7 +232,17 @@ list the file's picked backports not ported yet, with their commits, in the hand
    `git-workflow`'s "Merging, and cleaning up after" says.
    - **It stops (exit 1):** checks failed, or the repo's rules block it. Report the line, as
      that section says, and don't merge another way.
-   - **It merged:** offer the cleanup as that section says, and ask first.
+   - **It merged:** if the project has no `issue-sync` Action
+     (`.github/workflows/issue-sync.yml` missing, see `issue-labels`' The Action), run this
+     from the project root, with the code repo's `<owner>/<repo>`, so the issues the merge
+     closed lose their state label. It is part of the merge you were asked for, not a second
+     yes:
+
+     ```bash
+     node "${CLAUDE_PLUGIN_ROOT}/skills/issue-labels/scripts/issue-labels.mjs" sync-pr "<owner>/<repo>#<n>"
+     ```
+
+     Then offer the cleanup as that section says, and ask first.
 
    On the PR that merges last, run the script with `--no-ready` for the other lines' PRs
    first; it refuses a draft. If one is a draft, or its checks fail, stop and name it, so its
@@ -254,7 +267,7 @@ The PR can still change after this.
 - A feature on two version lines is archived in the PR that merges last, once, and only that
   PR can carry `Closes`. A run never edits another PR's branch or body.
 - Merge only when the request asked for it, after the one yes. Never comment on or close
-  the issue.
+  the issue, except the `sync-pr` run after a merge (step 8).
 - Never write the PR body: `pr-describe` does.
 
 ## Hand off
