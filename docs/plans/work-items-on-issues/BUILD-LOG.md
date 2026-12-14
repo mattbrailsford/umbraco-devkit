@@ -43,3 +43,4 @@ Demo site: none (this repo is a Claude Code plugin; no site to run)
 - **Fixes** beta/RC upgrade PRs go through /pr-ready (no archive move), git-workflow description names merging and post-merge cleanup; checks green
 - **Fix** `9fe4941` pr-ready asks one yes/no question with its picks stated, grader drops "last commit"; reviewer PASS (2 rounds); checks green; eval run in the next batch
 - **Fix** `7793081` pr-ready waits on `gh pr checks <n> --watch` before merging (numbered step 8); reviewer PASS (2 rounds); checks green; eval run in the next batch; asked-once grader looks mismatched (no focus: trace, needs gh.log), left unchanged
+- **Fix** `217a019` pr-ready runs `ready-merge.mjs` (ready, then `gh pr checks --watch`, then merge; stops on a failing check), 10 script tests; asked-once grader reads the trace; reviewer PASS (3 rounds); checks green
