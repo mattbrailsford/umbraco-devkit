@@ -36,15 +36,19 @@ if e2e tests exist.]
 
 The `builder` runs the lint/format check before reporting a task done.
 
+## Work items
+
+- Ideas: files in `[ideas path, default docs/ideas/]`
+
 ## Feature workflow
 
 This project uses the Umbraco Devkit. Feature plan folders live at:
 `[the path convention settled on in the interview]`
 Closed plans are archived under: `[archive path, default docs/archive/]`
-Ideas for later live in: `[ideas path, default docs/ideas/]`
 
 Pipeline: `/feature-explore` → `/feature-design` → `/feature-plan` → `/feature-build`, then
-`/feature-close` once the feature's PR is merged or the plan is dropped. Each phase owns its
+`/pr-ready` once the feature is tested, while its PR is still open (it archives the plan in
+that PR and marks it ready), or `/plan-archive` when the plan is dropped, replaced, or shipped without `/pr-ready`. Each phase owns its
 own file in the feature's plan folder (`BRIEF.md`, `ARCHITECTURE.md` + `SPEC.md`,
 `STORIES.md` + `PLAN.md`, `BUILD-LOG.md`) — see the devkit's README for the file-ownership
 table.
@@ -52,7 +56,7 @@ table.
 **Ideas:** a note about something worth doing later, not yet being planned. Any shape, any
 length, no template or status: an idea only turns formal when `/feature-explore` starts from
 it. Always commit an idea once written (asking first, as for any commit), so the team can see
-it. `/feature-close` archives an idea once every part of it has been built or dropped.
+it. `/pr-ready` and `/plan-archive` archive an idea once every part of it has been built or dropped.
 An idea's file name (without `.md`) is its name. Refer to it by that name alone, never by path,
 so moving it to the archive breaks nothing; to find it, look in the ideas folder, then the
 archive. A new idea's name must not already be used there.

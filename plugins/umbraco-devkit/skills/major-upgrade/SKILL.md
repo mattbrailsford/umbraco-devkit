@@ -39,7 +39,10 @@ to the newest CMS release of the major (the next RC, or the final release) and h
 what changed since the release the file records. Skip to "Refresh" below. If the file doesn't
 exist and the project already targets that major, say so and stop, unless the run is for
 another product's new major (below). If the file targets the
-major's final release and its PR is merged, the upgrade is done: skip to "Archive" instead.
+major's final release and its PR is merged, or is open with every task ticked, its CI green
+and no newer CMS release to move to, the upgrade is done. With the PR open, tell the user to run
+`/pr-ready <PR number>` instead. With the PR already merged and the file never archived, tell the user to run
+`/plan-archive docs/upgrades/v<major>.md`, which archives it in a small PR.
 
 **Another Umbraco product's new major.** When a product the package uses (Deploy, Forms,
 Commerce) ships its release for the major, the target is still the CMS major. If the upgrade
@@ -193,7 +196,7 @@ or incomplete. Never treat "not in the docs" as "not a breaking change".
    CMS at the current tag, often on a default interface member or an overload. Grep for
    those too; each one the package uses is an entry.
 
-   **Spike compile.** In a scratch worktree, bump the CMS packages to the target and build
+   **Probe compile.** In a scratch worktree, bump the CMS packages to the target and build
    once. Fix nothing. Every error not already in the inventory is a new entry, and any
    `CS0618` from projects that compiled is an early look at the second list. Remove the
    worktree after. This is a cross-check, not the bump task.
@@ -284,7 +287,7 @@ or incomplete. Never treat "not in the docs" as "not a breaking change".
     - or something held back for this moment: a `.github/dependabot.yml` ignore entry with
       `update-types`, a manifest comment ("bump to 3.0 when..."), a "leave" from an earlier
       `dependency-review`, or a Follow-up in the previous upgrade file
-      (`<archive-path>/upgrades/`). Existing npm `overrides` count too: recheck whether each
+      (the project's archive folder, `upgrades/` inside it). Existing npm `overrides` count too: recheck whether each
       is still needed.
 
     Dev-only updates and shipped patches and minors can move any time; leave them to
@@ -562,21 +565,12 @@ a green build and unit tests aren't Finish.
    side, with the click path, and says how each difference was sorted.
 9. **Watch the PR's first CI run** to the end. It's the first restore and build from a clean
    machine, so an SDK, feed or lock file change shows here first. A failure becomes a task,
-   built and reviewed as above. Hand back only once CI passes.
-
-## Archive
-
-Once the upgrade is done (its PR merged, targeting the final release), move the upgrade file
-out of `docs/upgrades/` so that folder holds only live upgrades. From a clean tree on the
-line's trunk, follow `feature-close`'s
-"Close each plan" steps, with the upgrade file in place of a plan folder:
-
-- The status line goes at the top of the upgrade file itself, under its title.
-- Step 2 reads the file's "Decisions" section. Open "Follow-ups" have no lasting home here:
-  list them for the user to turn into tracker issues before the move.
-- Picked backports not ported yet: list them for the user too, with their commits.
-- The file moves to `<archive-path>/upgrades/v<major>.md`, and its screenshots folder with
-  it.
+   built and reviewed as above. Hand back only once CI passes. Then tell the user to test it
+   locally (the demo site, or `pr-demo`) and run `/pr-ready <PR number>` once they're happy.
+   That is the one `/pr-ready` per route, for a beta or RC upgrade as well as the final
+   release. For the final release it archives the upgrade file in the same PR; for a beta or RC
+   it marks the PR ready and sets its issue line but archives nothing, and the file stays live
+   for the next refresh.
 
 ## Rules
 
@@ -596,10 +590,19 @@ Report: current to target version (and the CMS release, if it's a pre-release), 
 and commits, open CMS PRs still waiting and what each would hit, what the upgrade smoke and
 the screen comparison showed, third-party dependencies moved, any pre-release dependency
 left and the yes behind it, any breaking changes for
-consumers, the docs changed, the follow-ups, and the backport candidates with the ones
-picked. Then the PR link and its CI result. Once the PR merges, offer `change-backport` for each picked backport, one run per change and target line.
+consumers, the docs changed, the follow-ups (one line each), and the backport candidates with
+the ones picked. Then the PR link and its CI result.
+
+- **If another skill started this one**, return those, with the Follow-ups as drafts to
+  file, and stop. That skill decides what runs next.
+- **Otherwise**, offer `change-backport` for each picked backport once the PR merges, one run
+  per change and target line. Now, without waiting for the merge, invoke `work-items` (Skill
+  tool), follow "Filing follow-ups" for the Follow-ups, and if any were filed, write each issue's link beside its line in the
+  upgrade file's Follow-ups, commit that and push it to the open PR (`git-workflow`), so it
+  merges with the upgrade and `pr-ready` can tell what is filed.
 
 When the docs live outside this repo, the upgrade file's "Docs" section is their hand-off:
 show it, and say which docs copy was searched. If `CLAUDE.local.md` names a skill or command
 on a `Submit docs with:` line, offer to run it with that section. Don't draft a PR to the
 docs repo yourself; each docs repo has its own rules.
+

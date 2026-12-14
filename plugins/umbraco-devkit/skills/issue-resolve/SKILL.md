@@ -125,11 +125,11 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
 
 2. If the tracker is GitHub Issues in the same repo as the code, `git-workflow`'s `Closes
    #123` convention (in the commit/PR body) closes it on merge, but only when the PR targets
-   the default branch. Confirm the reference made it in, and still draft the "Fix landed"
+   the default branch. On a PR route, `pr-ready` confirms it when the user marks the PR ready; `pr-describe` writes it when asked, and it is often there from the build. Either way, still draft the "Fix landed"
    comment from `issue-triage`'s Tracker comments section, so the reporter hears what
    changed, not just a close. Once the PR merges, `issue-labels`' Label lifecycle says what
    the issue gets: closed as fixed with its state label removed unless the PR carries the
-   `Hold label`. Without the `issue-state` Action, run `issue-labels`' script with `check`
+   `Hold label`. Without the `issue-sync` Action, run `issue-labels`' script with `check`
    once the user says it merged, and offer its fix.
 3. Otherwise — a separate tracker, or a different repo than the source — draft a resolution
    comment following `issue-triage`'s Tracker comments section: what changed for the
@@ -147,9 +147,9 @@ Once the fix is committed — right after commit for `quick-fix`, or once the PR
    folding it into this fix's PR unless `issue-triage`'s Splitting an issue allows a split,
    and then name the reason. Recommend dropping one only when it isn't worth doing at all.
    On the user's answer, hand the folded ones back to the lane that made the fix, on the
-   same branch, and draft each split one with `git-workflow`'s issue template. Never leave a
-   follow-up only in a PR description or the chat; it's lost when the chat ends. Name each
-   filed one in the "Fix landed" notes' **Left out** field.
+   same branch, and draft each split one with `git-workflow`'s issue template. Hand off invokes
+   `work-items` for the split ones, so don't write issue commands yourself. Never leave a follow-up only in a PR description or the chat; it's lost when the
+   chat ends. Name each filed one in the "Fix landed" notes' **Left out** field.
 6. **Other version lines.** If `CLAUDE.md` lists more than one supported version line and
    the bug exists on another line still in an active phase, offer `change-backport` with
    the fix's commit or PR. When the notes name the lines to port to, invoke
@@ -173,6 +173,8 @@ linked PR) and why,
 then whatever that lane's own hand-off says. Once code is committed, report the draft tracker
 resolution and wait for confirmation before posting it.
 
-- **If another skill started this one** (such as `issue-backlog`'s fix stage), return once
-  the resolution is posted or declined, or once the lane hands off without a fix, and stop.
-  That skill decides what runs next.
+- **If another skill started this one** (such as `issue-backlog`'s fix stage), return the
+  split follow-ups as drafts to file, once the resolution is posted or declined, or once the
+  lane hands off without a fix, and stop. That skill decides what runs next.
+- **Otherwise**, invoke `work-items` (Skill tool), follow "Filing follow-ups" for the split
+  follow-ups, and if any were filed, `work-items` reports the links.

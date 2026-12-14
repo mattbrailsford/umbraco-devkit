@@ -15,7 +15,7 @@ renumber them.
 
 **Spikes**
 
-- [WI9](#wi9-start-a-spike) Start a spike, 5 criteria
+- [WI9](#wi9-start-a-spike) Start a spike, 6 criteria
 - [WI10](#wi10-end-a-spike-with-its-outcome) End a spike with its outcome, 4 criteria
 
 **Finishing**
@@ -289,6 +289,11 @@ AC5 — No plan and no gate
   Given a spike under way
   When  its code is written
   Then  no plan file is written and no reviewer runs
+
+AC6 — A design probe is not a spike
+  Given a project with a Spikes line, and a feature-design run
+  When  the developer asks to "spike this assumption"
+  Then  feature-design sends a builder probe on the demo site and spike-build does not start
 ```
 
 ## WI10: End a spike with its outcome

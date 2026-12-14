@@ -185,13 +185,12 @@ of checks that only exist *because* the diff came from outside.
     - The PR's `headRefOid` is the commit that was reviewed, or the fix commit `reviewer`
       passed in step 8. Any other push since means review again.
 
-    Ask every time: a merge lands on a shared branch. Use the merge method the repo already
-    uses (look at how recent PRs were merged, among the methods it allows):
-    `gh pr merge <number> --squash`, `--merge` or `--rebase`. Never `--admin`; a required
+    Ask every time: a merge lands on a shared branch. Merge the way `git-workflow`'s
+    "Merging, and cleaning up after" says (the repo's own method, never `--admin`); a required
     check or review is the repo's rule, not this skill's to skip. Then each linked issue
     gets what `issue-labels`' Label lifecycle says for a merged fix, as part of the same
-    yes. When the project has the `issue-state` Action, it does this itself; otherwise run
-    `issue-labels`' script with `sync-pr <number>`. Either way, report what it did: closed
+    yes. When the project has the `issue-sync` Action, it does this itself; otherwise run
+    `issue-labels`' script with `sync-pr "<owner>/<repo>#<n>"` (the code repo's owner and name). Either way, report what it did: closed
     and unlabelled, or left `state/in-progress` because the PR is held. Then switch back to the branch
     you were on before step 3.
 

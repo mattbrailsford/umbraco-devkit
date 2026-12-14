@@ -24,7 +24,8 @@ These decide what belongs in this repo. Check a new rule, skill, or section agai
   ahead without asking. A label change is reversible and promises nothing, so a run the user
   started (such as `issue-backlog`) applies the ones its own work makes. Batch the risky
   asks into as few stops as the work allows, and let one yes cover a whole row: a fix's
-  approach and its comment, or every version line of a fix and its merge.
+  approach and its comment, or every version line of a fix and its merge. `pr-ready`'s one yes
+  also covers its merge, but only when the request asked for the merge.
 - **Front-load human input where it's cheap.** A mockup, a design decision, a drafted PR
   description: show it once, early, before code or commits depend on it, rather than asking
   in small pieces as the work proceeds.
@@ -33,8 +34,8 @@ These decide what belongs in this repo. Check a new rule, skill, or section agai
   issue ID) that works in a fresh session.
 - **A foundation, not a finished house.** Covers the workflow from idea to merged PR. Release
   prep, CI, and hosting stay out; they live in each product repo. The one Action the plugin
-  offers, `issue-labels`' `issue-state`, keeps tracker labels in step at merge, since a merge
-  on github.com never passes through a session.
+  offers, `issue-labels`' `issue-sync`, keeps tracker labels in step at merge and comments on fixed
+  issues at release, since a merge on github.com never passes through a session.
 
 ## Layout
 
@@ -70,9 +71,11 @@ lives, and to name a new skill. `README.md` lists every skill; this table lists 
 |---|---|---|---|
 | Project | `project-<action>` | Setting up a consumer project | `project-init` |
 | Feature pipeline | `feature-<step>` | One plan folder, from explore to build | `feature-explore`, `feature-build` |
+| Spikes | `spike-<action>` | A team's spike, from its first branch to its outcome | `spike-build` |
 | Issues | `issue-<action>` | Tracker issues, from new to fixed | `issue-triage`, `issue-resolve` |
 | Changes | `change-<action>` | One change that isn't a feature, planned or ported | `change-build`, `change-backport` |
-| Pull requests | `pr-<action>` | Describing and reviewing PRs | `pr-describe`, `pr-review` |
+| Pull requests | `pr-<action>` | Describing, reviewing and finishing PRs | `pr-describe`, `pr-review`, `pr-ready` |
+| Plans | `plan-<action>` | A plan with no open PR to carry its archive | `plan-archive` |
 | GitHub | `github-<action>` | The package's GitHub repo | `github-init` |
 | Older jobs | kept as they are | Jobs named before the subject-first rule | `quick-fix`, `investigate-bug`, `major-upgrade`, `umbraco-marketplace` |
 | Umbraco knowledge | `umbraco-<topic>` | How Umbraco does something | `umbraco-performance`, `umbraco-docs` |
@@ -100,7 +103,7 @@ Naming a new skill or agent:
 ## No build, lint, or test step
 
 Everything is Markdown plus two hand-written JSON manifests, apart from the few scripts some
-skills ship (stdlib Python) and the plugin's hooks and pre-review checks (Node), all tested by
+skills ship (stdlib Python or Node) and the plugin's hooks and pre-review checks (Node), all tested by
 `scripts/tests/`, on Linux, macOS and Windows in CI.
 There is no .NET code here. Don't run `dotnet build` or apply C# conventions to this repo. Checks that do exist:
 
@@ -184,6 +187,15 @@ Workflow skills (`feature-*`, `quick-fix`, `issue-*`, ...) have no plain-Claude 
 so their cases check the skill keeps its own rules instead. They're tagged `workflow`; run
 them with `--ablation none`.
 
+**Shared behavior gets one full eval, on the skill that owns it.** When several skills hand
+the same job to one skill (filing follow-ups through `work-items`, clearing labels through
+`issue-labels`), the full case belongs to that skill. Each skill that hands off gets at most
+one cheap case checking it hands off at the right point, not a copy of the owner's case.
+
+The eval sandbox blocks plain `git` on macOS. A case that needs git gives the run a
+`./.tools/git` stand-in, the same way `./.tools/gh` stands in for GitHub, and its prompt
+says to use it.
+
 ## This repo is not an Umbraco project
 
 Skills like `umbraco-extensibility`, `ef-core-data`, and `project-init` describe conventions
@@ -226,7 +238,8 @@ refer to the consumer project, not this repo.
 
 `project-init` → `feature-explore` → `feature-design` → `feature-plan` → `feature-build`
 each own files in a per-feature folder (default `docs/plans/<feature-slug>/`) in the
-consumer project. `feature-close` archives the folder once the work is over. Rules to
+consumer project. `pr-ready` archives the folder in the feature's open PR once it's tested, and `plan-archive` archives
+one that was dropped, replaced or shipped unarchived. Rules to
 preserve when editing these skills:
 
 - **Re-entrant.** Re-running a phase refines its file; it never restarts it.
@@ -238,25 +251,29 @@ preserve when editing these skills:
   - `feature-plan`: `STORIES.md`, `PLAN.md`.
   - `feature-build`: `BUILD-LOG.md`, `screenshots/`.
   - `pr-describe`: `PR-DESCRIPTION.md`, only when a plan folder exists.
-  - `feature-close`: moving a closed folder to `docs/archive/plans/<feature-slug>/`, after
-    the PR is merged or the plan is dropped, and its source idea to `docs/archive/ideas/`
-    once nothing in it is left.
+  - `pr-ready`: moving a finished folder to `docs/archive/plans/<feature-slug>/` in a commit on
+    the feature's open PR, once it's tested (a description commit and follow-up links can
+    come after it), and its source idea to `docs/archive/ideas/` once nothing in it is left.
+  - `plan-archive`: the same move for a plan that was dropped, replaced, or shipped with its
+    PR merged and never archived, on a short-lived branch with its own PR (or locally, if it
+    was never committed).
 
   Ideas (`docs/ideas/`, consumer-defined) have no owner skill and no shape. `feature-explore`
   reads one as input; no skill ever edits an idea file.
 
   Outside the plan folders, `major-upgrade` owns `docs/upgrades/v<major>.md`, one file per
   CMS major upgrade, and its screenshots in `docs/upgrades/v<major>-screens/`, ticking its
-  own checklist and archiving both to `docs/archive/upgrades/` once shipped. `change-build`
-  owns `docs/changes/<slug>.md` and `docs/changes/<slug>-screens/` the same way, archiving
-  to `docs/archive/changes/`.
+  own checklist. `change-build` owns `docs/changes/<slug>.md` and
+  `docs/changes/<slug>-screens/` the same way. The move to `docs/archive/upgrades/` and
+  `docs/archive/changes/` belongs to `pr-ready` (step 4, in the PR) and `plan-archive` (when
+  there is no PR), not to those two skills.
 - **The only four cross-owner writes:**
   1. Every phase may append to `DECISION-LOG.md`.
   2. Every phase updates its own single row in `README.md` when it finishes, never
      another phase's row. `feature-build` has no row: `BUILD-LOG.md` is linked from the
      footer, next to `DECISION-LOG.md`.
   3. `feature-build` ticks `PLAN.md` checkboxes (`- [ ]` → `- [x]`), never editing task text.
-  4. `feature-close` adds one `> **Status:**` line to the top of `README.md`.
+  4. `pr-ready` and `plan-archive` add one `> **Status:**` line to the top of `README.md`.
 - **Links that survive a move.** Code never links to repo files or memory; a comment says
   its reason itself. `CLAUDE.md` files and memory never link into plans or the archive; they
   link to each other. Plans and ideas refer to each other by name (the folder or file name),
@@ -265,8 +282,8 @@ preserve when editing these skills:
   inventing the content.
 - **Git boundary.** `feature-explore`/`feature-design`/`feature-plan` never touch git.
   `feature-build` asks, then commits the plan folder to trunk and cuts the feature
-  branch/worktree. `feature-close` moves closed plans on a short-lived branch and opens a
-  PR for the move.
+  branch/worktree. `pr-ready` commits the move to the feature's open PR and pushes it;
+  `plan-archive`, with no open PR to carry the move, uses a short-lived branch and opens a PR for the move.
 
 ## Where devkit working data lives
 
@@ -293,7 +310,7 @@ system temp folder, unless it's a process's own state (a server's port, a pid).
 whole-branch review after the last task. `quick-fix` and `change-backport` also dispatch
 `reviewer`. `major-upgrade` and `change-build` run the same builder/reviewer loop over their
 own checklist file. Both send each task's smoke test and screenshots to `agents/smoke-tester.md`, and
-`feature-design` sends a `builder` spike and a `smoke-tester` try-out to prove an assumption
+`feature-design` sends a `builder` probe and a `smoke-tester` try-out to prove an assumption
 the design rests on. `pr-review` sends `builder` a contributor PR's small fixes, then `reviewer`
 again, before anything is pushed to the contributor's branch.
 
@@ -360,6 +377,17 @@ isn't `main`, or changes you didn't make, mean another session is mid-work there
 edit in a separate worktree off `main` instead of this checkout, so switching branches or
 committing here can't disturb it (`git worktree add .claude/worktrees/<slug> -b <branch> main`).
 Remove the worktree once its PR merges.
+
+## Fixed steps are scripts
+
+A step with no judgment in it (the same commands, in a fixed order) is a script the skill
+ships, not prose. Models skip or reorder steps written as prose, and a script can't. The
+skill keeps the judgment: what to ask, which option to pick, when to stop.
+
+- Give the exact command, with a `${CLAUDE_PLUGIN_ROOT}/skills/...` path, never a
+  machine-specific one.
+- Node or stdlib Python, with no dependencies, tested in `scripts/tests/`.
+- Examples: `feature-build`'s `task-done.mjs`, `pr-ready`'s `ready-merge.mjs`.
 
 ## Skill boundary discipline
 

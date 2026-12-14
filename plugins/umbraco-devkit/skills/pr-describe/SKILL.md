@@ -12,7 +12,7 @@ argument-hint: "[--start] [PR number | plan folder | task file | leave blank for
 # Describe a pull request
 
 `git-workflow` never writes a PR body by hand — it always runs this skill instead, for every
-PR. This skill decides, every time, which of its two styles fits: a diagram-based outline for a
+PR except a spike's opening body, which `spike-build` writes (no plan or diff yet). This skill decides, every time, which of its two styles fits: a diagram-based outline for a
 feature-sized change, or a plain summary for everything else. `--start` asks for a third: the
 short body of a draft PR opened before any code is built (see "Starting draft" below).
 
@@ -33,11 +33,35 @@ no decision to review. In its place:
    the change file's Problem, or the upgrade's target version. The task list link points at
    the branch, not a commit (`https://github.com/<owner>/<repo>/blob/<branch>/<path>`), so it
    shows each task as it's ticked. The full description at the end pins its links as usual.
+   Add the template's `Part of` line as "Part of line" below says.
 3. Save it where step 5 below saves a draft, then open the PR with `gh pr create --draft
    --body-file <the saved draft>`, following `git-workflow`'s "Pull requests" section for the
    push, title and base. If a PR is already open for the branch, report its URL and change
    nothing.
 4. Report the PR URL.
+
+## Inputs another skill passes
+
+`pr-ready` passes these; they aren't for typing by hand.
+
+- `--closes <issue>`: the issue the PR finishes (see "Closes line").
+- `--archived-by <PR>`: the PR that archives the plan (see "Before merge line").
+- `--lines-only`: see "Lines only".
+
+## Lines only
+
+With `--lines-only`, the body is still current: only the issue line and the `Before merge` line
+change. Skip the workflow below, including `decision-review` and the diff.
+
+1. Read the live body (`gh pr view <n> --json body`). The user may have edited it.
+2. Change only these, and nothing else in it:
+   - the issue line, as "Closes line" below says: `Closes <ref>` for `--closes <ref>`, or
+     `Part of <ref>`, kept or added as "Part of line" says;
+   - the `**Before merge:**` line, swapped for the `**Plan archived:**` line when the plan is
+     in the archive at `HEAD`, kept but naming the archiving PR for `--archived-by <PR>`, or left out when the
+     file stays live (see "Before merge line").
+   Keep the marker as it is. Links pinned to a commit still work after a move.
+3. Save and publish as step 5 does. Report back as step 6 does.
 
 ## Workflow
 
@@ -45,7 +69,9 @@ no decision to review. In its place:
    (the feature-* pipeline ran for this feature)? This decides which style you write in step 4 — a
    `quick-fix` or trunk-based commit won't have one, and that's expected, not an error. A
    change file (`docs/changes/<slug>.md`, from `change-build`), given as the argument or
-   matching the branch, is not a plan folder: use the plain summary style.
+   matching the branch, is not a plan folder: use the plain summary style. Not there? Look in
+   the archive (the folder `CLAUDE.md` sets, with a `plans` sub-folder): a plan is archived
+   while its PR is still open. Use it from there, and read the plan folder below as that one.
 
 2. **Gather context.**
    - Resolve `<base>` first, using `git-workflow`'s "Resolving the base branch" (branch
@@ -69,6 +95,7 @@ no decision to review. In its place:
 
 3. **Find or create the PR.**
    - `gh pr view --json url,number,title,state,baseRefName,headRefName` on the current branch.
+   - A PR exists: keep its body (`gh pr view --json body`) for the "Part of line" below.
    - No PR yet: carry on and write the description first. Step 5 opens the PR with it, using
      `git-workflow`'s "Pull requests" section for the push, title and base branch. Don't
      duplicate those rules here.
@@ -142,8 +169,25 @@ no decision to review. In its place:
        after the branch is deleted.
    - **No plan folder** — use `templates/pr-plain.md`: Summary, Why, How to verify, Risk /
      rollback. A diagram-heavy outline on a five-line fix is noise, not help.
+   - **Before merge line.** A PR with a plan folder, change file or upgrade file ends with the
+     template's `**Before merge:**` line, which sends the reader to `pr-ready` by naming `/pr-ready`. Leave it out when the file
+     stays live on purpose, as an upgrade to a beta or RC does. When the file is in the
+     archive at `HEAD`, write the template's `**Plan archived:**` line in its place. Given `--archived-by <PR>`, keep the `Before merge` line but name that
+     PR as the one that archives the plan; say nothing about where.
    - Either way, write it following `plain-writing`: one person explaining a change to
      another, plain language, no jargon that isn't already in the codebase.
+
+   **Closes line.** Given `--closes <issue>`, the issue is finished: the template's `Closes`
+   line names it, as `#N` in this repo or `owner/name#N` in another. Without the argument, keep
+   the `Closes` line the body already has, or the one the branch's issue calls for, as before.
+   `Part of` lines follow `work-items`' "Part of lines".
+
+   **Part of line.** When `BRIEF.md` (plan folder style) has a `Source pitch:` or
+   `Source idea:` line naming an issue, put the template's `Part of` line beside `Closes`,
+   following `work-items`' "Part of lines": its rules and its check on
+   the existing body, run as `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" part-of <body file | ->`.
+   A body you replace with `gh pr edit` keeps the `Part of` line it already has, in
+   either style.
 
 5. **Save and publish.**
    - Plan folder found: save the draft to `docs/plans/<feature-slug>/PR-DESCRIPTION.md` first —
@@ -154,6 +198,9 @@ no decision to review. In its place:
    - No PR yet (either case): open it with `gh pr create --body-file <the saved draft>`,
      following `git-workflow`'s "Pull requests" section, instead of `gh pr edit`. Always
      `--body-file`, never `--body`.
+   - End a body you wrote in full with the marker `<!-- described-at: <sha> -->`, where `<sha>`
+     is the pushed `HEAD` the body was written against. It says which code the body describes,
+     so a later `--lines-only` run knows whether the body is still current.
    - Confirm the update succeeded. A draft PR stays a draft: the user marks it ready.
 
 6. **Report back**, briefly: the PR URL, the saved description's path (if any), and a short

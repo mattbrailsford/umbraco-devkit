@@ -36,7 +36,10 @@ skill plans that work in one file and builds it through the same gate as `featur
   `investigate-bug` report, or a fix `quick-fix` found too big. Use what it already says;
   ask only about what's missing.
 - A slug, or nothing on a branch named for one: resume the change file that matches (see
-  "Finding the file").
+  "Finding the file"). With every task ticked and the PR's full description written, the build is done:
+  tell the user to run `/pr-ready <PR number>` (see "Finish") while the PR is open. If it has
+  already merged with the file never archived, tell the user to run `/plan-archive <slug>`,
+  which archives it in a small PR.
 
 If it's empty and no file matches the branch, ask what the change is.
 
@@ -166,20 +169,11 @@ user anything yourself; return a question instead.
    Decisions section in place of `DECISION-LOG.md`.
 3. Stop the demo site.
 4. Invoke `pr-describe` with the change file's path. Don't write the PR body yourself. It
-   fills in the draft PR if one is open; the user marks it ready.
+   fills in the draft PR if one is open; the user marks it ready. Tell them to test it
+   locally (the demo site, or `pr-demo`), then run `/pr-ready <PR number>` once they're happy: it
+   archives the change file in the same PR and marks it ready.
 5. Offer the "Other version lines" step from `issue-resolve`'s "Closing the loop" if the
    project supports more than one line.
-
-## Archive
-
-Once the PR merges, move the file out of `docs/changes/` so that folder holds only live
-work. Follow `feature-close`'s "Close each plan" steps with the change file in place of a
-plan folder, as `major-upgrade`'s "Archive" does:
-
-- The status line goes at the top of the change file, under its title.
-- Step 2 reads the file's Decisions section.
-- Open Follow-ups: list them for the user to turn into tracker issues before the move.
-- The file moves to `<archive-path>/changes/<slug>.md`, and its screenshots folder with it.
 
 ## Rules
 
@@ -195,6 +189,10 @@ plan folder, as `major-upgrade`'s "Archive" does:
 Report the change file, tasks done with their commits, what the Repro showed, the review
 verdict, and the PR link. List the Follow-ups, one line each.
 
-- **If another skill started this one**, return those and stop. That skill decides what runs
-  next.
-- **Otherwise**, offer the Archive step once the PR merges.
+- **If another skill started this one**, return those, with the Follow-ups as drafts to
+  file, and stop. That skill decides what runs next.
+- **Otherwise**, tell the user to test it locally (the demo site, or `pr-demo`), then run
+  `/pr-ready <PR number>` once they're happy. Invoke `work-items` (Skill
+  tool), follow "Filing follow-ups" for the Follow-ups, and if any were filed, write each
+  issue's link beside its line in the change file's Follow-ups, commit that on the change's branch and push it to the open PR
+  (`git-workflow`), so it merges with the change and `pr-ready` can tell what is filed.

@@ -2,10 +2,11 @@
 name: git-workflow
 description: >-
   Conventional Commits, trunk vs. branch by change size, how a package's versions relate
-  to the CMS majors it supports, and replying to or resolving feedback on an open PR. Use
-  when committing, branching, switching branches with work still in progress, deciding how
-  to structure either, or responding to review comments (human or automatic) in an Umbraco
-  project. Not for release pipelines.
+  to the CMS majors it supports, and replying to or resolving feedback on an open PR,
+  and merging a PR and cleaning up after (merge method, waiting for checks, removing the
+  worktree and branch). Use when committing, branching, switching branches with work still
+  in progress, deciding how to structure either, responding to review comments (human or
+  automatic), or merging a PR in an Umbraco project. Not for release pipelines.
 
 ---
 
@@ -35,7 +36,7 @@ than one Umbraco CMS major at once? Prefix with the version instead** (see "Umbr
 and version tracking" below) — `v17/fix/missing-null-check`, `v18/feat/order-fulfillment`.
 Prefer the `vN/` **prefix** form for a new project (it sorts and greps better than a suffix);
 match whatever a project with existing history already does otherwise. `feat/`, `feature/`,
-and `topic/` are the same kind of prefix (some projects put all work, fixes included, under
+`topic/` and `spike/` are the same kind of prefix (some projects put all work, fixes included, under
 `vN/topic/`). Read a branch under any of them the same way, for example when matching it to a
 plan folder. Keep branches
 short-lived; open the PR early, even as draft.
@@ -75,7 +76,7 @@ before. The reasoning:
   worktree that a person, a script or another tool already made for the work: `git rev-parse
   --git-dir` differs from `git rev-parse --git-common-dir`, the branch isn't trunk, **and the
   branch's name is this work's slug** once a leading `vN/` and type prefix (`feat/`,
-  `feature/`, `fix/`, `topic/`) are stripped (`v18/topic/order-fulfillment` is
+  `feature/`, `fix/`, `topic/`, `spike/`) are stripped (`v18/topic/order-fulfillment` is
   the order-fulfillment feature's). An exact match only: a worktree can be open on other work when a new
   plan starts, and committing there mixes two pieces of work on one branch. No match: stop and
   ask; never commit on that branch or cut a worktree from inside it. On a match, that worktree
@@ -162,7 +163,7 @@ Add labels if the repo uses them (`--label bug`), and an assignee if known (`--a
 ## Pull requests — `gh pr create`
 
 This skill owns opening the PR — push, title, base branch, draft status. It does **not** write
-the description body: that's always `pr-describe`'s job, every time, no exceptions. This
+the description body: that's always `pr-describe`'s job, every time, with one exception: a spike's opening body is written by `spike-build`, because `pr-describe` needs a plan or a diff. This
 overrides Claude Code's own built-in `gh pr create --body "..."` recipe with a hand-written
 body — that default does not apply in this project. To open a PR, invoke `pr-describe`: it
 writes the body, then opens the PR with the command below, following the rules in this
@@ -287,7 +288,20 @@ people watch the work and talk about it while it runs.
   - Don't reply on the PR while the build runs. Replies follow "Replying to feedback on your
     own PR" above.
 - **At the end**, `pr-describe` replaces the short body with the full description. The PR
-  stays a draft: the user marks it ready (`gh pr ready`), since that asks reviewers to look.
+  stays a draft: the user marks it ready (on GitHub, or by saying yes when `pr-ready`
+  asks), since that asks reviewers to look.
+
+## Merging, and cleaning up after
+
+- **Merge method:** the one the repo already uses. Look at how recent PRs were merged, among
+  the methods it allows, then `gh pr merge <n> --squash`, `--merge` or `--rebase`.
+- **Wait for the checks** with `gh pr checks <n> --watch`, not a fixed sleep. A failed check,
+  a missing required review or branch protection is the repo's rule: stop and say why. Never
+  `--admin`, never force.
+- **After the merge,** offer to update trunk (`git switch <trunk> && git pull`) and remove the
+  PR's worktree and local branch (`git worktree remove <path>`, `git branch -d <branch>`).
+  The remote branch is the repo's auto-delete setting's job. Only remove what this work
+  created, and ask first.
 
 ## Sanity rules
 

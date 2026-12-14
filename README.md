@@ -82,11 +82,12 @@ the tables below.
 ### Build a feature
 
 Four steps, each writing its own files in the feature's folder, `docs/plans/<feature-slug>/`.
-Re-run any step to refine its files. Once the PR is merged, `/feature-close` moves the folder
-to `docs/archive/plans/`, so `docs/plans/` only holds live work.
+Re-run any step to refine its files. Once you've tested the feature, `/pr-ready` moves the
+folder to `docs/archive/plans/` in the same PR, so `docs/plans/` only holds live work.
 
 Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and commit it;
-`/feature-explore` can start from it later.
+`/feature-explore` can start from it later, or from a pitch or idea issue when your project
+keeps those on the tracker (see `work-items` below).
 
 | Step | Run |
 |---|---|
@@ -96,7 +97,6 @@ Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and comm
 | Stress-test a big or risky plan before you build it (optional) | [`/feature-interrogate`](plugins/umbraco-devkit/skills/feature-interrogate/SKILL.md) |
 | Build, review, and commit, task by task | [`/feature-build`](plugins/umbraco-devkit/skills/feature-build/SKILL.md) |
 | See the assumptions and workarounds worth a human look | [`/decision-review`](plugins/umbraco-devkit/skills/decision-review/SKILL.md) |
-| Archive a plan once its PR is merged, or the plan is dropped | [`/feature-close`](plugins/umbraco-devkit/skills/feature-close/SKILL.md) |
 
 ### Fix something
 
@@ -107,6 +107,12 @@ Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and comm
 | Find and prove why something is broken, then route the fix | [`/investigate-bug`](plugins/umbraco-devkit/skills/investigate-bug/SKILL.md) |
 | Port a merged change to another version line, still reviewed | [`/change-backport`](plugins/umbraco-devkit/skills/change-backport/SKILL.md) |
 | Fix a confirmed vulnerability under embargo, from report to published advisory, with the affected and fixed versions | [`/advisory-fix`](plugins/umbraco-devkit/skills/advisory-fix/SKILL.md) |
+
+### Try something
+
+| I want to... | Run |
+|---|---|
+| Start a spike (a `spike/` branch, worktree and draft PR, before any throwaway code), or end it with an outcome on the PR | [`/spike-build`](plugins/umbraco-devkit/skills/spike-build/SKILL.md) |
 
 ### Work the issue tracker
 
@@ -121,6 +127,8 @@ Not ready to plan yet? Ask Claude to write the idea up in `docs/ideas/` and comm
 | I want to... | Run |
 |---|---|
 | Write the PR description: choices to check first, then screenshots and diagrams | [`/pr-describe`](plugins/umbraco-devkit/skills/pr-describe/SKILL.md) |
+| Finish a tested PR: archive its plan, set `Closes` or `Part of`, rewrite the description, mark it ready (add `--merge` to merge it too) | [`/pr-ready`](plugins/umbraco-devkit/skills/pr-ready/SKILL.md) |
+| Archive a plan, change file or upgrade file that was dropped, replaced, or shipped without being archived | [`/plan-archive`](plugins/umbraco-devkit/skills/plan-archive/SKILL.md) |
 | Review a PR from outside the core team, fix small problems, link the issue it fixes, and merge it | [`/pr-review`](plugins/umbraco-devkit/skills/pr-review/SKILL.md) |
 | Try a PR yourself on the demo site, with a click-through list | [`/pr-demo`](plugins/umbraco-devkit/skills/pr-demo/SKILL.md) |
 | Review dependencies: Dependabot PRs, security alerts, and what's out of date | [`/dependency-review`](plugins/umbraco-devkit/skills/dependency-review/SKILL.md) |
@@ -153,7 +161,7 @@ You don't run these. The skills above and the agents load them when the work nee
 
 | Agent | What it does |
 |---|---|
-| [`builder`](plugins/umbraco-devkit/agents/builder.md) | Builds one task at a time, or a throwaway spike that proves a design's risky assumption |
+| [`builder`](plugins/umbraco-devkit/agents/builder.md) | Builds one task at a time, or a throwaway probe that proves a design's risky assumption |
 | [`reviewer`](plugins/umbraco-devkit/agents/reviewer.md) | Checks every diff, read-only, before it's committed |
 | [`smoke-tester`](plugins/umbraco-devkit/agents/smoke-tester.md) | Drives the running app and takes its screenshots, so the session that sent it stays small: each change's smoke test, and trying a design's risky assumption before the plan depends on it |
 | [`issue-triager`](plugins/umbraco-devkit/agents/issue-triager.md) | Reads and classifies tracker issues, read-only |
@@ -192,7 +200,8 @@ You don't run these. The skills above and the agents load them when the work nee
 | [`bdd-specs`](plugins/umbraco-devkit/skills/bdd-specs/SKILL.md), [`user-stories`](plugins/umbraco-devkit/skills/user-stories/SKILL.md) | Stories with acceptance criteria, turned into tests |
 | [`diagrams`](plugins/umbraco-devkit/skills/diagrams/SKILL.md) | Hand-placed SVG diagrams and charts, and text views such as file trees and table columns, for plans and PRs |
 | [`git-workflow`](plugins/umbraco-devkit/skills/git-workflow/SKILL.md) | Commits, branches, and asking before touching `main` |
-| [`issue-labels`](plugins/umbraco-devkit/skills/issue-labels/SKILL.md) | Tracker state labels from triage to merge, with a script and a GitHub Action that close an issue when its fix merges. Needs Node |
+| [`issue-labels`](plugins/umbraco-devkit/skills/issue-labels/SKILL.md) | Tracker state labels from triage to merge, with a script and the `issue-sync` GitHub Action: it closes an issue when its fix merges and, on a release tag, comments once that the version shipped, or is "Releasing in" it when `Release tags` is before deploy (plus a release label if set). Includes the by-hand "After a release" step. Needs Node |
+| [`work-items`](plugins/umbraco-devkit/skills/work-items/SKILL.md) | Where a project keeps its ideas, pitches, follow-ups and spikes (issues, files or chat). Build, fix and close skills hand it their follow-ups to file in one yes, and it sets the `Part of` line on a PR. Needs Node |
 | [`plain-writing`](plugins/umbraco-devkit/skills/plain-writing/SKILL.md) | How every document a person reads gets written |
 
 ## How it works

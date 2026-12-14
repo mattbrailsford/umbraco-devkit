@@ -35,6 +35,10 @@ when there are none. Every line starts with `> `.}
 
 {Exactly one sentence: the problem this PR solves and what becomes possible once it ships.}
 
+{Closes #<issue-number>, if any, on its own line: the issue the PR finishes, as `--closes` says.}
+
+Part of <owner/name#N, or #N in this repo; omit when the source isn't an issue; keep the existing one when the body has one>
+
 ## What it looks like
 
 {Only when the PR adds or changes backoffice UI. Omit the whole section otherwise.}
@@ -103,3 +107,14 @@ only when most of it is new or a diff would hide ownership or order. Tables neve
 - {One line per item.}
 
 </details>
+
+{Plan not archived yet:}
+**Before merge:** once you've tested this, run `/pr-ready` to archive its plan and mark this ready for review.
+
+{Archived by another PR, in place of the line above:}
+**Before merge:** the plan will be archived in #{PR}, by `/pr-ready` run there. Nothing to run here but the review.
+
+{Plan already in the archive at HEAD, in place of the line above:}
+**Plan archived:** the plan folder moves to `{archive-path}/plans/{feature-slug}/` in this PR. The move needs no review{; what it saved in `{file}` does}.
+
+<!-- described-at: {sha of the pushed HEAD this body was written against} -->

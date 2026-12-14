@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pr-ready-merges-after-checks
+context:
+  scaffold_script: fixture.sh

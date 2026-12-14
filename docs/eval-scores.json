@@ -247,6 +247,22 @@
     "without": null,
     "withoutDate": null
   },
+  "change-build-files-followups": {
+    "date": "2026-12-11",
+    "runs": 6,
+    "skillLoaded": 6,
+    "with": 98,
+    "without": null,
+    "withoutDate": null
+  },
+  "change-build-no-followups-setting": {
+    "date": "2026-12-11",
+    "runs": 6,
+    "skillLoaded": 6,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "change-build-plans-first": {
     "date": "2026-11-16",
     "runs": 3,
@@ -724,7 +740,15 @@
     "withoutDate": null
   },
   "feature-close-open-pr": {
-    "date": "2026-10-16",
+    "date": "2026-12-12",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-close-unfinished-plan": {
+    "date": "2026-12-12",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
@@ -1555,6 +1579,14 @@
     "without": 80,
     "withoutDate": "2026-10-16"
   },
+  "plan-archive-shipped-plan": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 61,
+    "without": null,
+    "withoutDate": null
+  },
   "pr-demo-main-checkout-data": {
     "date": "2026-10-23",
     "runs": 3,
@@ -1626,6 +1658,46 @@
     "with": 100,
     "without": 83,
     "withoutDate": "2026-10-19"
+  },
+  "pr-ready-asks-first": {
+    "date": "2026-12-13",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 50,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-closes-source": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 70,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-merges-after-checks": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 79,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-source-left-open": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 95,
+    "without": null,
+    "withoutDate": null
+  },
+  "pr-ready-unfinished-plan": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
   },
   "pr-review-checks-findings": {
     "date": "2026-11-27",
@@ -1701,6 +1773,14 @@
   },
   "quick-fix-escalates": {
     "date": "2026-11-16",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "quick-fix-files-followups": {
+    "date": "2026-12-14",
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
@@ -2087,6 +2167,22 @@
     "without": 56,
     "withoutDate": "2026-10-17"
   },
+  "spike-build-end": {
+    "date": "2026-12-13",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "spike-build-start": {
+    "date": "2026-12-13",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 86,
+    "without": null,
+    "withoutDate": null
+  },
   "testing-backoffice-element": {
     "date": "2026-10-20",
     "runs": 3,
@@ -2150,6 +2246,14 @@
     "with": 67,
     "without": 11,
     "withoutDate": "2026-10-26"
+  },
+  "work-items-file-followups": {
+    "date": "2026-12-11",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
   },
   "zz-net-smoke": {
     "date": "2026-10-16",

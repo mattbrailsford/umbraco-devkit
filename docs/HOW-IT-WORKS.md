@@ -27,7 +27,7 @@ change):
   the affected and fixed versions, and times the release. Its notes live in the repo's `.git`
   folder, where no push can carry them.
 
-Every other skill you run works around those flows and never changes code itself:
+Every other skill you run works around those flows and never builds a feature or fix itself:
 
 - **Finds the work and routes it.** `investigate-bug` proves a bug's cause, then says which
   flow should fix it, naming the best fix and which release it fits. `issue-triage` and
@@ -38,8 +38,22 @@ Every other skill you run works around those flows and never changes code itself
   community PRs with `pr-review`, and keeps labels in step without asking; a yes at the
   second stop merges every line of a fix, and a no sends it back.
   `issue-labels` keeps each issue's state label in step: it says which skill sets which
-  label, and its GitHub Action closes an issue the moment its fix merges, unless the PR is
-  held back.
+  label, and its `issue-sync` GitHub Action closes an issue the moment its fix merges, unless
+  the PR is held back. When a release tag is pushed, the Action also writes one Released
+  comment on each closed issue the release fixed, plus a release label if the project sets one. Its
+  "After a release" step is the by-hand version: a dry run of that, a question about each fixed
+  issue still open, and drafts for likely duplicates.
+  `work-items` tells the skills where ideas, pitches, follow-ups and spikes live, from the
+  `## Work items` section of `CLAUDE.md`, read by a script. `change-build`, `feature-build`,
+  `major-upgrade`, `quick-fix`, `issue-resolve` and `pr-ready` hand it their follow-ups
+  at the end, and it files them as issues in one yes. It adds a `Part of` line to a PR
+  whose feature started from a pitch or idea issue; `feature-explore` can start from that
+  issue instead of an idea file.
+- **Starts and ends a spike.** `spike-build` starts a team's spike: a `spike/` branch, worktree and draft PR with the
+  Spikes label and a `Part of` line for its idea (when it has one), before any throwaway code. It skips the gate: no plan,
+  no reviewer. Ending it writes one `## Outcome` on the PR and asks before marking it ready.
+  Checking a design assumption is not a spike; `feature-design` does that with its
+  own probe.
 - **Reviews and explains it.** `pr-review` runs the same reviewer over a PR from outside the
   team, fixes small problems itself, links the issue it fixes, and merges it on your yes. `feature-interrogate` adversarially stress-tests a plan before it's built;
   `decision-review` pulls out what a human should look at after it's built — the same job,
@@ -52,8 +66,8 @@ Every other skill you run works around those flows and never changes code itself
   replies on each comment.
   `dependency-review` sorts Dependabot PRs, security alerts, and out-of-date packages by what
   each touches, and hands chosen bumps to `quick-fix`.
-- **Tidies up after.** `feature-close` moves a closed plan out of the plans folder once
-  its PR is merged or the plan is dropped.
+- **Finishes the PR.** `pr-ready` runs once you've tested a build, on any route: it archives the plan, change file or upgrade file in the open PR, sets `Closes` or `Part of` for the source issue, has `pr-describe` write the final description, and marks the PR ready. Ask it to merge (`--merge`, or "mark it ready and merge it") and the same yes also merges the PR once its checks pass; it never offers otherwise.
+- **Archives a plan with no open PR.** `plan-archive` archives a plan, change file or upgrade file that was dropped, replaced, or shipped without being archived. A merged PR gives a `Shipped` line with no question; otherwise it asks why. It opens a small PR for the move (or moves it locally if it was never committed). A dropped plan's source issue stays open unless you say otherwise; a shipped one's can be closed as completed.
 - **Sets up and ships.** `project-init` prepares a project, `github-init` its first public
   repo, and `umbraco-marketplace` its Marketplace listing.
 - **Learns from a session.** `skill-report` turns a mistake a skill should have caught into
@@ -72,7 +86,7 @@ monorepo package), say so once in your project's `CLAUDE.md` and every step foll
 
 | File | Owned by |
 |---|---|
-| `README.md` | `feature-explore` creates it; every step before `feature-build` updates its own line; `feature-close` adds a status line |
+| `README.md` | `feature-explore` creates it; every step before `feature-build` updates its own line; `pr-ready` and `plan-archive` add a status line |
 | `BRIEF.md` | `feature-explore` |
 | `ARCHITECTURE.md`, `SPEC.md`, `mockups/`, `diagrams/` | `feature-design` |
 | `STORIES.md`, `PLAN.md` | `feature-plan` (`feature-build` only ticks `PLAN.md`'s task checkboxes) |
@@ -95,7 +109,7 @@ start fresh.
 Review comments left in `markdown-preview` follow the same ownership. A comment on a file the
 running step doesn't own is left for the step that does, and that step picks it up as input
 the next time it runs. Comments are kept in the worktree's `.umbraco-devkit/` folder, which git ignores, never in the plan.
-Before a step builds on a plan, or `feature-close` archives one, it checks for unresolved
+Before a step builds on a plan, or `pr-ready` or `plan-archive` archives one, it checks for unresolved
 comments: one left for an earlier step sends you back to that step, and ones waiting on you
 are raised in a single question.
 
@@ -115,14 +129,26 @@ way: a plan's folder name is its name, and other plans refer to it by that.
 
 ### When a plan closes
 
-Once a feature's PR is merged, or the plan is dropped or replaced, `feature-close` moves the
-folder to `docs/archive/plans/<feature-slug>/`. `major-upgrade` does the same for its upgrade
-file, into `docs/archive/upgrades/`, and `change-build` for its change file, into
-`docs/archive/changes/`. This keeps the plans folder to live work, so an active
+Once you've tested a feature, run `pr-ready` while its PR is still open. It archives the
+plan in the PR itself, so there's no second PR to review, and trunk only gets the move if
+the feature merges. It sets `Closes` or `Part of` for the source issue, has `pr-describe`
+write the final description, and marks a draft ready (add `--merge` to merge it too). GitHub
+closes the issue when the PR merges, so nothing runs after the merge. If review then shows the
+design has to change, the archive commit is undone and the plan is live again.
+
+If the plan is dropped or replaced and no PR is left to finish, or its PR merged without
+`pr-ready` having run, run `plan-archive`. A merged PR gives a `Shipped` line; otherwise it asks
+why, records it, and opens a small PR for the move (or moves it locally if it was never
+committed). A dropped plan's source issue stays open unless you say otherwise; a shipped one's
+can be closed as completed.
+
+Both move the folder to `docs/archive/plans/<feature-slug>/`. `change-build` and `major-upgrade`
+files move the same way, through `pr-ready`: a change file into `docs/archive/changes/`, an
+upgrade file into `docs/archive/upgrades/`. This keeps the plans folder to live work, so an active
 plan is easy to find, and Claude doesn't mistake an old design for the current one.
 
-Before the move, it adds one status line to the folder's `README.md` (shipped, abandoned, or
-superseded), and copies any decision that outlives the feature into project memory or a
+Before the move, they add one status line to the folder's `README.md` (shipped, dropped, or
+replaced), and copy any decision that outlives the feature into project memory or a
 nested `CLAUDE.md`. If the plan started from an idea and nothing in it is left to do, the idea
 moves to `docs/archive/ideas/` too. Code never links to repo files or memory: a comment gives its reason
 itself. `CLAUDE.md` files and memory link to each other, never into a plan or the archive. So
@@ -168,7 +194,7 @@ change, the smoke-tester restarts it once and then reports, rather than rebuildi
 
 The same agent works for `feature-design`. When a design rests on how something outside the
 package behaves (a CMS picker in a new place, when a notification fires, what an API
-returns), a `builder` writes a throwaway spike on the demo site and the `smoke-tester` tries
+returns), a `builder` writes a throwaway probe on the demo site and the `smoke-tester` tries
 it before the plan depends on it. Design only reads their short reports.
 
 `quick-fix` uses the same reviewer for small fixes. `change-build` uses the whole gate for a

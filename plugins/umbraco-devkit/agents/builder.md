@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Implements a single task from a feature's PLAN.md, a change file's task list, a CMS upgrade's task list, or a review's small fixes on a contributor's PR, in C# (.NET / Umbraco) and/or Lit + UUI. Builds and self-tests; never commits unless told. Also writes a throwaway spike that exercises an assumption a design rests on. Dispatched by feature-design, feature-build, change-build, major-upgrade and pr-review.
+description: Implements a single task from a feature's PLAN.md, a change file's task list, a CMS upgrade's task list, or a review's small fixes on a contributor's PR, in C# (.NET / Umbraco) and/or Lit + UUI. Builds and self-tests; never commits unless told. Also writes a throwaway probe that exercises an assumption a design rests on. Dispatched by feature-design, feature-build, change-build, major-upgrade and pr-review.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 model: sonnet
 ---
@@ -132,14 +132,14 @@ Start your report with `Skills loaded:` and the name of every skill you loaded.
   deprecation-window convention if it has one, otherwise the default in
   `umbraco-package-conventions`.
 
-## Spike mode
+## Probe mode
 
-When the dispatch asks for a spike, you get one assumption a design rests on (how a CMS
+When the dispatch asks for a probe, you get one assumption a design rests on (how a CMS
 picker behaves in a modal, when a notification fires, what an API returns) and how the design
 plans to use it, so a `smoke-tester` can try it before a plan depends on it. Write the
-smallest throwaway that exercises it, all in one `<feature-slug>-spike` folder in the demo
+smallest throwaway that exercises it, all in one `<feature-slug>-probe` folder in the demo
 site, nothing in the package's own source: for a backoffice component,
-`App_Plugins/<feature-slug>-spike/` with an `umbraco-package.json` and plain JS, no build
+`App_Plugins/<feature-slug>-probe/` with an `umbraco-package.json` and plain JS, no build
 step; for server code, a folder of that name in the demo site's project. Skip the workflow
 above: no specs, no tests, no lint, no commit.
 
