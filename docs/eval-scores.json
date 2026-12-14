@@ -1691,6 +1691,14 @@
     "without": null,
     "withoutDate": null
   },
+  "pr-ready-unfinished-plan": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "pr-review-checks-findings": {
     "date": "2026-11-27",
     "runs": 3,
@@ -1768,6 +1776,14 @@
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "quick-fix-files-followups": {
+    "date": "2026-12-14",
+    "runs": 3,
+    "skillLoaded": 3,
+    "with": 43,
     "without": null,
     "withoutDate": null
   },
