@@ -266,7 +266,7 @@ linking and follow-ups, then spikes, then closing and releases. Every skill task
 
 ## Shipping
 
-- [ ] **T17** - story: WI1-WI10 (Done). Minor bump in `plugin.json`; check README and
+- [x] **T17** - story: WI1-WI10 (Done). Minor bump in `plugin.json`; check README and
   HOW-IT-WORKS describe the finished flow; run every check in `CLAUDE.md`'s list; run the
   new evals with `--judge-model sonnet`, record scores with `record-eval-scores.sh`, then
   `eval-coverage.sh`.

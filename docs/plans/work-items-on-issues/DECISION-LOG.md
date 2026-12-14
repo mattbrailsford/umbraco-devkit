@@ -132,3 +132,4 @@
 - **13-12-2026** plan-drop is allowlisted in skill-ref-allowlist.txt as the old name in the plan's rename history (feature-build, task T26, agent)
 - **13-12-2026** Reviewer suggestions left unapplied after PASS: pr-ready should skip beta/RC upgrade files in its /plan-archive pointer; project-init template CLAUDE.md line 51 names plan-archive only for dropped plans; pr-ready description has no pointer to plan-archive (feature-build, task T26, agent)
 - **13-12-2026** The entry about a merged, unarchived upgrade or change file being moved by hand is superseded by T26: `/plan-archive` handles it. ARCHITECTURE.md and SPEC.md still name feature-close as history; feature-design owns those files, and pr-ready, plan-archive and T23-T26 supersede them (feature-build, agent)
+- **14-12-2026** T17 bumps to 9.0.0, not minor, because T25 removed feature-close (feature-build, task 17, user)
