@@ -17,7 +17,8 @@ label. The team's own tool decides the stage of a work item; this skill is the c
 
 ## Where each kind lives
 
-Run the script. Never read the `## Work items` section by eye.
+Run the script from the project root (it reads `CLAUDE.md` from the working directory).
+Take answers from its output, never from reading `CLAUDE.md` by eye.
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read

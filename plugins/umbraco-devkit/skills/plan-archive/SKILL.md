@@ -98,9 +98,9 @@ covers, is. One question covers:
     user can say now to close it. If they do, it's closed as not planned, with a one-line
     comment of the reason, at the Hand off (state label removed first).
   - **shipped:** nothing to do if GitHub already closed it. If it is still open, decide as
-    `pr-ready` step 5 does (the `whenFeatureCloses`
-    value in the JSON from `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read`, run from the project root, never from reading
-    `CLAUDE.md`; and whether work is left in it).
+    `pr-ready`'s Finish step 5 does (the `whenFeatureCloses`
+    value from `work-items`' `read`, never from reading `CLAUDE.md` by eye; and whether work
+    is left in it).
     The same yes may close it as completed, with a one-line comment naming the PR, at the
     Hand off (state label removed first); with work left, it stays open.
 

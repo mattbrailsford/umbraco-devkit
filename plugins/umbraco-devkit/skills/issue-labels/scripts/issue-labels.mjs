@@ -15,7 +15,8 @@
 //                                         <tag>'s commit. Never changes a state label or an issue's state.
 //                                         <tag> must match CLAUDE.md's `Release tags`
 //
-// <issue> is N, #N, owner/repo#N or an issue link. <pr> is owner/repo#N, N (this repo) or a link.
+// <issue> is N, #N, owner/repo#N or an issue link. <pr> is N or #N (in the tracker repo: --repo, else CLAUDE.md's
+// Location), owner/repo#N (a PR in another repo) or a link.
 // Options: --repo owner/repo (the tracker, and for sync-release the repo the tags live in;
 //          default: `## Issue tracker`'s Location in CLAUDE.md),
 //          --claude-md <path> (default ./CLAUDE.md), --hold <label>, --dry-run (print, don't write).

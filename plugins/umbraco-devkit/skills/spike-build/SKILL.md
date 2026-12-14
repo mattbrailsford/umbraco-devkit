@@ -22,7 +22,7 @@ file, no builder, no reviewer.
 Takes what to try, and optionally the idea it belongs to (`#N` or `owner/name#N`).
 
 1. **Find where spikes live.** Load `work-items` and run `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read`
-   and use its `spikes` value. Never read `CLAUDE.md` by eye. The `work-items` skill owns
+   and use its `spikes` value, never reading `CLAUDE.md` by eye. The `work-items` skill owns
    this setting and its "Part of lines"; follow them, don't restate them.
 2. **Another repo's spike stops here.** When `spikes.repo` is not the current repo and the
    spike isn't about this repo's code, say to open a session in a clone of that repo, and
