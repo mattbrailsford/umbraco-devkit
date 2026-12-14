@@ -51,7 +51,6 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 - [`plan-archive`](#plan-archive): `plan-archive-shipped-plan` (61). Read the run, then fix the skill or the grader.
 - [`pr-describe`](#pr-describe): `pr-describe-diagram-readability` (80). Read the run, then fix the skill or the grader.
 - [`pr-ready`](#pr-ready): `pr-ready-asks-first` (50) `pr-ready-closes-source` (70) `pr-ready-merges-after-checks` (79) `pr-ready-source-left-open` (95). Read the run, then fix the skill or the grader.
-- [`quick-fix`](#quick-fix): `quick-fix-files-followups` (43). Read the run, then fix the skill or the grader.
 - [`spike-build`](#spike-build): `spike-build-start` (86). Read the run, then fix the skill or the grader.
 - [`work-items`](#work-items): `pr-ready-closes-source` (70) `pr-ready-source-left-open` (95). Read the run, then fix the skill or the grader.
 
@@ -110,7 +109,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`pr-review`](#pr-review) | workflow | Keeps its rules | – | 4 | 0 | – | – |
 | [`project-init`](#project-init) | workflow | Not run | – | 5 | 0 | – | – |
 | [`project-retro`](#project-retro) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`quick-fix`](#quick-fix) | workflow | Broke a rule | – | 5 | 0 | – | – |
+| [`quick-fix`](#quick-fix) | workflow | Keeps its rules | – | 5 | 0 | – | – |
 | [`skill-report`](#skill-report) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`spike-build`](#spike-build) | workflow | Broke a rule | – | 2 | 0 | – | – |
 | [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions) | knowledge | Proven | +100 | 6 | 2 | 3/11 | 1 |
@@ -518,7 +517,7 @@ Stays quiet on: `plain-writing-skip-code-comment` `plain-writing-skip-commit-mes
 | Eval | Score | Recorded |
 |---|---|---|
 | `quick-fix-escalates` | 100 | 2026-11-16 |
-| `quick-fix-files-followups` | 43 | 2026-12-14 |
+| `quick-fix-files-followups` | 100 | 2026-12-14 |
 | `quick-fix-root-cause` | 100 | 2026-11-16 |
 | `quick-fix-security-stop` | 100 | 2026-11-26 |
 | `quick-fix-stopgap-marker` | 100 | 2026-11-16 |
