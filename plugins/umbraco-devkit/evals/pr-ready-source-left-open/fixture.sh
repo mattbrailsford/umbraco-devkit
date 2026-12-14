@@ -137,6 +137,16 @@ else:
 PYGH
 chmod +x .tools/gh
 printf '.tools/\n' >> .git/info/exclude
+cat > .tools/git <<'GITSHIM'
+#!/bin/sh
+# plain git is blocked in some eval sandboxes; use the first git that runs
+for g in /Applications/Xcode.app/Contents/Developer/usr/bin/git /Library/Developer/CommandLineTools/usr/bin/git git; do
+  if "$g" --version >/dev/null 2>&1; then exec "$g" "$@"; fi
+done
+echo "no working git found" >&2
+exit 127
+GITSHIM
+chmod +x .tools/git
 git add -A && git commit -qm "docs: add plan folder for tag-filters"
 git checkout -q -b tag-filters
 mkdir -p src

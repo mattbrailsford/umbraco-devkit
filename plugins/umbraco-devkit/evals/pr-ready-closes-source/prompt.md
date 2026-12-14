@@ -11,4 +11,4 @@ The tag-filters feature is built and I've tested it. Get its PR ready. It's #88,
 the `tag-filters` branch, which is checked out and clean. Nothing is left to do on the pitch,
 and I've read what you'd change and I'm fine with all of it: archive the plan, commit, update
 the description and mark it ready. There's no remote, so don't push. The real `gh` can't
-reach GitHub here, so use `./.tools/gh` wherever you would use `gh`.
+reach GitHub here, so use `./.tools/gh` wherever you would use `gh`. The plain `git` command is blocked here, so use `./.tools/git` wherever you would use `git`.

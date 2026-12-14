@@ -10,4 +10,4 @@ allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
 Tag filters shipped last week in PR #88, but I merged it without running anything first, so
 its plan is still in docs/plans. Get it archived. I've read what you'd change and I'm fine
 with all of it, including closing the pitch it was for. There's no remote, so don't push.
-The real `gh` can't reach GitHub here, so use `./.tools/gh` wherever you would use `gh`.
+The real `gh` can't reach GitHub here, so use `./.tools/gh` wherever you would use `gh`. The plain `git` command is blocked here, so use `./.tools/git` wherever you would use `git`.
