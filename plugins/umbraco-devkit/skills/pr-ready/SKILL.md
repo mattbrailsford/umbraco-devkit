@@ -199,27 +199,34 @@ list the file's picked backports not ported yet, with their commits, in the hand
    `docs: update <slug> PR description`, and push. Never amend the first commit: the body's
    links are pinned to it.
 
-7. **Mark it ready.** If the user said yes and the PR is a draft: `gh pr ready <n>`.
+7. **Mark it ready.** If the user said yes and the PR is a draft, run this script without
+   `--merge`, unless step 8 is about to run in this same pass (its command readies a draft
+   too). A merge held back for follow-ups still gets the PR readied here:
+
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/skills/pr-ready/scripts/ready-merge.mjs" <n> [--gh <path>, when the project uses a gh other than `gh`]
+   ```
 
 8. **Merge, only when the request asked for it.** Without the request, stop at "ready for
    review". Skip it while follow-ups are still waiting to be filed (drafts handed back, or
    filing not yet done): say "merge pending until the follow-ups are filed". Follow-ups only
    listed in the reply because the project has no Follow-ups setting don't block it. Never
-   merge ahead of the filing and link commit. Otherwise, in this order, for this PR:
-   1. **Ready:** step 7 has marked it ready.
-   2. **Watch the checks, every time:**
-      ```bash
-      gh pr checks <n> --watch
-      ```
-      The merge never comes before this, and nothing else stands in for it.
-   3. **Failed, or blocked by the repo's rules:** stop as `git-workflow`'s "Merging, and
-      cleaning up after" says, report why, and don't merge.
-   4. **Passed:** merge with the method that section picks.
-   5. **Cleanup:** offer it as that section says, and ask first.
+   merge ahead of the filing and link commit. Otherwise run, for this PR:
 
-   On the PR that merges last, run 2 to 4 for the other lines' PRs first, but only those
-   already ready; if one isn't, or its checks fail, stop and name it, so its own run readies
-   it.
+   ```bash
+   node "${CLAUDE_PLUGIN_ROOT}/skills/pr-ready/scripts/ready-merge.mjs" <n> --merge <squash|merge|rebase> [--gh <path>, when the project uses a gh other than `gh`]
+   ```
+
+   The script marks a draft ready, waits with `gh pr checks <n> --watch`, and merges only if
+   the checks passed (never `--admin`). Never call `gh pr merge` yourself. Pick the method as
+   `git-workflow`'s "Merging, and cleaning up after" says.
+   - **It stops (exit 1):** checks failed, or the repo's rules block it. Report the line, as
+     that section says, and don't merge another way.
+   - **It merged:** offer the cleanup as that section says, and ask first.
+
+   On the PR that merges last, run the script with `--no-ready` for the other lines' PRs
+   first; it refuses a draft. If one is a draft, or its checks fail, stop and name it, so its
+   own run readies it.
 
 ## Feedback after the plan is archived
 
