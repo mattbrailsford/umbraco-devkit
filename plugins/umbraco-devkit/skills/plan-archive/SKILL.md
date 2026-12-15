@@ -77,7 +77,8 @@ there; they aren't restated:
    "Comments before moving on". List any still open and ask before archiving.
 6. **Find the source.** A plan folder's `BRIEF.md` `Source pitch:` or `Source idea:` line; a
    change or upgrade file's `Source:` line. For a shipped plan, read the issue's state
-   (`gh issue view`): GitHub may have closed it through `Closes #N`. An idea file may be
+   (`gh issue view`): GitHub may have closed it through `Closes #N`. Another tracker's item
+   (`AB#123`) isn't read or changed: the team's tracking tool owns it. An idea file may be
    archived (step 3 of "What `pr-ready` owns").
 
 ## Ask once

@@ -6,14 +6,18 @@
 //   read [--claude-md <path>]   the section as JSON: ideas, pitches, followUps, spikes,
 //                               whenFeatureCloses
 //   part-of <body file | ->     the references on `Part of` lines, one per line, as
-//                               owner/name#N. Prints nothing when there are none.
+//                               owner/name#N, or as written (PREFIX#N) for an item in
+//                               another tracker. Prints nothing when there are none.
 //
 // Rules:
 //   - The heading matches case aside. Lines in code blocks and HTML comments don't count.
 //   - A line that doesn't match the grammar is ignored, not an error.
 //   - `this repo`, and a bare `#N`, become the repo's own owner/name, from `git remote get-url origin`.
 //   - Ideas, pitches and follow-ups each take GitHub issues, files in a path, or in chat only.
+//     Ideas and pitches also take items in another tracker, named by a prefix (`AB#<id>`).
 //     Spikes take draft PRs only.
+//   - A `Part of` reference to another tracker is a prefix (a letter, then letters and digits,
+//     no `/`), `#`, then a number. Any prefix counts, kept in the case it's written in.
 //   - A missing kind gets its default: ideas from the old `Ideas for later live in:` line, then
 //     docs/ideas/; pitches and spikes null; follow-ups chat; a closing feature leaves its source open.
 //
@@ -82,6 +86,10 @@ function parseLocation(value, kind, repo) {
     if (/^in chat only$/i.test(v)) return { in: "chat" };
     if ((m = v.match(/^files in `([^`]+)`$/i))) return { in: "files", path: m[1] };
   }
+  if (kind === "ideas" || kind === "pitches") {
+    m = v.match(/^items in another tracker, referenced as `([A-Za-z][A-Za-z0-9]*)#<id>`$/i);
+    if (m) return { in: "tracker", prefix: m[1] };
+  }
   const place = "(this repo|`this repo`|`([^`/\\s]+\\/[^`/\\s]+)`)";
   const head = kind === "spikes" ? "draft PRs" : "GitHub issues";
   const re = new RegExp(`^${head} in ${place} labelled \`([^\`]+)\`$`, "i");
@@ -145,6 +153,11 @@ function partOf(source) {
   const repo = ownRepo();
   const refs = [];
   for (const line of body.split(/\r?\n/)) {
+    const t = line.match(/^Part of ([A-Za-z][A-Za-z0-9]*#\d+)\s*$/i);
+    if (t) {
+      refs.push(t[1]);
+      continue;
+    }
     const m = line.match(/^Part of (?:([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+))?#(\d+)\s*$/i);
     if (!m) continue;
     const r = m[1] || repo;

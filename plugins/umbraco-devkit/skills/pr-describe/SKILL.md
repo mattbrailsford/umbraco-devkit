@@ -183,7 +183,8 @@ change. Skip the workflow below, including `decision-review` and the diff.
    `Part of` lines follow `work-items`' "Part of lines".
 
    **Part of line.** When `BRIEF.md` (plan folder style) has a `Source pitch:` or
-   `Source idea:` line naming an issue, put the template's `Part of` line beside `Closes`,
+   `Source idea:` line naming an issue or another tracker's item (`AB#123`), put the
+   template's `Part of` line beside `Closes`,
    following `work-items`' "Part of lines": its rules and its check on
    the existing body, run as `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" part-of <body file | ->`.
    A body you replace with `gh pr edit` keeps the `Part of` line it already has, in
