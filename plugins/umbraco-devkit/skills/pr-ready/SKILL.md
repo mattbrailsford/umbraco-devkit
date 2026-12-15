@@ -179,6 +179,9 @@ list the file's picked backports not ported yet, with their commits, in the hand
    other PR.
 
 5. **Decide the issue line.** For the source issue found in Preflight:
+   - Another tracker's item from a plan (`Source pitch: AB#123`): always `Part of <prefix>#<id>`,
+     whatever `whenFeatureCloses` says, and never `Closes` or `Fixes` before it (see
+     `work-items`' "Part of lines"). The team's tracking tool decides what happens to it.
    - A pitch or idea issue from a plan: `whenFeatureCloses` from Preflight step 6's (Find the source issue) `read` output decides. `close`, and nothing left
      in it: `Closes <ref>`. `leave`, no setting, or work left in it: `Part of <ref>`, since the
      team closes it.

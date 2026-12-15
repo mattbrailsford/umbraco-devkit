@@ -1,7 +1,7 @@
 {
   "contract": "Work state on GitHub",
-  "version": "1.6",
-  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it. 'work_items': the `## Work items` section of a project's CLAUDE.md, read into where each kind of work item lives. Each case: the repo the project lives in, the CLAUDE.md text, and the expected setting (a kind that isn't set is null; follow-ups default to chat, and whenFeatureCloses to leave). 'part_of': the references a PR body or issue body makes with `Part of` lines. Each case: the repo, a body, and the references in order as owner/name#N. 'form_sections': how an issue form's `### ` sections map by meaning to what a feature's brief needs. Each case: the section heading, optionally its body, and expect.field (problem, why_now, done_when, not_doing, or null when it has no match; expect.missing is true when the body is empty or a placeholder such as `_No response_`). 'released_comments': the one Released comment an issue has when releases ship its fix. Each case: the Release tags line, the tag, the comments already on the issue (oldest first), and expect.comment (a release's name is its version, or the package, a space and the version, as in 'Pkg.A 17.2.0'; the full text the comment has after the run, the whole body, one marker per release, or null when nothing is written). expect.edits is the position in comments of the comment that is edited to that text; without it, the text is posted as a new comment. 'from_lines': the things a pitch says it came from, on its `From` line. Each case: the repo the pitch lives in, its body, and the references in order as owner/name#N. 'release_labels': the release labels a release adds to a fixed issue. Each case: the Release tags line, the Release labels line (null when not set), the tag, other_packages (when set: other packages the repo has release tags for), the issue (its state and labels; comment_marker_versions are the release names already in its Released comment), and expect.labels_after (the labels the issue ends with; a release label is only ever added) expect.skipped (true for an open issue, which is skipped and listed) and expect.says (true when the tool says why it wrote nothing; left out means false). 'release_range': the previous release tag a release is measured from. Each case: the Release tags line, every tag in the repo (in no particular order; 'below' means version order, within the tag's package), the tag being released, and expect.previous (a tag, or null when there is no earlier release tag and the tool writes nothing; a final release skips prereleases). 'release_races': what several release steps at once leave on one issue, as the issue ends up after every run for the tags on the commit has finished, however the tool orders them. Each case: the Release tags line, the tag the run is for, same_commit_tags (the other release tags on the same commit), same_commit_tags_not_fixing (left out means none: the ones among them whose own range doesn't fix this issue; they add no marker), comments (the issue's comments when the run reads them, oldest first), comments_on_read_back (what the issue holds after this run's write, when another run's write landed too; null when nothing else changed; when set, expect.edits and expect.deleted point into it), and expect.comment and expect.edits (as in released_comments). In release_labels, issue.added_by_another_run are labels added after the tool read the issue, and same_commit_tags are the other release tags on the same commit, all of whose own range fixes the issue unless same_commit_tags_not_fixing says otherwise. 'release_duplicates': what a release step does when an issue has more than one comment with a marker. Each case: the Release tags line, the tag, comments (oldest first), authors (who wrote each; it never changes the result), and expect.comment and expect.edits (as in released_comments), and expect.deleted (the positions in comments, or in comments_on_read_back when that is set, a tool may delete, after the oldest has taken in every marker they hold; a tool may delete fewer, never others; left out means none).",
+  "version": "1.7",
+  "about": "The answer key for the contract's rules. 'cases': 'Ready to ship' and the PR rows of 'Events'. Each case: the project's config, one issue and the PRs linked to close it, and what its state label should be. expect.label is a label name, null (no state label), or \"unchanged\" (the rule has no opinion; the state is a judgment). 'handoffs': what the tracking tool writes at each handoff. Each case: the project's config, the event, the issue before it (null when the tracking tool opens a new issue), and the labels and state the issue ends with (links_back: the new issue links to where the request came from). 'fix_titles': whether a PR title marks a fix. Each case: the project's config, a title, and expect.fix. 'port_titles': whether a port's title says it is the same change as its source. Each case: the source PR's title (or the source commit's subject when there is no PR), the port's title, and expect.same. Labels use the default names unless config.state_labels or config.type_labels renames them; the fix title is `fix` unless config.fix_title renames it. 'work_items': the `## Work items` section of a project's CLAUDE.md, read into where each kind of work item lives. Each case: the repo the project lives in, the CLAUDE.md text, and the expected setting (in is issues, files, chat, prs or tracker; a tracker setting names its prefix; a kind that isn't set is null; follow-ups default to chat, and whenFeatureCloses to leave). 'part_of': the references a PR body or issue body makes with `Part of` lines. Each case: the repo, a body, and the references in order as owner/name#N, or as written (PREFIX#N, any prefix, its case kept) for an item in another tracker. 'form_sections': how an issue form's `### ` sections map by meaning to what a feature's brief needs. Each case: the section heading, optionally its body, and expect.field (problem, why_now, done_when, not_doing, or null when it has no match; expect.missing is true when the body is empty or a placeholder such as `_No response_`). 'released_comments': the one Released comment an issue has when releases ship its fix. Each case: the Release tags line, the tag, the comments already on the issue (oldest first), and expect.comment (a release's name is its version, or the package, a space and the version, as in 'Pkg.A 17.2.0'; the full text the comment has after the run, the whole body, one marker per release, or null when nothing is written). expect.edits is the position in comments of the comment that is edited to that text; without it, the text is posted as a new comment. 'from_lines': the things a pitch says it came from, on its `From` line. Each case: the repo the pitch lives in, its body, and the references in order as owner/name#N (only GitHub issues and PRs: another tracker's item is never a From reference). 'release_labels': the release labels a release adds to a fixed issue. Each case: the Release tags line, the Release labels line (null when not set), the tag, other_packages (when set: other packages the repo has release tags for), the issue (its state and labels; comment_marker_versions are the release names already in its Released comment), and expect.labels_after (the labels the issue ends with; a release label is only ever added) expect.skipped (true for an open issue, which is skipped and listed) and expect.says (true when the tool says why it wrote nothing; left out means false). 'release_range': the previous release tag a release is measured from. Each case: the Release tags line, every tag in the repo (in no particular order; 'below' means version order, within the tag's package), the tag being released, and expect.previous (a tag, or null when there is no earlier release tag and the tool writes nothing; a final release skips prereleases). 'release_races': what several release steps at once leave on one issue, as the issue ends up after every run for the tags on the commit has finished, however the tool orders them. Each case: the Release tags line, the tag the run is for, same_commit_tags (the other release tags on the same commit), same_commit_tags_not_fixing (left out means none: the ones among them whose own range doesn't fix this issue; they add no marker), comments (the issue's comments when the run reads them, oldest first), comments_on_read_back (what the issue holds after this run's write, when another run's write landed too; null when nothing else changed; when set, expect.edits and expect.deleted point into it), and expect.comment and expect.edits (as in released_comments). In release_labels, issue.added_by_another_run are labels added after the tool read the issue, and same_commit_tags are the other release tags on the same commit, all of whose own range fixes the issue unless same_commit_tags_not_fixing says otherwise. 'release_duplicates': what a release step does when an issue has more than one comment with a marker. Each case: the Release tags line, the tag, comments (oldest first), authors (who wrote each; it never changes the result), and expect.comment and expect.edits (as in released_comments), and expect.deleted (the positions in comments, or in comments_on_read_back when that is set, a tool may delete, after the oldest has taken in every marker they hold; a tool may delete fewer, never others; left out means none).",
   "cases": [
     {
       "name": "no linked PR: no opinion",
@@ -988,6 +988,54 @@
       "expect": {
         "pitches": null
       }
+    },
+    {
+      "name": "pitches in another tracker",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Pitches: items in another tracker, referenced as `AB#<id>`\n",
+      "expect": {
+        "pitches": {
+          "in": "tracker",
+          "prefix": "AB"
+        }
+      }
+    },
+    {
+      "name": "ideas in another tracker",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Ideas: items in another tracker, referenced as `AB#<id>`\n",
+      "expect": {
+        "ideas": {
+          "in": "tracker",
+          "prefix": "AB"
+        }
+      }
+    },
+    {
+      "name": "a reference form without <id> is off the grammar",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Pitches: items in another tracker, referenced as `AB#123`\n",
+      "expect": {
+        "pitches": null
+      }
+    },
+    {
+      "name": "spikes can't live in another tracker",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Spikes: items in another tracker, referenced as `AB#<id>`\n",
+      "expect": {
+        "spikes": null
+      }
+    },
+    {
+      "name": "follow-ups can't live in another tracker",
+      "repo": "acme/widgets",
+      "claude_md": "## Work items\n\n- Follow-ups: items in another tracker, referenced as `AB#<id>`\n",
+      "expect": {
+        "followUps": {
+          "in": "chat"
+        }
+      }
     }
   ],
   "part_of": [
@@ -1026,6 +1074,73 @@
       "body": "part of acme/team#8   \n",
       "expect": [
         "acme/team#8"
+      ]
+    },
+    {
+      "name": "another tracker's item",
+      "repo": "acme/widgets",
+      "body": "Summary\n\nPart of AB#123\n",
+      "expect": [
+        "AB#123"
+      ]
+    },
+    {
+      "name": "another tracker's item beside a GitHub one",
+      "repo": "acme/widgets",
+      "body": "Part of AB#123\nPart of acme/team#5\n",
+      "expect": [
+        "AB#123",
+        "acme/team#5"
+      ]
+    },
+    {
+      "name": "another tracker's item, trailing spaces and any case",
+      "repo": "acme/widgets",
+      "body": "part of AB#123  \n",
+      "expect": [
+        "AB#123"
+      ]
+    },
+    {
+      "name": "another tracker's item with other text on the line: not a reference",
+      "repo": "acme/widgets",
+      "body": "Part of AB#123 (the search pitch)\n",
+      "expect": []
+    },
+    {
+      "name": "a prefix with no number: not a reference",
+      "repo": "acme/widgets",
+      "body": "Part of AB#\n",
+      "expect": []
+    },
+    {
+      "name": "a name with a slash is a GitHub repo, not another tracker",
+      "repo": "acme/widgets",
+      "body": "Part of acme/AB#12\n",
+      "expect": [
+        "acme/AB#12"
+      ]
+    },
+    {
+      "name": "a prefix that starts with a digit: not a reference",
+      "repo": "acme/widgets",
+      "body": "Part of 9AB#12\n",
+      "expect": []
+    },
+    {
+      "name": "a lowercase prefix counts, kept as written",
+      "repo": "acme/widgets",
+      "body": "Part of ab#123\n",
+      "expect": [
+        "ab#123"
+      ]
+    },
+    {
+      "name": "any prefix counts, whatever the Work items section names",
+      "repo": "acme/widgets",
+      "body": "Part of JIRA#5\n",
+      "expect": [
+        "JIRA#5"
       ]
     }
   ],
@@ -1599,6 +1714,12 @@
       "name": "Part of is not From",
       "repo": "acme/team",
       "body": "Part of #12\n",
+      "expect": []
+    },
+    {
+      "name": "another tracker's item is not a From reference",
+      "repo": "acme/team",
+      "body": "From AB#12\n",
       "expect": []
     }
   ],
@@ -2883,5 +3004,5 @@
       }
     }
   ],
-  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/d8f83e81287c9aa990cab1e07a39d8e6cd5d6183"
+  "source": "https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/af0c80a0cf017b83f3ec95e61d33c68239d26f0e"
 }

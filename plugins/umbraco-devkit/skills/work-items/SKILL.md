@@ -1,10 +1,10 @@
 ---
 name: work-items
 description: >-
-  Where a project keeps its ideas, pitches, follow-ups and spikes (GitHub issues, files or
-  chat), read from the `## Work items` section of `CLAUDE.md` by a script; how to file a
+  Where a project keeps its ideas, pitches, follow-ups and spikes (GitHub issues, files,
+  chat or another tracker), read from the `## Work items` section of `CLAUDE.md` by a script; how to file a
   finished piece of work's follow-ups as issues in one yes; and the `Part of` line a PR
-  carries when its feature started from a pitch or idea issue. Use whenever a skill reads,
+  carries when its feature started from a pitch or idea issue or another tracker's item. Use whenever a skill reads,
   files or links an idea, pitch, follow-up or spike, or when work ends with loose ends to
   record. Not for tracking a work item's stage.
 user-invocable: false
@@ -25,9 +25,12 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" read
 ```
 
 It prints JSON: `ideas`, `pitches`, `followUps`, `spikes` and `whenFeatureCloses`. Each kind
-has `in` (`issues`, `files` with a `path`, or `chat`), plus `repo` and `label` for issues.
+has `in` (`issues`, `files` with a `path`, `chat`, or `tracker` with a `prefix`), plus `repo`
+and `label` for issues.
 
 - **Ideas, pitches, follow-ups** accept issues, files or chat.
+- **Ideas and pitches** also accept items in another tracker (`in: tracker`). Follow-ups
+  never do: a follow-ups line naming one is ignored, so they stay in chat.
 - **Spikes** accept draft PRs only (`in: prs`).
 - A label or repo always comes from this JSON. Never name one in a skill, or invent one.
 - No section, or no line for a kind: the JSON holds today's default, so behave as before.
@@ -42,6 +45,7 @@ these is ignored, so word it exactly.
 - The same in the current repo: ``- Follow-ups: GitHub issues in this repo labelled `follow-up` ``. `this repo` works with or without backticks.
 - Ideas, pitches, follow-ups, as files: ``- Ideas: files in `docs/ideas/` ``.
 - Ideas, pitches, follow-ups, in chat: `- Follow-ups: in chat only`.
+- Ideas and pitches in another tracker: ``- Pitches: items in another tracker, referenced as `AB#<id>` ``. The literal `<id>` is part of the line; `AB#123` there is off the grammar. Ideas there mean pitches there too.
 - Spikes, draft PRs only: ``- Spikes: draft PRs in `owner/name` labelled `label` ``, or `draft PRs in this repo labelled ...`.
 - What happens to the source when a feature closes: `- When a feature closes: leave its pitch or idea open`, or `close its pitch or idea`.
 
@@ -70,14 +74,19 @@ Nothing is filed without the setting and a yes.
 
 ## Part of lines
 
-When `BRIEF.md` has a `Source pitch:` or `Source idea:` line naming an issue, the PR body
-carries `Part of <ref>` alone on its line: `#N` in the same repo, `owner/name#N` in another.
+When `BRIEF.md` has a `Source pitch:` or `Source idea:` line naming an issue or another
+tracker's item, the PR body carries `Part of <ref>` alone on its line: `#N` in the same repo,
+`owner/name#N` in another, `<prefix>#<id>` (such as `AB#123`) for another tracker's item.
 
 - Check the body first: `node "${CLAUDE_PLUGIN_ROOT}/skills/work-items/scripts/work-items.mjs" part-of <body file | ->`
-  prints the references already on `Part of` lines, as `owner/name#N`.
+  prints the references already on `Part of` lines, as `owner/name#N`, or as written for
+  another tracker's item (no `/` in it). Never pass one of those to `gh`.
 - A body that already has a `Part of` line, from anyone, is left as it is. Never add a second.
 - `Part of` never replaces `Closes`. A PR can carry both.
 - A source idea file gets no line.
+- Another tracker's item goes only on a `Part of` line: never after `Closes`, `Fixes` or any
+  other word, and never in a PR title, whatever `whenFeatureCloses` says. Some trackers move
+  an item on those words. Never change the item itself; the team's tracking tool owns it.
 
 ## From lines
 
@@ -90,3 +99,4 @@ never write it.
   and no spike.
 - Other text on the line, or `from` inside a sentence, means no references. `Part of` is not
   `From`.
+- A `From` line names only GitHub issues and PRs. `From AB#12` is no reference.

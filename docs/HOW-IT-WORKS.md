@@ -48,7 +48,8 @@ Every other skill you run works around those flows and never builds a feature or
   `major-upgrade`, `quick-fix`, `issue-resolve` and `pr-ready` hand it their follow-ups
   at the end, and it files them as issues in one yes. It adds a `Part of` line to a PR
   whose feature started from a pitch or idea issue; `feature-explore` can start from that
-  issue instead of an idea file.
+  issue instead of an idea file. Ideas and pitches can also live in another tracker: the PR
+  then says `Part of AB#123`, and the devkit reads that item but never changes it.
 - **Starts and ends a spike.** `spike-build` starts a team's spike: a `spike/` branch, worktree and draft PR with the
   Spikes label and a `Part of` line for its idea (when it has one), before any throwaway code. It skips the gate: no plan,
   no reviewer. Ending it writes one `## Outcome` on the PR and asks before marking it ready.
