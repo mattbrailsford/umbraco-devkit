@@ -7,7 +7,9 @@ shadow DOM, which a DOM-shimmed runner can't always faithfully reproduce); Vites
 browser-mode or DOM environment is equally valid if the project already uses it. Either way,
 this is component/unit-level specs — Playwright-driven end-to-end flows through a real running
 backoffice are `feature-build`'s "smoke the real entry point" step, a different layer, not
-this skill's job.
+this skill's job. A frontend with no runner yet gets one only from a `PLAN.md` task (see
+`feature-plan`'s "A fast test layer for frontend logic"): write the specs for the runner that
+task adds.
 
 ## The shape: Feature > Scenario > Specification
 
