@@ -127,6 +127,17 @@ the plan does need (rare: a migration order across projects, say) follows `diagr
   request or resolution through the deployed artifact, not just "unit tests pass." A task
   whose only acceptance criterion is unit-test-green is not allowed for anything on that
   path — that's how stubs ship.
+- **A fast test layer for frontend logic.** When a task puts logic a unit or component test
+  could check (layout, placement, conversions, validation, how a component reacts to a click)
+  in a frontend whose `package.json` runs no unit or component test runner (Web Test Runner,
+  Vitest or similar), its only checks would be e2e tests, and a builder fixing them restarts
+  the browser against the demo site on every edit. So the first Setup task adds the runner
+  (Web Test Runner, `bdd-specs`' default), its `npm test` script and its CI step, and every
+  task whose specs run there `depends-on:` it. Don't stop to ask: name the task in the
+  summary, since it adds dev dependencies and a CI step, and the user can drop it when they
+  approve `PLAN.md`. If they do, log in `DECISION-LOG.md` that e2e tests are the only check
+  for that logic. This task is the one exception to the rule that every task comes from
+  `ARCHITECTURE.md` or `SPEC.md`.
 - **Sync tasks travel with their entity.** If the project supports Umbraco Deploy or uSync
   (`umbraco-env-sync`'s "Does this project sync?") and a task adds or changes a synced
   entity, the matching sync change from its "Keep sync in step" table is in the plan: in

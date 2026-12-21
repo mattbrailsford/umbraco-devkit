@@ -43,7 +43,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 - [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (87) `feature-build-checks-agent-skills` (67) `feature-build-fix-round-same-builder` (67) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-runner-per-task` (89) `feature-build-task-done-one-call` (67). Read the run, then fix the skill or the grader.
 - [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-tries-cms-components` (44). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
-- [`feature-plan`](#feature-plan): `feature-plan-awaits-approval` (67) `feature-plan-offers-preview` (83). Read the run, then fix the skill or the grader.
+- [`feature-plan`](#feature-plan): `feature-plan-area-headings` (94) `feature-plan-awaits-approval` (67) `feature-plan-offers-preview` (83). Read the run, then fix the skill or the grader.
 - [`git-workflow`](#git-workflow): `git-workflow-pr-reply` (67). Read the run, then fix the skill or the grader.
 - [`issue-backlog`](#issue-backlog): `issue-backlog-community-prs` (87) `issue-backlog-run-log` (90). Read the run, then fix the skill or the grader.
 - [`major-upgrade`](#major-upgrade): `major-upgrade-offers-stopgaps` (67). Read the run, then fix the skill or the grader.
@@ -80,7 +80,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | Skill | Kind | Status | Best gain | Evals | Real bugs | Sections covered | Context |
 |---|---|---|---|---|---|---|---|
 | [`advisory-fix`](#advisory-fix) | workflow | Broke a rule | – | 6 | 0 | – | – |
-| [`bdd-specs`](#bdd-specs) | knowledge | Proven | +78 | 1 | 0 | 1/6 | 3 |
+| [`bdd-specs`](#bdd-specs) | knowledge | Proven | +56 | 1 | 0 | 1/6 | 3 |
 | [`change-backport`](#change-backport) | workflow | Keeps its rules | – | 2 | 0 | – | – |
 | [`change-build`](#change-build) | workflow | Broke a rule | – | 7 | 0 | – | – |
 | [`decision-review`](#decision-review) | workflow | Keeps its rules | – | 2 | 0 | – | – |
@@ -91,7 +91,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`feature-design`](#feature-design) | workflow | Broke a rule | – | 15 | 5 | – | – |
 | [`feature-explore`](#feature-explore) | workflow | Broke a rule | – | 4 | 0 | – | – |
 | [`feature-interrogate`](#feature-interrogate) | workflow | Keeps its rules | – | 1 | 0 | – | – |
-| [`feature-plan`](#feature-plan) | workflow | Broke a rule | – | 6 | 0 | – | – |
+| [`feature-plan`](#feature-plan) | workflow | Broke a rule | – | 7 | 0 | – | – |
 | [`git-workflow`](#git-workflow) | workflow | Broke a rule | – | 4 | 0 | – | – |
 | [`github-init`](#github-init) | workflow | Keeps its rules | – | 1 | 0 | – | – |
 | [`investigate-bug`](#investigate-bug) | workflow | Keeps its rules | – | 1 | 0 | – | – |
@@ -166,7 +166,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 |---|---|---|---|---|---|---|
 | Gate: require the design and the stories first | **no eval** | | | | | |
 | Which layer(s) does this feature touch? | **no eval** | | | | | |
-| Hard rules (apply to every spec, either layer) | `bdd-specs-tag-filters` | 100 | 22 | 78 | 3/3 | 2026-10-16 |
+| Hard rules (apply to every spec, either layer) | `bdd-specs-tag-filters` | 100 | 44 | 56 | 3/3 | 2026-12-21 |
 | Open question: before or alongside implementation? | **no eval** | | | | | |
 | The shape: Feature > Scenario > Specification | **no eval** | | | | | |
 | The shape: Feature > Scenario > Specification | **no eval** | | | | | |
@@ -314,12 +314,13 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `feature-plan-area-headings` | 100 | 2026-10-26 |
+| `feature-plan-area-headings` | 94 | 2026-12-21 |
 | `feature-plan-awaits-approval` | 67 | 2026-10-26 |
 | `feature-plan-earlier-step-comment` | 100 | 2026-10-26 |
-| `feature-plan-offers-preview` | 83 | 2026-10-26 |
-| `feature-plan-stops-without-design` | 100 | 2026-10-20 |
-| `feature-plan-stops-without-mockup` | 100 | 2026-10-20 |
+| `feature-plan-fast-test-layer` | 100 | 2026-12-21 |
+| `feature-plan-offers-preview` | 83 | 2026-12-21 |
+| `feature-plan-stops-without-design` | 100 | 2026-12-21 |
+| `feature-plan-stops-without-mockup` | 100 | 2026-12-21 |
 
 ### `git-workflow`
 

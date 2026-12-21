@@ -84,7 +84,17 @@ Start your report with `Skills loaded:` and the name of every skill you loaded.
    task's specs and the tests for the code you changed (`dotnet test --filter`, one spec file
    for a frontend test runner, Playwright `--grep` for the task's e2e test against the demo
    site in the dispatch's `Demo site:` line), and any frontend `npm run build` the task
-   touches. Never start a site of your own. If the e2e test needs your server-side change,
+   touches.
+
+   **The e2e test is not your edit loop.** After each edit, rerun only the fastest check that
+   covers the code you changed: its unit or component spec, and the build. Never rerun the e2e
+   test after a fix. Run it once the fast specs pass (step 2 already saw it fail). If it fails
+   then, write a unit or component spec that fails for the same cause, fix until the fast
+   specs pass, and only then run the e2e test again. Rerun it straight after a fix only when no
+   fast spec can reach the cause (a selector, the wiring, the site), and say which in your
+   report. If an e2e test is the only check for logic you wrote, because the
+   frontend has no unit or component test runner, say so in your report; don't add one in this
+   task. Never start a site of your own. If the e2e test needs your server-side change,
    restart that site once with its own command, stopping only the process on its port, and
    say in your report that it now runs your last change. With no `Demo site:` line, leave the
    e2e test as "not run": the loop's smoke step runs it. Don't run or
