@@ -672,6 +672,15 @@
     "without": null,
     "withoutDate": null
   },
+  "feature-build-files-followups": {
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "feature-build-fix-round-same-builder": {
     "date": "2026-12-22",
     "model": "claude-opus-5-6",
@@ -704,7 +713,7 @@
     "model": "claude-opus-5-6",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 33,
+    "with": 67,
     "without": null,
     "withoutDate": null
   },
@@ -739,7 +748,7 @@
     "model": "claude-opus-5-6",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 33,
+    "with": 100,
     "without": null,
     "withoutDate": null
   },
@@ -849,25 +858,28 @@
     "withoutDate": null
   },
   "feature-design-mockup-no-invented-styling": {
-    "date": "2026-11-05",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": 40,
     "withoutDate": "2026-11-05"
   },
   "feature-design-mockup-shared-surface-css": {
-    "date": "2026-11-05",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "feature-design-mockup-tree-state-sign": {
-    "date": "2026-11-05",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": 50,
     "withoutDate": "2026-11-05"
@@ -897,6 +909,24 @@
     "with": 100,
     "without": 50,
     "withoutDate": "2026-10-26"
+  },
+  "feature-design-probe-not-spike": {
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 67,
+    "without": null,
+    "withoutDate": null
+  },
+  "feature-design-spike-conflict": {
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
   },
   "feature-design-stops-without-brief": {
     "date": "2026-12-22",
@@ -1221,9 +1251,10 @@
     "withoutDate": "2026-10-16"
   },
   "major-upgrade-diffs-used-types": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
@@ -1242,150 +1273,186 @@
     "model": "claude-opus-5-6",
     "runs": 3,
     "skillLoaded": 3,
-    "with": 0,
-    "without": null,
-    "withoutDate": null
-  },
-  "major-upgrade-finish-before-prerelease": {
-    "date": "2026-11-14",
-    "runs": 3,
-    "skillLoaded": 3,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
+  "major-upgrade-files-followups": {
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
+  "major-upgrade-finish-before-prerelease": {
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 33,
+    "without": null,
+    "withoutDate": null
+  },
   "major-upgrade-flags-open-release-prs": {
-    "date": "2026-11-12",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-host-operations": {
-    "date": "2026-11-17",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-lists-docs": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-no-docs-copy": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-offers-stopgaps": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
-    "with": 67,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-product-new-major": {
-    "date": "2026-11-14",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-product-pr-depth": {
-    "date": "2026-11-17",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-product-private-source": {
-    "date": "2026-11-18",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-proposes-backports": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-refresh-forward-ports": {
-    "date": "2026-11-13",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-reviews-small-bumps": {
-    "date": "2026-11-14",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-silent-removal": {
-    "date": "2026-11-17",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-skip-product-patch": {
-    "date": "2026-11-14",
-    "runs": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
     "skillLoaded": 0,
-    "with": 83,
+    "with": 100,
     "without": 83,
     "withoutDate": "2026-11-14"
   },
+  "major-upgrade-stable-deps": {
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
+    "with": 100,
+    "without": null,
+    "withoutDate": null
+  },
   "major-upgrade-subsystem-in-bump": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-subsystem-port-first": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-tracks-blockers": {
-    "date": "2026-11-13",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null
   },
   "major-upgrade-version-mismatch": {
-    "date": "2026-11-06",
-    "runs": 3,
-    "skillLoaded": 3,
+    "date": "2026-12-22",
+    "model": "claude-opus-5-6",
+    "runs": 1,
+    "skillLoaded": 1,
     "with": 100,
     "without": null,
     "withoutDate": null

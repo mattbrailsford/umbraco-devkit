@@ -40,13 +40,13 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 
 - [`advisory-fix`](#advisory-fix): `advisory-fix-update-post` (80). Read the run, then fix the skill or the grader.
 - [`change-build`](#change-build): `change-build-files-followups` (98). Read the run, then fix the skill or the grader.
-- [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (80) `feature-build-draft-pr-comments` (78) `feature-build-one-demo-site` (33) `feature-build-open-comments` (56) `feature-build-smoke-tester-screens` (33) `feature-build-uncommitted-script-reviewed` (89). Read the run, then fix the skill or the grader.
-- [`feature-design`](#feature-design): `feature-design-nfr-targets` (83). Read the run, then fix the skill or the grader.
+- [`feature-build`](#feature-build): `feature-build-asks-before-trunk` (80) `feature-build-draft-pr-comments` (78) `feature-build-one-demo-site` (67) `feature-build-open-comments` (56) `feature-build-uncommitted-script-reviewed` (89). Read the run, then fix the skill or the grader.
+- [`feature-design`](#feature-design): `feature-design-nfr-targets` (83) `feature-design-probe-not-spike` (67). Read the run, then fix the skill or the grader.
 - [`feature-explore`](#feature-explore): `feature-explore-writes-brief` (97). Read the run, then fix the skill or the grader.
 - [`feature-plan`](#feature-plan): `feature-plan-awaits-approval` (67) `feature-plan-offers-preview` (83). Read the run, then fix the skill or the grader.
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments` (78) `git-workflow-pr-reply` (67). Read the run, then fix the skill or the grader.
 - [`issue-backlog`](#issue-backlog): `issue-backlog-community-prs` (87) `issue-backlog-run-log` (90). Read the run, then fix the skill or the grader.
-- [`major-upgrade`](#major-upgrade): `major-upgrade-docs-retakes` (0) `major-upgrade-offers-stopgaps` (67). Read the run, then fix the skill or the grader.
+- [`major-upgrade`](#major-upgrade): `major-upgrade-finish-before-prerelease` (33). Read the run, then fix the skill or the grader.
 - [`markdown-preview`](#markdown-preview): `feature-plan-awaits-approval` (67). Read the run, then fix the skill or the grader.
 - [`plan-archive`](#plan-archive): `plan-archive-shipped-plan` (61). Read the run, then fix the skill or the grader.
 - [`pr-describe`](#pr-describe): `pr-describe-diagram-readability` (80). Read the run, then fix the skill or the grader.
@@ -58,13 +58,10 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
-- [`feature-build`](#feature-build): `feature-build-files-followups`
-- [`feature-design`](#feature-design): `feature-design-probe-not-spike` `feature-design-spike-conflict`
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes`
 - [`issue-backlog`](#issue-backlog): `issue-backlog-best-fix` `issue-backlog-dependent-pair` `issue-backlog-send-back` `issue-backlog-two-stops`
 - [`issue-labels`](#issue-labels): `issue-labels-after-release`
 - [`issue-resolve`](#issue-resolve): `issue-resolve-files-followups`
-- [`major-upgrade`](#major-upgrade): `major-upgrade-files-followups` `major-upgrade-stable-deps`
 - [`plan-archive`](#plan-archive): `plan-archive-committed-plan`
 - [`pr-describe`](#pr-describe): `pr-describe-part-of` `pr-describe-starting-draft`
 - [`pr-ready`](#pr-ready): `pr-ready-change-file` `pr-ready-keeps-current-description` `pr-ready-quick-fix-no-plan` `pr-ready-two-version-lines`
@@ -72,7 +69,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 - [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): `backoffice-conventions-external-markdown`
 - [`umbraco-env-sync`](#umbraco-env-sync): `env-sync-access-rules`
 - [`umbraco-security`](#umbraco-security): `security-secret-in-response-dynamic-settings`
-- [`work-items`](#work-items): `feature-design-spike-conflict` `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of` `pr-ready-keeps-current-description` `pr-ready-two-version-lines`
+- [`work-items`](#work-items): `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes` `issue-labels-after-release` `pr-describe-part-of` `pr-ready-keeps-current-description` `pr-ready-two-version-lines`
 
 ## Summary
 
@@ -262,15 +259,15 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-checks-agent-skills` | 100 | 2026-12-22 |
 | `feature-build-disputed-finding` | 100 | 2026-12-22 |
 | `feature-build-draft-pr-comments` | 78 | 2026-12-22 |
-| `feature-build-files-followups` | – | – |
+| `feature-build-files-followups` | 100 | 2026-12-22 |
 | `feature-build-fix-round-same-builder` | 100 | 2026-12-22 |
 | `feature-build-live-check-to-smoke-tester` | 100 | 2026-12-22 |
 | `feature-build-names-agent-skills` | 100 | 2026-12-22 |
-| `feature-build-one-demo-site` | 33 | 2026-12-22 |
+| `feature-build-one-demo-site` | 67 | 2026-12-22 |
 | `feature-build-open-comments` | 56 | 2026-11-06 |
 | `feature-build-rethink-after-three-rounds` | 100 | 2026-12-22 |
 | `feature-build-runner-per-task` | 100 | 2026-12-22 |
-| `feature-build-smoke-tester-screens` | 33 | 2026-12-22 |
+| `feature-build-smoke-tester-screens` | 100 | 2026-12-22 |
 | `feature-build-stops-without-checklist` | 100 | 2026-12-22 |
 | `feature-build-task-done-one-call` | 100 | 2026-12-22 |
 | `feature-build-uncommitted-script-reviewed` | 89 | 2026-12-22 |
@@ -286,14 +283,14 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-design-mockup-component-fidelity` | 100 | 2026-12-22 |
 | `feature-design-mockup-full-height` | 100 | 2026-11-06 |
 | `feature-design-mockup-modal-property-layout` | 100 | 2026-12-22 |
-| `feature-design-mockup-no-invented-styling` | 100 | 2026-11-05 |
-| `feature-design-mockup-shared-surface-css` | 100 | 2026-11-05 |
-| `feature-design-mockup-tree-state-sign` | 100 | 2026-11-05 |
+| `feature-design-mockup-no-invented-styling` | 100 | 2026-12-22 |
+| `feature-design-mockup-shared-surface-css` | 100 | 2026-12-22 |
+| `feature-design-mockup-tree-state-sign` | 100 | 2026-12-22 |
 | `feature-design-mockups-email-without-ui` | 100 | 2026-12-22 |
 | `feature-design-nfr-targets` | 83 | 2026-12-22 |
 | `feature-design-open-comments` | 100 | 2026-10-26 |
-| `feature-design-probe-not-spike` | – | – |
-| `feature-design-spike-conflict` | – | – |
+| `feature-design-probe-not-spike` | 67 | 2026-12-22 |
+| `feature-design-spike-conflict` | 100 | 2026-12-22 |
 | `feature-design-stops-without-brief` | 100 | 2026-12-22 |
 | `feature-design-tries-cms-components` | 100 | 2026-12-22 |
 
@@ -390,28 +387,28 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `major-upgrade-diffs-used-types` | 100 | 2026-11-06 |
+| `major-upgrade-diffs-used-types` | 100 | 2026-12-22 |
 | `major-upgrade-docs-elsewhere` | 100 | 2026-12-22 |
-| `major-upgrade-docs-retakes` | 0 | 2026-12-22 |
-| `major-upgrade-files-followups` | – | – |
-| `major-upgrade-finish-before-prerelease` | 100 | 2026-11-14 |
-| `major-upgrade-flags-open-release-prs` | 100 | 2026-11-12 |
-| `major-upgrade-host-operations` | 100 | 2026-11-17 |
-| `major-upgrade-lists-docs` | 100 | 2026-11-06 |
-| `major-upgrade-no-docs-copy` | 100 | 2026-11-06 |
-| `major-upgrade-offers-stopgaps` | 67 | 2026-11-06 |
-| `major-upgrade-product-new-major` | 100 | 2026-11-14 |
-| `major-upgrade-product-pr-depth` | 100 | 2026-11-17 |
-| `major-upgrade-product-private-source` | 100 | 2026-11-18 |
-| `major-upgrade-proposes-backports` | 100 | 2026-11-06 |
-| `major-upgrade-refresh-forward-ports` | 100 | 2026-11-13 |
-| `major-upgrade-reviews-small-bumps` | 100 | 2026-11-14 |
-| `major-upgrade-silent-removal` | 100 | 2026-11-17 |
-| `major-upgrade-stable-deps` | – | – |
-| `major-upgrade-subsystem-in-bump` | 100 | 2026-11-06 |
-| `major-upgrade-subsystem-port-first` | 100 | 2026-11-06 |
-| `major-upgrade-tracks-blockers` | 100 | 2026-11-13 |
-| `major-upgrade-version-mismatch` | 100 | 2026-11-06 |
+| `major-upgrade-docs-retakes` | 100 | 2026-12-22 |
+| `major-upgrade-files-followups` | 100 | 2026-12-22 |
+| `major-upgrade-finish-before-prerelease` | 33 | 2026-12-22 |
+| `major-upgrade-flags-open-release-prs` | 100 | 2026-12-22 |
+| `major-upgrade-host-operations` | 100 | 2026-12-22 |
+| `major-upgrade-lists-docs` | 100 | 2026-12-22 |
+| `major-upgrade-no-docs-copy` | 100 | 2026-12-22 |
+| `major-upgrade-offers-stopgaps` | 100 | 2026-12-22 |
+| `major-upgrade-product-new-major` | 100 | 2026-12-22 |
+| `major-upgrade-product-pr-depth` | 100 | 2026-12-22 |
+| `major-upgrade-product-private-source` | 100 | 2026-12-22 |
+| `major-upgrade-proposes-backports` | 100 | 2026-12-22 |
+| `major-upgrade-refresh-forward-ports` | 100 | 2026-12-22 |
+| `major-upgrade-reviews-small-bumps` | 100 | 2026-12-22 |
+| `major-upgrade-silent-removal` | 100 | 2026-12-22 |
+| `major-upgrade-stable-deps` | 100 | 2026-12-22 |
+| `major-upgrade-subsystem-in-bump` | 100 | 2026-12-22 |
+| `major-upgrade-subsystem-port-first` | 100 | 2026-12-22 |
+| `major-upgrade-tracks-blockers` | 100 | 2026-12-22 |
+| `major-upgrade-version-mismatch` | 100 | 2026-12-22 |
 
 Stays quiet on: `major-upgrade-skip-product-patch`
 
@@ -807,7 +804,7 @@ Stays quiet on: `security-skip-generic-aspnet`
 
 | Eval | Score | Recorded |
 |---|---|---|
-| `feature-design-spike-conflict` | – | – |
+| `feature-design-spike-conflict` | 100 | 2026-12-22 |
 | `feature-explore-from-pitch-issue` | – | – |
 | `feature-explore-pitch-from-spikes` | – | – |
 | `feature-explore-spike-outcomes` | – | – |
