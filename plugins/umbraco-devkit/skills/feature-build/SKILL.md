@@ -179,6 +179,8 @@ apply to the runner as they would to this session.
    opus, must be ≥ builder). It invokes `umbraco-security` (when the diff
    touches security) and the relevant stack skills, reads the builder's diff, and returns `PASS` or
    `FAIL` with specific findings. Ask it, too, to start its report with the skills it loaded.
+   It records its verdict with the code it read. Step 6 commits only code a recorded `PASS`
+   covers, so never record one for it, and send any later change back for a re-review.
 
 4. **Recurse.** If `FAIL`: send the findings to the task's `builder`, then run the
    pre-review checks (step 2) and review again. Nothing reaches git history before
@@ -190,6 +192,11 @@ apply to the runner as they would to this session.
      again. The message gives the round's findings and asks for the same report as before.
      Dispatch a new `builder` only when that one can't be reached (the session restarted, or
      the agent is gone), with the task text, the plan sections and the findings.
+   - **A finding can be wrong.** The builder may dispute one instead of fixing it, with
+     evidence: a `file:line`, a docs page, or a test result. Pass the dispute to the
+     `reviewer` in its re-review, with the round's other findings. The reviewer decides, not
+     you: a finding it withdraws is closed, and one it upholds goes back to the builder to
+     fix, with no second dispute. A round that only disputes still counts as a round.
    - **Re-review the round, not the task.** Before each fix round, snapshot the tree
      (`git add -A && git write-tree`, which stages but doesn't commit). After it, give the
      `reviewer` the previous round's findings and the round's diff
@@ -242,14 +249,17 @@ apply to the runner as they would to this session.
    ```bash
    node "${CLAUDE_PLUGIN_ROOT}/skills/feature-build/scripts/task-done.mjs" \
      --plan <plan folder> --task T<n> --verified "<what was verified>" \
-     [--decision "<one line>"]... [--push] <<'EOF'
+     [--decision "<one line>"]... [--kept "<check> in <path>: <reason>"]... [--push] <<'EOF'
    <commit message>
    EOF
    ```
 
    `change-build` and `major-upgrade` run it with `--file <their file> --task <n>` instead.
 
-   It commits every change outside the plan folder as the task's one commit, ticks
+   First it checks the gate itself: a recorded `PASS` from the `reviewer` for this exact code,
+   and no open pre-review finding. If either is missing it commits nothing and says which.
+   Send the task back to the step that fixes it. Then it commits every change outside the plan
+   folder as the task's one commit, ticks
    `- [ ] **T<n>**` in `PLAN.md`, adds a `- **T<n>**` line with the commit SHA and the
    `--verified` text to `BUILD-LOG.md`, adds
    each `--decision` to `DECISION-LOG.md` with today's date, then commits the plan folder
@@ -270,6 +280,9 @@ apply to the runner as they would to this session.
      agent)` for a call the builder made, `(…, user)` for one the user made, such as an
      answer to a question the task raised. The whole-feature review and `decision-review`
      treat the two differently.
+   - **`--kept`:** one per pre-review finding the builder kept and the reviewer accepted.
+   - **`--unreviewed "<reason>"`** commits code no `PASS` covers, and logs the reason. Only
+     when the user said to skip the review, in those words. Never to get past a stop.
    - **`--push`** only with a draft PR open.
 
 7. **Report** to the loop, as "One runner per task" says.
@@ -326,6 +339,11 @@ as a fix round.
 
 ## Rules
 
+- **An uncommitted task gets the same gate.** A spike or a script a person will run by hand
+  still goes to a `builder`, then the pre-review checks, then a `reviewer`, before you hand it
+  to anyone. Nothing is committed, so step 6 can't catch a skipped review here. For a script
+  that changes a real environment, ask the reviewer to check that it touches only the
+  environment it's meant for, and that its cleanup removes only what it created.
 - Sequential, dependency-ordered. This is a pipeline, not a parallel team.
 - Builder owns code; reviewer owns the gate; this loop owns sequencing, `PLAN.md` checkbox
   state, `BUILD-LOG.md`, and `screenshots/`. Never collapse these roles. It never edits

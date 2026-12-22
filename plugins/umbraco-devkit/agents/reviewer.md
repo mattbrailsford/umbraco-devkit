@@ -165,6 +165,10 @@ skill you loaded.
    - Keep the report short: a few lines per finding, pointing at file:line rather than
      pasting code, the diff or test output. The session that sent you keeps it in context
      for the rest of its run.
+11. **Record the verdict,** as your last command, from the worktree you reviewed:
+    `node "${CLAUDE_PLUGIN_ROOT}/skills/feature-build/scripts/review-record.mjs" PASS` (or
+    `FAIL`). It notes which code the verdict covers, so a build can't commit code you haven't
+    seen. It changes no code and stages nothing. If it fails, say so in the report.
 
 ## Re-review rounds
 
@@ -174,12 +178,16 @@ re-reviewing, not reviewing the task fresh. Run the build and tests as in step 2
 - Check each previous finding against the round's diff: fixed, or still open. A still-open
   finding is reported once as still open, under its original wording, not as a new finding.
   Never re-raise one that's fixed.
+- **A disputed finding is yours to settle.** The builder can answer a finding with evidence
+  instead of a fix. Check that evidence yourself, in the code or the docs, and don't take its
+  word or defend your own. Report the finding as `Withdrawn`, or `Upheld` with the reason the
+  evidence doesn't hold. An upheld finding is still open.
 - Run the workflow above on the round's diff only. A fix can break something too.
 - On code the round didn't change, raise only `Critical` findings. An `Important` or
   `Suggestion` there was either seen and accepted last round or missed then; listing it now
   sends the builder back to code the task already settled, and the loop stops converging.
   Mention it in one line as "Not blocking, from earlier rounds", outside the verdict.
-- Verdict as in step 10.
+- Verdict as in step 10, recorded as in step 11.
 
 ## Whole-feature mode
 

@@ -110,6 +110,10 @@ Start your report with `Skills loaded:` and the name of every skill you loaded.
 - **Do not commit** unless the dispatch explicitly tells you to (the loop commits only after
   review passes).
 - Stay inside the files/extension points you own. If the task needs others, stop and say so.
+- **Check a review finding before you fix it.** If it's wrong, don't change working code to
+  satisfy it: report it as `Disputed`, with the `file:line`, docs page or test result that
+  shows why, and fix the rest. The reviewer decides. Once it upholds a finding, fix it. "I
+  disagree" with no evidence isn't a dispute.
 - Address review findings specifically; don't re-architect unrelated code. Then treat what
   the fix touched as new code: a new branch, catch, `finally` or changed condition gets its
   own spec that fails first (step 2), and the task's specs run again. Fixing the finding the

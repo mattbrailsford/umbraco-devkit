@@ -20,9 +20,18 @@
 //
 // Both commit step 5 with the trailers of the code commit's message, then push with --push.
 //
+// Before step 1 it checks the gate, and commits nothing when either part fails:
+//   - The reviewer passed this exact code: review-record.mjs holds a PASS, and nothing outside
+//     the plan changed since. --unreviewed "<reason>" commits anyway and logs the reason.
+//   - The pre-review checks (checks/run.mjs) find nothing. --kept "<check> in <path>: <reason>"
+//     (or "<check>: <reason>" for a finding with no path) accepts one finding the reviewer
+//     agreed to, and logs it. Checks that can't run are logged, not a stop.
+// A task with nothing to commit outside the plan has no code to gate, so both are skipped.
+//
 // Usage (from the task's worktree):
 //   node task-done.mjs (--plan <folder> | --file <file.md>) --task <id> \
-//     --verified "<what was verified>" [--decision "<one line>"]... [--push] [--cwd <dir>] <<'EOF'
+//     --verified "<what was verified>" [--decision "<one line>"]... [--kept "<check> in <path>: <reason>"]... \
+//     [--unreviewed "<reason>"] [--push] [--cwd <dir>] <<'EOF'
 //   <commit message for the task's code>
 //   EOF
 //
@@ -33,14 +42,21 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, appendFileSync, realpathSync } from "node:fs";
 import path from "node:path";
+import { reviewProblem } from "./review-record.mjs";
 
 function usage(msg) {
   process.stderr.write(`task-done: ${msg}\n`);
   process.exit(2);
 }
 
+function parseKept(text) {
+  const m = /^([\w-]+)(?: in (.+?))?: (.*\S)\s*$/s.exec(text);
+  if (!m) usage('--kept is "<check> in <path>: <reason>"');
+  return { check: m[1], path: m[2], reason: m[3] };
+}
+
 function parseArgs(argv) {
-  const a = { decisions: [], push: false, cwd: process.cwd() };
+  const a = { decisions: [], kept: [], push: false, cwd: process.cwd() };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const next = () => {
@@ -52,6 +68,8 @@ function parseArgs(argv) {
     else if (k === "--task") a.task = next();
     else if (k === "--verified") a.verified = next();
     else if (k === "--decision") a.decisions.push(next());
+    else if (k === "--kept") a.kept.push(parseKept(next()));
+    else if (k === "--unreviewed") a.unreviewed = next().trim() || usage("--unreviewed needs a reason");
     else if (k === "--cwd") a.cwd = next();
     else if (k === "--push") a.push = true;
     else usage(`unknown argument ${k}`);
@@ -161,8 +179,45 @@ if (args.plan) {
 }
 if (lines[idx].match(box)[2] !== " ") stop(`already ticked in ${where}`);
 
+// The gate: this code passed review, and the pre-review checks are clean.
+const outsidePlan = [":/", ...owned.map((p) => `:(exclude,top)${p}`)];
+const notes = [];
+if (git("status", "--porcelain", "--", ...outsidePlan)) {
+  if (args.unreviewed) notes.push(`Committed without a review: ${args.unreviewed}`);
+  else {
+    const problem = reviewProblem(root, owned);
+    if (problem) stop(`${problem}. Send it to the reviewer, which records its verdict. Only if the user said to skip the review, pass --unreviewed "<reason>"`);
+  }
+  await gateChecks();
+}
+
+async function gateChecks() {
+  let checks, findings;
+  try {
+    checks = await import("../../../checks/run.mjs");
+    findings = await checks.runChecks({ cwd: root });
+  } catch (e) {
+    notes.push(`Pre-review checks couldn't run: ${String(e.message).split(/\r?\n/)[0]}`);
+    return;
+  }
+  const inPlan = (p) => p && owned.some((o) => p === o || p.startsWith(`${o}/`));
+  const open = [];
+  for (const f of findings) {
+    // Step 1 adds new files itself, so one git doesn't track yet is no problem here.
+    if (f.check === "untracked" || inPlan(f.path)) continue;
+    const kept = args.kept.find((k) => k.check === f.check && k.path === f.path);
+    if (!kept) open.push(checks.format(f));
+    else if (!kept.logged) {
+      kept.logged = true;
+      notes.push(`Kept ${kept.check}${kept.path ? ` in ${kept.path}` : ""}: ${kept.reason}`);
+    }
+  }
+  if (open.length) stop(`the pre-review checks found ${open.length}: ${open.join(" | ")}. Fix them, or pass --kept for one the reviewer accepted`);
+}
+const verified = [args.verified.trim(), ...notes].join(" · ");
+
 // 1. The task's code: everything outside the plan.
-git("add", "-A", "--", ":/", ...owned.map((p) => `:(exclude,top)${p}`));
+git("add", "-A", "--", ...outsidePlan);
 let sha = "";
 if (git("diff", "--cached", "--name-only")) {
   sha = commit(message);
@@ -202,11 +257,11 @@ function addToSection(name, newLines) {
 
 if (args.plan) {
   writeFileSync(checklist, lines.join(eol));
-  appendLine("BUILD-LOG.md", `- **${args.task}**${sha ? ` \`${sha}\`` : ""} ${args.verified.trim()}`);
+  appendLine("BUILD-LOG.md", `- **${args.task}**${sha ? ` \`${sha}\`` : ""} ${verified}`);
   for (const t of args.decisions) appendLine("DECISION-LOG.md", `- **${date}** ${t.trim()}`);
 } else {
   if (args.decisions.length) addToSection("Decisions", args.decisions.map((t) => `- ${date}: ${t.trim()}`));
-  addToSection("Log", [`- Task ${args.task}:${sha ? ` \`${sha}\`.` : ""} ${args.verified.trim()}`]);
+  addToSection("Log", [`- Task ${args.task}:${sha ? ` \`${sha}\`.` : ""} ${verified}`]);
   while (lines.length && lines[lines.length - 1] === "") lines.pop();
   writeFileSync(checklist, lines.join(eol) + eol);
 }
