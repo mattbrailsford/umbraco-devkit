@@ -409,6 +409,13 @@ Before adding a section to an existing skill:
    could fail, so the coverage report doesn't count it. Any section with a rule in it stays
    plain, and needs an eval.
 
+**Keep a workflow skill's `SKILL.md` short enough to survive a compaction.** After one, Claude
+Code keeps only about the first 5,000 tokens of each skill (roughly 17 KB of our Markdown), so
+the last steps of a longer one vanish mid-run. Move a late or optional phase to `references/`
+and leave a stub under its old heading: when to read the file, and the one rule that must hold
+even if nobody does. `${CLAUDE_PLUGIN_ROOT}` only resolves in `SKILL.md` and agent files, so the
+stub gives a moved command its path.
+
 Before renaming, splitting, or removing a skill, run `scripts/check-skill-refs.sh`. It only
 catches stale references, not wrong boundaries. A false positive goes in
 `scripts/skill-ref-allowlist.txt`; don't weaken the check.

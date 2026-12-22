@@ -15,6 +15,9 @@ argument-hint: <GHSA id or security ticket id, to start or resume>
 
 # advisory-fix
 
+> **After a compaction, run this skill again before going on.** Claude Code may keep only the
+> start of a long skill, so later steps can be missing without any sign.
+
 A security fix is a normal fix with three extra jobs: nothing about it may become public
 before the advisory, the security team needs to know exactly which versions are affected and
 which fix them, and the release has to land at an agreed time. This skill does all three, and

@@ -15,6 +15,9 @@ argument-hint: "[part to run: triage | decisions | investigate | prs | fix | rev
 
 # issue-backlog
 
+> **After a compaction, run this skill again before going on.** Claude Code may keep only the
+> start of a long skill, so later steps can be missing without any sign.
+
 The front door for getting a tracker from "a pile of issues and PRs" to "fixed and merged,"
 ideally within a day. It doesn't triage, decide, review, investigate, or fix anything
 itself. It runs the skills that do, side by side, and gathers everything that needs the user

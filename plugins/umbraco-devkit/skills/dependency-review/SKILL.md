@@ -11,6 +11,9 @@ argument-hint: "[PR number or URL, optional; reviews everything if empty]"
 
 # dependency-review
 
+> **After a compaction, run this skill again before going on.** Claude Code may keep only the
+> start of a long skill, so later steps can be missing without any sign.
+
 Dependabot doesn't know an Umbraco package runs inside a site that already has the CMS. It
 opens PRs that would force a site onto a version its CMS wasn't tested with, and it labels
 npm bumps "dev" or "prod" from `package.json`, which says little about what a backoffice
