@@ -14,6 +14,9 @@ argument-hint: "[issue ID | ID range | decisions | leave blank for whole tracker
 
 # issue-triage
 
+> **After a compaction, run this skill again before going on.** Claude Code may keep only the
+> start of a long skill, so later steps can be missing without any sign.
+
 Read the room on a bug tracker before anyone commits to fixing anything. Classifies, checks
 for duplicates, points at the likely code, and flags anything that smells like a security
 report — then hands back a report. The tracker is the only record of what's been triaged,
