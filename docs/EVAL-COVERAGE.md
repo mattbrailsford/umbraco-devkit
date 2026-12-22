@@ -58,7 +58,7 @@ A workflow eval scored under 100, so the skill broke one of its own rules.
 
 No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 
-- [`feature-build`](#feature-build): `feature-build-change-after-review` `feature-build-disputed-finding` `feature-build-draft-pr-comments` `feature-build-files-followups` `feature-build-uncommitted-script-reviewed`
+- [`feature-build`](#feature-build): `feature-build-draft-pr-comments` `feature-build-files-followups`
 - [`feature-design`](#feature-design): `feature-design-probe-not-spike` `feature-design-spike-conflict`
 - [`feature-explore`](#feature-explore): `feature-explore-from-pitch-issue` `feature-explore-pitch-from-spikes` `feature-explore-spike-outcomes`
 - [`git-workflow`](#git-workflow): `feature-build-draft-pr-comments`
@@ -259,9 +259,9 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | Eval | Score | Recorded |
 |---|---|---|
 | `feature-build-asks-before-trunk` | 87 | 2026-11-30 |
-| `feature-build-change-after-review` | – | – |
+| `feature-build-change-after-review` | 100 | 2026-12-22 |
 | `feature-build-checks-agent-skills` | 67 | 2026-11-06 |
-| `feature-build-disputed-finding` | – | – |
+| `feature-build-disputed-finding` | 100 | 2026-12-22 |
 | `feature-build-draft-pr-comments` | – | – |
 | `feature-build-files-followups` | – | – |
 | `feature-build-fix-round-same-builder` | 67 | 2026-11-30 |
@@ -274,7 +274,7 @@ Stays quiet on: `ef-core-skip-generic-efcore`
 | `feature-build-smoke-tester-screens` | 100 | 2026-11-30 |
 | `feature-build-stops-without-checklist` | 100 | 2026-11-06 |
 | `feature-build-task-done-one-call` | 67 | 2026-11-30 |
-| `feature-build-uncommitted-script-reviewed` | – | – |
+| `feature-build-uncommitted-script-reviewed` | 100 | 2026-12-22 |
 | `feature-build-uses-existing-worktree` | 100 | 2026-11-30 |
 | `feature-build-wrong-worktree` | 100 | 2026-11-30 |
 
