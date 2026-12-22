@@ -50,8 +50,8 @@ Pipeline: `/feature-explore` → `/feature-design` → `/feature-plan` → `/fea
 `/pr-ready` once the feature is tested, while its PR is still open (it archives the plan in
 that PR and marks it ready), or `/plan-archive` when the plan is dropped, replaced, or shipped without `/pr-ready`. Each phase owns its
 own file in the feature's plan folder (`BRIEF.md`, `ARCHITECTURE.md` + `SPEC.md`,
-`STORIES.md` + `PLAN.md`, `BUILD-LOG.md`) — see the devkit's README for the file-ownership
-table.
+`STORIES.md` + `PLAN.md`, `BUILD-LOG.md`) — see "One plan folder per feature" in the devkit's
+`docs/HOW-IT-WORKS.md` for the file-ownership table.
 
 **Ideas:** a note about something worth doing later, not yet being planned. Any shape, any
 length, no template or status: an idea only turns formal when `/feature-explore` starts from

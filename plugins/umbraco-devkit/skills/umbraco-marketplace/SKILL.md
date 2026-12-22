@@ -91,7 +91,7 @@ the docs (`umbraco-docs`) before hand-writing this file rather than copying an e
   listing time, so this skill doesn't invent one — that's `umbraco-security` and
   the `reviewer` agent's job, already covered elsewhere in this plugin.
 - **No release pipeline.** Tagging a version and running `dotnet pack`/`dotnet nuget push` is a
-  "build on top" concern, same as the README's own stated scope for `git-workflow` — this
+  "build on top" concern, the same line `git-workflow` draws for its own scope — this
   skill covers what makes a *published* package listable, not how you automate the publish
   step itself.
 - **License type is a label, not a payment system.** Setting `Purchase`/`Subscription` in

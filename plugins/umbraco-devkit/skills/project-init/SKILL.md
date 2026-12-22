@@ -186,9 +186,8 @@ through unfilled:
   meta/aggregator repo** (a monorepo of pointers to separately-versioned sub-projects), use an
   allowlist-style `.gitignore` (`*` at the top, then `!path/to/each/real/thing`) instead of
   this denylist template.
-- **`templates/README.md`** → repo root `README.md` — one-line stub only, owned by a future
-  `umbraco-document`-equivalent once one exists; don't write a full README here, that's not
-  this skill's job.
+- **`templates/README.md`** → repo root `README.md` — one-line stub only. `github-init` writes
+  the full README before the repo goes public; don't write one here.
 
 **`docs/plans/`** (or the agreed path) — create the empty folder with a `.gitkeep` if the
 convention is a fresh folder, so the path exists before the first feature needs it. Don't

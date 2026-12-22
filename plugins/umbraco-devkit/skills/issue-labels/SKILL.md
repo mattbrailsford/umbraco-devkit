@@ -19,7 +19,7 @@ investigation, fixing, PR review, the backlog) all follow the same table, and th
 needs no judgment runs as code.
 
 The rules follow the [Work state on GitHub](https://gist.github.com/mattbrailsford/5e5265d25f324542cce52110d2023427/af0c80a0cf017b83f3ec95e61d33c68239d26f0e)
-contract, version 1.6, which other tools that write to the same issues follow too. If this
+contract, version 1.7, which other tools that write to the same issues follow too. If this
 skill and the contract ever differ, the contract wins and this skill needs updating.
 
 ## Scope
