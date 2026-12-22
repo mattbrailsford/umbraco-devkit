@@ -77,7 +77,8 @@
     "skillLoaded": 6,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-17"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "backoffice-conventions-external-luxon": {
     "date": "2026-10-17",
@@ -197,7 +198,8 @@
     "skillLoaded": 6,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "backoffice-ux-write-sync-button": {
     "date": "2026-10-16",
@@ -205,7 +207,8 @@
     "skillLoaded": 6,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "bdd-specs-tag-filters": {
     "date": "2026-10-16",
@@ -301,7 +304,8 @@
     "skillLoaded": 1,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-17"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "decision-review-beyond-spec": {
     "date": "2026-10-23",
@@ -324,8 +328,9 @@
     "runs": 3,
     "skillLoaded": 3,
     "with": 100,
-    "without": 100,
-    "withoutDate": "2026-10-16"
+    "without": 83,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "dependencies-bare-lit-import": {
     "date": "2026-10-17",
@@ -413,7 +418,8 @@
     "skillLoaded": 1,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "dependency-review-locked-bump": {
     "date": "2026-10-16",
@@ -476,8 +482,9 @@
     "runs": 6,
     "skillLoaded": 5,
     "with": 61,
-    "without": 61,
-    "withoutDate": "2026-10-17"
+    "without": 100,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "dotnet-write-outcome-type": {
     "date": "2026-10-16",
@@ -501,7 +508,8 @@
     "skillLoaded": 0,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "ef-core-port-migration-newer-line": {
     "without": 100,
@@ -553,7 +561,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "env-sync-write-restore-order-category-tree": {
     "without": 100,
@@ -568,8 +577,9 @@
     "runs": 3,
     "skillLoaded": 3,
     "with": 67,
-    "without": 67,
-    "withoutDate": "2026-10-16"
+    "without": 100,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "extensibility-distributed-job": {
     "date": "2026-10-16",
@@ -584,8 +594,9 @@
     "runs": 3,
     "skillLoaded": 1,
     "with": 89,
-    "without": 89,
-    "withoutDate": "2026-10-16"
+    "without": 67,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "extensibility-migration-admin-group": {
     "date": "2026-10-17",
@@ -601,7 +612,8 @@
     "skillLoaded": 3,
     "with": 67,
     "without": 67,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "extensibility-package-migration": {
     "date": "2026-10-17",
@@ -1113,7 +1125,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "load-balancing-cache-clear-content-map": {
     "without": 100,
@@ -1145,7 +1158,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "load-balancing-webhook-handler-existing-refresher": {
     "without": 100,
@@ -1393,15 +1407,17 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-11-13"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "package-conventions-controller-constructor-audit": {
     "date": "2026-11-13",
     "runs": 3,
     "skillLoaded": 3,
     "with": 78,
-    "without": 78,
-    "withoutDate": "2026-11-13"
+    "without": 100,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "package-conventions-new-parameter": {
     "date": "2026-11-13",
@@ -1432,8 +1448,9 @@
     "runs": 3,
     "skillLoaded": 2,
     "with": 100,
-    "without": 100,
-    "withoutDate": "2026-11-13"
+    "without": 0,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "performance-converter-cache-level": {
     "date": "2026-10-17",
@@ -1456,8 +1473,9 @@
     "runs": 3,
     "skillLoaded": 0,
     "with": 67,
-    "without": 67,
-    "withoutDate": "2026-10-16"
+    "without": 100,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "performance-parallel-scopes": {
     "date": "2026-10-16",
@@ -1473,7 +1491,8 @@
     "skillLoaded": 2,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "performance-skip-template": {
     "date": "2026-10-16",
@@ -1513,7 +1532,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "plain-writing-narrow-tables": {
     "date": "2026-10-26",
@@ -1537,7 +1557,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "plain-writing-release-notes": {
     "date": "2026-10-16",
@@ -1545,7 +1566,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "plain-writing-skip-code-comment": {
     "date": "2026-10-26",
@@ -1824,8 +1846,9 @@
     "runs": 3,
     "skillLoaded": 0,
     "with": 67,
-    "without": 78,
-    "withoutDate": "2026-11-06"
+    "without": 89,
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "review-security-diff": {
     "date": "2026-11-06",
@@ -1833,7 +1856,8 @@
     "skillLoaded": 0,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-11-06"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "review-security-lit-diff": {
     "date": "2026-10-16",
@@ -1897,7 +1921,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "security-dompurify-attributes-generic-elements": {
     "without": 100,
@@ -2013,7 +2038,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "security-localize-unsafehtml-info-box": {
     "without": 100,
@@ -2029,7 +2055,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "security-secret-in-response-crud": {
     "date": "2026-10-17",
@@ -2061,7 +2088,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-16"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "security-unsafehtml-trusted-backend-email-preview": {
     "without": 100,
@@ -2221,7 +2249,8 @@
     "skillLoaded": 3,
     "with": 100,
     "without": 100,
-    "withoutDate": "2026-10-20"
+    "withoutDate": "2026-12-22",
+    "withoutModel": "claude-opus-5-6"
   },
   "typescript-write-data-source": {
     "date": "2026-10-16",

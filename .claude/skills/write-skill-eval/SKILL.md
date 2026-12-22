@@ -116,7 +116,7 @@ the one you had in mind.
 Run the case once with a single run per arm:
 
 ```bash
-claude plugin eval plugins/umbraco-devkit --case <case-name> --runs 1 \
+claude plugin eval plugins/umbraco-devkit --case <case-name> --runs 1 --model <full model ID> \
   --judge-model sonnet --no-publish --scaffold --allow-tools Write Edit WebFetch Bash SendMessage
 ```
 
@@ -180,7 +180,7 @@ a fail; don't count it.
 ## 8. Finish, and keep the case as a guard
 
 - Run `scripts/check-evals.sh`.
-- Record the run: `scripts/record-eval-scores.sh` (newest results by default), then
+- Record the run: `scripts/record-eval-scores.sh --model <full model ID>` (newest results by default), then
   `scripts/eval-coverage.sh`. Commit `docs/eval-scores.json` and `docs/EVAL-COVERAGE.md`;
   CI fails if the report is stale.
 - Put the with and without scores in the PR. A knowledge skill that shows no gain doesn't
@@ -207,6 +207,9 @@ scenarios where the rule applies, not just the existing case.
 Evals go stale as skills, Claude and Umbraco change. Rerun them when something happens, not
 on a timer you'll forget.
 
+- **A new model becomes the one people use.** Rerun the baselines on it, starting with the cases
+  that already show the least gain. "Compare on one model" in `docs/EVAL-COVERAGE.md` lists
+  scores whose two arms ran on different or unknown models.
 - **A skill changes (in its PR).** New rule: steps 1–8. Changed rule: rerun the cases that
   cover its section, with and without the plugin. Changed "Use when": rerun the skill's cases
   and its should-not-trigger cases and check it loads. New context section: italic heading,

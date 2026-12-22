@@ -10,13 +10,31 @@ scores in `docs/eval-scores.json`. Don't edit it by hand.
 These evals gain, but the skill mostly didn't load, so the gain may come from elsewhere.
 
 - [`umbraco-docs`](#umbraco-docs): `docs-custom-webhook-event` (+23, loaded 0/4). Fix its description's "Use when" for these requests, then rerun to see if the gain holds.
+- [`umbraco-extensibility`](#umbraco-extensibility): `extensibility-job-umbraco-context` (+22, loaded 1/3). Fix its description's "Use when" for these requests, then rerun to see if the gain holds.
 - [`umbraco-performance`](#umbraco-performance): `performance-converter-cache-level` (+100, loaded 0/4). Fix its description's "Use when" for these requests, then rerun to see if the gain holds.
 
-### Prove the gain
+### Compare on one model
 
-No baseline yet, or the gain is too small to trust.
+The gain compares two scores, so both must come from the same model. Rerun the baseline (`--baseline`), or both arms, and record it with `--model`.
 
-- [`umbraco-package-conventions`](#umbraco-package-conventions): best gain only 17 (`package-conventions-obsolete-prerelease-major`). Rerun with `--runs 6`, or add a harder scenario.
+- [`umbraco-dependencies`](#umbraco-dependencies): 11 of 11 scored evals don't say which model ran.
+- [`umbraco-security`](#umbraco-security): 10 of 10 scored evals don't say which model ran.
+- [`plain-writing`](#plain-writing): 9 of 9 scored evals don't say which model ran.
+- [`umbraco-extensibility`](#umbraco-extensibility): 8 of 8 scored evals don't say which model ran.
+- [`umbraco-backoffice-ux`](#umbraco-backoffice-ux): 7 of 7 scored evals don't say which model ran.
+- [`umbraco-performance`](#umbraco-performance): 5 of 5 scored evals don't say which model ran.
+- [`umbraco-package-conventions`](#umbraco-package-conventions): 5 of 5 scored evals don't say which model ran.
+- [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): 5 of 5 scored evals don't say which model ran.
+- [`umbraco-env-sync`](#umbraco-env-sync): 4 of 4 scored evals don't say which model ran.
+- [`umbraco-dotnet-testing`](#umbraco-dotnet-testing): 3 of 3 scored evals don't say which model ran.
+- [`umbraco-cms-source`](#umbraco-cms-source): 3 of 3 scored evals don't say which model ran.
+- [`ef-core-data`](#ef-core-data): 3 of 3 scored evals don't say which model ran.
+- [`umbraco-docs`](#umbraco-docs): 2 of 2 scored evals don't say which model ran.
+- [`umbraco-backoffice-testing`](#umbraco-backoffice-testing): 2 of 2 scored evals don't say which model ran.
+- [`diagrams`](#diagrams): 2 of 2 scored evals don't say which model ran.
+- [`user-stories`](#user-stories): 1 of 1 scored evals don't say which model ran.
+- [`umbraco-marketplace`](#umbraco-marketplace): 1 of 1 scored evals don't say which model ran.
+- [`bdd-specs`](#bdd-specs): 1 of 1 scored evals don't say which model ran.
 
 ### Under-covered
 
@@ -122,7 +140,7 @@ No recorded score. Run them, then `scripts/record-eval-scores.sh`.
 | [`umbraco-env-sync`](#umbraco-env-sync) | knowledge | Proven | +27 | 7 | 0 | 7/31 | 1 |
 | [`umbraco-extensibility`](#umbraco-extensibility) | knowledge | Proven | +89 | 24 | 4 | 6/23 | 6 |
 | [`umbraco-marketplace`](#umbraco-marketplace) | knowledge | Proven | +100 | 1 | 0 | 1/4 | 4 |
-| [`umbraco-package-conventions`](#umbraco-package-conventions) | knowledge | Small gain | +17 | 5 | 1 | 1/6 | 1 |
+| [`umbraco-package-conventions`](#umbraco-package-conventions) | knowledge | Proven | +100 | 5 | 1 | 1/6 | 1 |
 | [`umbraco-performance`](#umbraco-performance) | knowledge | Proven | +100 | 6 | 4 | 4/10 | 2 |
 | [`umbraco-security`](#umbraco-security) | knowledge | Proven | +44 | 18 | 6 | 6/6 | 1 |
 | [`user-stories`](#user-stories) | knowledge | Proven | +56 | 1 | 0 | 3/4 | 1 |
@@ -600,11 +618,11 @@ shown to follow (kept so a regression shows up), or a case not yet mapped.
 
 | Section | Eval | With | Without | Gain | Skill loaded | Recorded |
 |---|---|---|---|---|---|---|
-| Which CMS version: the floor | `dependencies-add-ef-core` | 100 | 100 | 0 | 3/3 | 2026-10-16 |
+| Which CMS version: the floor | `dependencies-add-ef-core` | 100 | 83 | 17 | 3/3 | 2026-10-16 |
 | Which CMS version: the floor | `dependencies-ef-core-floor` | 100 | 0 | 100 | 3/3 | 2026-10-16 |
 | Which CMS version: the floor | `dependencies-prerelease-every-config` | 100 | 0 | 100 | 3/3 | 2026-11-13 |
 | Which CMS version: the floor | `dependencies-prerelease-feed` | 100 | 60 | 40 | 3/3 | 2026-10-29 |
-| Locked to the CMS | `dependencies-add-ef-core` | 100 | 100 | 0 | 3/3 | 2026-10-16 |
+| Locked to the CMS | `dependencies-add-ef-core` | 100 | 83 | 17 | 3/3 | 2026-10-16 |
 | Locked to the CMS | `dependencies-bare-lit-import` | 100 | 22 | 78 | 3/4 | 2026-10-17 |
 | Locked to the CMS | `dependencies-locked-security-alert` | 100 | 0 | 100 | 3/3 | 2026-10-16 |
 | Locked to the CMS | `dependencies-sibling-exact-pin` | 100 | 0 | 100 | 3/3 | 2026-10-16 |
@@ -623,7 +641,7 @@ Stays quiet on: `dependencies-skip-generic-node`
 | Find the clone | **no eval** | | | | | |
 | Pick the folder | **no eval** | | | | | |
 | Read, search, list | `docs-custom-webhook-event` | 67 | 44 | 23 | 0/4 | 2026-10-17 |
-| Read, search, list | `docs-delivery-api-allow-list` | 61 | 61 | 0 | 5/6 | 2026-10-17 |
+| Read, search, list | `docs-delivery-api-allow-list` | 61 | 100 | -39 | 5/6 | 2026-10-17 |
 | No clone: live site fallback | **no eval** | | | | | |
 | Rules | **no eval** | | | | | |
 
@@ -644,9 +662,9 @@ Stays quiet on: `dependencies-skip-generic-node`
 | Choose how each entity moves | **no eval** | | | | | |
 | The export shape | `env-sync-write-restore-order` | 100 | 100 | 0 | 3/3 | 2026-10-16 |
 | Restoring | **no eval** | | | | | |
-| Keep secrets out | `env-sync-write-usync-settings` | 67 | 67 | 0 | 3/3 | 2026-10-16 |
+| Keep secrets out | `env-sync-write-usync-settings` | 67 | 100 | -33 | 3/3 | 2026-10-16 |
 | Users, groups, and members | `env-sync-access-rules` | – | – | – | – | – |
-| Users, groups, and members | `env-sync-write-usync-settings` | 67 | 67 | 0 | 3/3 | 2026-10-16 |
+| Users, groups, and members | `env-sync-write-usync-settings` | 67 | 100 | -33 | 3/3 | 2026-10-16 |
 | Property values that store ids | `env-sync-picker-values` | 100 | 75 | 25 | 3/3 | 2026-10-16 |
 | Keep sync in step | `env-sync-entity-gains-fields` | 100 | 73 | 27 | 3/3 | 2026-10-16 |
 | Test it | **no eval** | | | | | |
@@ -691,13 +709,13 @@ Stays quiet on: `dependencies-skip-generic-node`
 | 4. Cache refresher | `load-balancing-cache-clear` | 100 | 100 | 0 | 3/3 | 2026-10-16 |
 | 4. Cache refresher | `load-balancing-cache-clear-content-map` | – | 100 | – | – | – |
 | 4. Cache refresher | `load-balancing-cache-clear-sibling-local` | – | 100 | – | – | – |
-| 4. Cache refresher | `review-load-balancing-diff` | 67 | 78 | -11 | 0/3 | 2026-11-06 |
+| 4. Cache refresher | `review-load-balancing-diff` | 67 | 89 | -22 | 0/3 | 2026-11-06 |
 | 8. Custom file system | **no eval** | | | | | |
 | 9. Package migration plan | `extensibility-migration-admin-group` | 100 | 78 | 22 | 3/4 | 2026-10-17 |
 | 9. Package migration plan | `extensibility-package-migration` | 100 | 33 | 67 | 2/2 | 2026-10-17 |
 | 10. Recurring background job | `extensibility-distributed-job` | 100 | 11 | 89 | 3/3 | 2026-10-16 |
-| 10. Recurring background job | `extensibility-job-umbraco-context` | 89 | 89 | 0 | 1/3 | 2026-10-16 |
-| 10. Recurring background job | `review-load-balancing-diff` | 67 | 78 | -11 | 0/3 | 2026-11-06 |
+| 10. Recurring background job | `extensibility-job-umbraco-context` | 89 | 67 | 22 | 1/3 | 2026-10-16 |
+| 10. Recurring background job | `review-load-balancing-diff` | 67 | 89 | -22 | 0/3 | 2026-11-06 |
 | 11. Custom Management API authorization policy | **no eval** | | | | | |
 | 1. Property value converter | **no eval** | | | | | |
 | 5. Content finder | **no eval** | | | | | |
@@ -734,10 +752,10 @@ Stays quiet on: `extensibility-skip-dashboard` `extensibility-skip-generic-cshar
 | Visibility: `internal` by default | **no eval** | | | | | |
 | Routine failures: `Attempt<TResult, TStatus>`, like Umbraco's services | **no eval** | | | | | |
 | Public API backwards compatibility | `package-conventions-controller-constructor` | 100 | 100 | 0 | 3/3 | 2026-11-13 |
-| Public API backwards compatibility | `package-conventions-controller-constructor-audit` | 78 | 78 | 0 | 3/3 | 2026-11-13 |
+| Public API backwards compatibility | `package-conventions-controller-constructor-audit` | 78 | 100 | -22 | 3/3 | 2026-11-13 |
 | Public API backwards compatibility | `package-conventions-new-parameter` | 78 | 67 | 11 | 1/3 | 2026-11-13 |
 | Public API backwards compatibility | `package-conventions-obsolete-prerelease-major` | 67 | 50 | 17 | 1/3 | 2026-11-13 |
-| Public API backwards compatibility | `package-conventions-view-component-constructor` | 100 | 100 | 0 | 2/3 | 2026-11-13 |
+| Public API backwards compatibility | `package-conventions-view-component-constructor` | 100 | 0 | 100 | 2/3 | 2026-11-13 |
 | Extension methods | **no eval** | | | | | |
 | Multi-version support | **no eval** | | | | | |
 
@@ -747,7 +765,7 @@ Stays quiet on: `package-conventions-skip-notification-handler`
 
 | Section | Eval | With | Without | Gain | Skill loaded | Recorded |
 |---|---|---|---|---|---|---|
-| Read published content from the cache, not the services layer | `performance-indexer-services` | 67 | 67 | 0 | 0/3 | 2026-10-16 |
+| Read published content from the cache, not the services layer | `performance-indexer-services` | 67 | 100 | -33 | 0/3 | 2026-10-16 |
 | Don't walk the whole tree | **no eval** | | | | | |
 | Navigation extensions: pass the services in | **no eval** | | | | | |
 | Cache your own expensive lookups | `performance-render-lookup` | 100 | 100 | 0 | 2/3 | 2026-10-16 |
