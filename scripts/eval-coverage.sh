@@ -36,11 +36,13 @@ stale_days=90     # a recorded score older than this should be rerun
 # It doesn't count toward coverage.
 context_heading='^[*_].*[*_]$'
 
-# One line per recorded case: name, with, without, skill loaded, runs, date. Read once.
+# One line per recorded case: name, with, without, skill loaded, runs, date, model, baseline
+# model. Read once.
 scores_tsv=""
 if [[ -f "$scores" ]]; then
   scores_tsv="$(jq -r 'to_entries[] | [.key, (.value.with // "–"), (.value.without // "–"),
-    (.value.skillLoaded // "–"), (.value.runs // "–"), (.value.date // "–")] | @tsv' "$scores")"
+    (.value.skillLoaded // "–"), (.value.runs // "–"), (.value.date // "–"),
+    (.value.model // "–"), (.value.withoutModel // "–")] | @tsv' "$scores")"
 fi
 
 # One line per case and covered section: case name, section.
@@ -64,7 +66,8 @@ all_headings_of() {
 }
 headings_of() { all_headings_of "$1" | grep -Ev "$context_heading" || true; }
 context_count() { all_headings_of "$1" | grep -cE "$context_heading" || true; }
-# field <case> <column>: 2 with, 3 without, 4 skill loaded, 5 runs, 6 date; "–" if not recorded.
+# field <case> <column>: 2 with, 3 without, 4 skill loaded, 5 runs, 6 date, 7 model,
+# 8 baseline model; "–" if not recorded.
 field() {
   local v
   v="$(awk -F'\t' -v c="$1" -v n="$2" '$1 == c { print $n; exit }' <<<"$scores_tsv")"
@@ -84,7 +87,7 @@ tmp="$(mktemp)"
 trap 'rm -f "$summary" "$body" "$tmp"' EXIT
 
 # Actions, one bullet per line, filled in per skill below.
-act_remove=""; act_trigger=""; act_prove=""; act_cover=""; act_unrun=""; act_workflow=""; act_stale=""
+act_remove=""; act_trigger=""; act_prove=""; act_cover=""; act_unrun=""; act_workflow=""; act_stale=""; act_model=""
 # Stale = recorded more than $stale_days days before the newest recorded score. Measured from the
 # newest score, not today, so the report only changes when scores do and CI stays stable.
 newest="$(awk -F'\t' '$6 != "–" { print $6 }' <<<"$scores_tsv" | sort | tail -1)"
@@ -152,7 +155,7 @@ for skill_file in "$skills_dir"/*/SKILL.md; do
     # Gain across the cases that test a section (guards for removed rules don't count).
     # best: highest gain on any eval. proven: highest gain where the skill loaded in at least
     # half the runs, so the gain can be credited to the skill.
-    best=""; best_case=""; proven=""; scored=0; unrun=(); unmapped=(); rarely=()
+    best=""; best_case=""; proven=""; scored=0; unrun=(); unmapped=(); rarely=(); mixed=(); nomodel=0
     for c in ${cases[@]+"${cases[@]}"}; do
       cv="$(covers_of "$c")"
       if [[ -z "$cv" ]]; then unmapped+=("$c"); continue; fi
@@ -166,6 +169,9 @@ for skill_file in "$skills_dir"/*/SKILL.md; do
       if ! is_num "$w" && ! is_num "$wo"; then unrun+=("$c"); continue; fi
       is_num "$w" && is_num "$wo" || continue
       scored=$((scored + 1))
+      m="$(field "$c" 7)"; bm="$(field "$c" 8)"
+      if [[ "$m" == "–" || "$bm" == "–" ]]; then nomodel=$((nomodel + 1))
+      elif [[ "$m" != "$bm" ]]; then mixed+=("\`$c\` ($m, baseline $bm)"); fi
       g=$((w - wo))
       if [[ -z "$best" || "$g" -gt "$best" ]]; then best="$g"; best_case="$c"; fi
       l="$(field "$c" 4)"; r="$(field "$c" 5)"
@@ -180,6 +186,13 @@ for skill_file in "$skills_dir"/*/SKILL.md; do
     done
     if [[ ${#rarely[@]} -gt 0 ]]; then
       act_trigger+="- $(link "$skill"): ${rarely[*]}. Fix its description's \"Use when\" for these requests, then rerun to see if the gain holds.$nl"
+    fi
+
+    if [[ ${#mixed[@]} -gt 0 ]]; then
+      act_model+="$(printf '0\t')- $(link "$skill"): ${mixed[*]}$nl"
+    fi
+    if [[ "$nomodel" -gt 0 ]]; then
+      act_model+="$nomodel	- $(link "$skill"): $nomodel of $scored scored evals don't say which model ran.$nl"
     fi
 
     if [[ "$scored" -eq 0 ]]; then
@@ -235,6 +248,9 @@ done
 # Under-covered skills, most untested sections first.
 act_cover="$(sed '/^$/d' <<<"$act_cover" | sort -t$'\t' -k1,1rn | cut -f2-)"
 
+# Known mixed models first (0), then the skills with the most unknown ones.
+act_model="$(sed '/^$/d' <<<"$act_model" | sort -t$'\t' -k1,1n | awk -F'\t' '$1 == 0 { print $2; next } { rest[++n] = $2 } END { for (i = n; i > 0; i--) print rest[i] }')"
+
 section() {
   # section <title> <why> <bullets>
   local bullets; bullets="$(sed '/^$/d' <<<"$3")"
@@ -259,6 +275,9 @@ section() {
   section "Prove the gain" \
     "No baseline yet, or the gain is too small to trust." \
     "$act_prove"
+  section "Compare on one model" \
+    "The gain compares two scores, so both must come from the same model. Rerun the baseline (\`--baseline\`), or both arms, and record it with \`--model\`." \
+    "$act_model"
   section "Under-covered" \
     "Fewer than $under_covered% of the skill's sections have an eval, so most of its rules are unproven." \
     "$act_cover"

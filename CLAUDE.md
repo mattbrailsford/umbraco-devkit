@@ -128,10 +128,12 @@ money, so run them on purpose, not as a routine check. The default judge (Haiku)
 long answers such as full reviews, so judge with Sonnet:
 
 ```bash
-claude plugin eval plugins/umbraco-devkit --tag <skill-name> --judge-model sonnet --no-publish \
-  --scaffold --allow-tools Write Edit WebFetch Bash SendMessage
+claude plugin eval plugins/umbraco-devkit --tag <skill-name> --model <full model ID> \
+  --judge-model sonnet --no-publish --scaffold --allow-tools Write Edit WebFetch Bash SendMessage
 ```
 
+Pin `--model` to a full ID such as `claude-opus-5-6`, never an alias: `opus` and `sonnet` move to
+a new model, and a baseline from the old one no longer says anything about the new one.
 `--scaffold` runs each case's `fixture.sh`, and `--allow-tools` grants the write, web and shell
 tools a case lists in `allowed_tools`, plus `SendMessage`, which a run otherwise lacks. Without
 them, a case starts in an empty folder, can't write its answer, can't run a skill's script
@@ -174,7 +176,7 @@ Every eval follows the same process. The repo-only `write-skill-eval` skill walk
 7. **Record it.** A knowledge case names the skill section it tests in its prompt.md
    frontmatter as a comment, `# covers: ["<## heading>"]` (the eval tool rejects unknown
    keys). After a run worth keeping, run
-   `scripts/record-eval-scores.sh` (add `--baseline` for an empty-plugin run), then
+   `scripts/record-eval-scores.sh --model <full model ID>` (add `--baseline` for an empty-plugin run), then
    `scripts/eval-coverage.sh`, and commit both files.
 
 A new skill, or a change that adds behavior to one, ships with at least one eval for that

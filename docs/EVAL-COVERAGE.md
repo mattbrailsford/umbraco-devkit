@@ -18,6 +18,29 @@ No baseline yet, or the gain is too small to trust.
 
 - [`umbraco-package-conventions`](#umbraco-package-conventions): best gain only 17 (`package-conventions-obsolete-prerelease-major`). Rerun with `--runs 6`, or add a harder scenario.
 
+### Compare on one model
+
+The gain compares two scores, so both must come from the same model. Rerun the baseline (`--baseline`), or both arms, and record it with `--model`.
+
+- [`umbraco-dependencies`](#umbraco-dependencies): 11 of 11 scored evals don't say which model ran.
+- [`umbraco-security`](#umbraco-security): 10 of 10 scored evals don't say which model ran.
+- [`plain-writing`](#plain-writing): 9 of 9 scored evals don't say which model ran.
+- [`umbraco-extensibility`](#umbraco-extensibility): 8 of 8 scored evals don't say which model ran.
+- [`umbraco-backoffice-ux`](#umbraco-backoffice-ux): 7 of 7 scored evals don't say which model ran.
+- [`umbraco-performance`](#umbraco-performance): 5 of 5 scored evals don't say which model ran.
+- [`umbraco-package-conventions`](#umbraco-package-conventions): 5 of 5 scored evals don't say which model ran.
+- [`umbraco-backoffice-conventions`](#umbraco-backoffice-conventions): 5 of 5 scored evals don't say which model ran.
+- [`umbraco-env-sync`](#umbraco-env-sync): 4 of 4 scored evals don't say which model ran.
+- [`umbraco-dotnet-testing`](#umbraco-dotnet-testing): 3 of 3 scored evals don't say which model ran.
+- [`umbraco-cms-source`](#umbraco-cms-source): 3 of 3 scored evals don't say which model ran.
+- [`ef-core-data`](#ef-core-data): 3 of 3 scored evals don't say which model ran.
+- [`umbraco-docs`](#umbraco-docs): 2 of 2 scored evals don't say which model ran.
+- [`umbraco-backoffice-testing`](#umbraco-backoffice-testing): 2 of 2 scored evals don't say which model ran.
+- [`diagrams`](#diagrams): 2 of 2 scored evals don't say which model ran.
+- [`user-stories`](#user-stories): 1 of 1 scored evals don't say which model ran.
+- [`umbraco-marketplace`](#umbraco-marketplace): 1 of 1 scored evals don't say which model ran.
+- [`bdd-specs`](#bdd-specs): 1 of 1 scored evals don't say which model ran.
+
 ### Under-covered
 
 Fewer than 50% of the skill's sections have an eval, so most of its rules are unproven.
