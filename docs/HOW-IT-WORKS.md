@@ -176,7 +176,15 @@ wait in a test. A finding goes straight back to the builder. One the builder can
 keeps with a reason, and the reviewer judges it. The checks live in the plugin's `checks/` folder, one file each. A project adds its
 own in `.claude/checks/`, and turns one off in `.claude/checks/config.json`.
 
-A failed task goes back to a fresh builder, and the next review looks only at what that
+Neither step rests on the session remembering it. The reviewer records its verdict along with
+the exact code it read, and the script that commits a task refuses if there's no `PASS`, if
+the code changed since, or if a check still finds something. Skipping the review on purpose
+takes a reason, and the reason goes in the build log.
+
+A builder that thinks a finding is wrong can dispute it with evidence instead of changing
+working code. The reviewer checks the evidence and settles it.
+
+A failed task goes back to the same builder, and the next review looks only at what that
 round changed, plus whether the old findings were fixed. Reviewing the whole task every round
 mostly turns up older code and the loop never settles. After three failed rounds, the builder
 is told to rethink the approach instead of patching again; if that fails too, the build
