@@ -374,5 +374,5 @@ the diff alone.
 This skill deliberately stops here. A full release pipeline — calendar-based release
 branches, multi-product release manifests, automated changelog generation, coordinated
 releases across more than one package — is a "build on top" concern once a project's needs
-actually require it. See the README's **Building on top** section for what that looks like
-in practice.
+actually require it. See **Building on top** in the devkit's `docs/HOW-IT-WORKS.md` for what
+that looks like in practice.

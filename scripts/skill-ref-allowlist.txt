@@ -13,7 +13,6 @@ issue-close             # hypothetical name, an example in CLAUDE.md's naming ru
 close-issue             # deliberately wrong name, an example in CLAUDE.md's naming rules
 build-loop              # deliberately wrong name, an example in CLAUDE.md's naming rules
 opinionated-package-starter  # Lotte Pitcher's dotnet new template, referenced in project-init
-umbraco-document        # a hypothetical future skill project-init's README stub gestures at
 umbraco-extension       # the official `dotnet new umbraco-extension` core template
 umbraco-state-management  # a skill in the official Backoffice Skills plugin, not ours
 umbraco-property-editor-ui      # a skill in the official Backoffice Skills plugin, not ours
