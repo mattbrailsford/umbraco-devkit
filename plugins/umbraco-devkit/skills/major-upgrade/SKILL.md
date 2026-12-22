@@ -17,6 +17,10 @@ argument-hint: <target CMS major, e.g. 18> [--task <n>]
 > start of a long skill, so later steps can be missing without any sign. Read any
 > `references/` file you were working from again too.
 
+> **Never open an image in this session,** not even to see what's there: no screenshot in
+> `docs/upgrades/` and no docs image. A `smoke-tester` opens them and reports back in words.
+> Every image you open stays in context for the rest of the upgrade.
+
 A CMS major upgrade is the same features on a new base, so the `feature-explore` → `feature-design` →
 `feature-plan` pipeline doesn't fit it, and it's far too big for `quick-fix`. This skill is its
 own lane: it plans the upgrade from Umbraco's published breaking changes, then builds it with

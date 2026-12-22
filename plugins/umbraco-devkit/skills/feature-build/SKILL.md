@@ -14,6 +14,10 @@ argument-hint: "[feature slug or plan folder path, optional] [--task T<n>]"
 > start of a long skill, so later steps can be missing without any sign. Read any
 > `references/` file you were working from again too.
 
+> **Never open an image in this session,** not even to see what's there: no mockup and no
+> screenshot. A `smoke-tester` opens them and reports back in words. Every image you open stays
+> in context for the rest of the build.
+
 > 🎯 **Design for change.** Each task's diff should be small, local, and behind a stable
 > seam. The reviewer fails work that couples modules or bloats blast radius; the builder
 > should pre-empt that.
@@ -174,7 +178,7 @@ the full test suite, the `Repro`, one whole-feature review over the branch, the 
 - **Keep this session small.** It runs every task, so whatever it reads stays in context
   for every later turn, and a long build fills it. That's why each task goes to a runner.
   Between tasks, read the runner's report and the PR's new comments, nothing more. Inside a
-  runner, read the plan folder's files, the agents' reports and short command output. Never open an image, a diff or a full build or test log
+  runner, read the plan folder's files, the agents' reports and short command output. Never open an image (see the top), a diff or a full build or test log
   here: the agents read those and report back. Ask each agent for a short report that points
   at files and lines instead of pasting code or output.
 - The orchestrator may investigate directly: read docs, call an endpoint, read a few lines of
