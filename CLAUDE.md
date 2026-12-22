@@ -132,7 +132,7 @@ claude plugin eval plugins/umbraco-devkit --tag <skill-name> --model <full model
   --judge-model sonnet --no-publish --scaffold --allow-tools Write Edit WebFetch Bash SendMessage
 ```
 
-Pin `--model` to a full ID such as `claude-opus-5-6`, never an alias: `opus` and `sonnet` move to
+Pin the model by its full ID (`--model claude-opus-5-6`), never an alias: `opus` and `sonnet` move to
 a new model, and a baseline from the old one no longer says anything about the new one.
 `--scaffold` runs each case's `fixture.sh`, and `--allow-tools` grants the write, web and shell
 tools a case lists in `allowed_tools`, plus `SendMessage`, which a run otherwise lacks. Without
